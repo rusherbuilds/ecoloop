@@ -1,0 +1,17 @@
+component_id: L04
+preprocessing: {}
+postprocessing: {}
+input_mapping:
+  entrypoint: null
+output_mapping:
+  entrypoint: null
+thresholds: {}
+inference:
+  batch_size: 8
+  max_length: 512
+  timeout_seconds: 60
+evaluation:
+  required: true
+  held_out_factory_split: true
+  minimum_test_cases: null
+notes: Fill only after model benchmarking; preserve the source output contract.

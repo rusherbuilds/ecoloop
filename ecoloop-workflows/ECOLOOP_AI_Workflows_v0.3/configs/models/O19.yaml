@@ -1,0 +1,88 @@
+component_id: O19
+component_name: Shared text encoder
+task: feature_extraction
+architecture_pattern: Shared multilingual compact Transformer encoder; ONNX CPU inference;
+  optional INT8 quantization after benchmark
+provider: onnxruntime
+model_id: null
+revision: null
+artifact_path: null
+enabled: false
+runtime:
+  adapter: onnxruntime
+  device: cpu
+  dtype: int8_candidate
+  batch_size: 32
+  max_length: 256
+  trust_remote_code: false
+  local_files_only: true
+  allow_download: false
+  allow_external_calls: false
+  execution_providers:
+  - CPUExecutionProvider
+  intra_op_num_threads: 2
+  inter_op_num_threads: 1
+  graph_optimization_level: ORT_ENABLE_ALL
+  token_env: HF_TOKEN
+input_mapper: null
+output_mapper: null
+preprocessing: {}
+postprocessing: {}
+thresholds: {}
+custom_parameters:
+  shared_model_pool: true
+  candidate_model_family: multilingual-e5-small
+  quantization: dynamic_int8_candidate
+  artifact_sha256: null
+  cache_outputs: true
+input_contracts:
+- TokenBatch
+- ModelRelease
+output_contracts:
+- TokenStates
+fallback: &id001
+  component_or_behavior: O03
+  policy: fallback_if_safe_otherwise_abstain
+source_registry_entry:
+  component_id: O19
+  component_name: Shared text encoder
+  component_kind: neural
+  task: feature_extraction
+  architecture_pattern: Shared multilingual compact Transformer encoder; ONNX CPU
+    inference; optional INT8 quantization after benchmark
+  provider: onnxruntime
+  model_or_repository_id: null
+  revision_or_commit: null
+  artifact_path: null
+  status: selection_deferred
+  fallback: *id001
+  pending_decision: checkpoint_and_revision
+  inputs:
+  - - O18
+    - TokenBatch
+  - - M05
+    - ModelRelease
+  outputs:
+  - - O04
+    - TokenStates
+  selection_note: One shared local encoder candidate for multilingual material descriptions.
+    Exact artifact and revision remain unbound until Egyptian Arabic/English industrial
+    vocabulary, quality and latency benchmarks pass.
+  activation:
+    enabled: false
+    reason: No runtime handler/checkpoint has been bound in this workflow specification
+      yet.
+    ready_when:
+    - runtime_handler_registered
+    - fallback_test_passed
+  output_contract: TokenStates
+  input_contracts:
+  - TokenBatch
+  - ModelRelease
+activation_requirements:
+- Provision an ONNX artifact under model-artifacts/
+- Pin immutable source revision and artifact SHA-256
+- Configure explicit input_mapper and output_mapper
+- Pass Arabic/English retrieval quality tests
+- Pass CPU latency and memory benchmarks
+- Enable only after approval

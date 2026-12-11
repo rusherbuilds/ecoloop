@@ -1,0 +1,81 @@
+component_id: L05
+component_name: Challenger trainer
+task: offline_model_training
+architecture_pattern: Scoped offline fit and calibration pipeline
+provider: local_training_pipeline
+model_id: null
+revision: null
+artifact_path: null
+enabled: false
+runtime:
+  adapter: custom_training_plugin
+  device: cpu
+  dtype: auto
+  batch_size: 8
+  max_length: 512
+  trust_remote_code: false
+  local_files_only: true
+  allow_download: false
+  allow_external_calls: false
+  token_env: HF_TOKEN
+input_mapper: null
+output_mapper: null
+preprocessing: {}
+postprocessing: {}
+thresholds: {}
+custom_parameters: {}
+input_contracts:
+- ModelRelease
+- TrainingSplit
+- DriftReport
+output_contracts:
+- ModelCandidate
+fallback: &id001
+  component_or_behavior: null
+  policy: fallback_if_safe_otherwise_abstain
+source_registry_entry:
+  component_id: L05
+  component_name: Challenger trainer
+  component_kind: model
+  task: offline_model_training
+  architecture_pattern: Scoped offline fit and calibration pipeline
+  provider: local_training_pipeline
+  model_or_repository_id: null
+  revision_or_commit: null
+  artifact_path: null
+  status: selection_deferred
+  fallback: *id001
+  pending_decision: training_pipeline
+  inputs:
+  - - M05
+    - ModelRelease
+  - - L03
+    - TrainingSplit
+  - - L04
+    - DriftReport
+  outputs:
+  - - L06
+    - ModelCandidate
+  selection_note: Architecture pattern is specified; exact checkpoint is intentionally
+    unselected. Choose after benchmark, license review, hardware test and held-out
+    evaluation.
+  activation:
+    enabled: false
+    reason: No runtime handler/checkpoint has been bound in this workflow specification
+      yet.
+    ready_when:
+    - runtime_handler_registered
+    - fallback_test_passed
+  output_contract: ModelCandidate
+  input_contracts:
+  - ModelRelease
+  - TrainingSplit
+  - DriftReport
+activation_requirements:
+- Set enabled=true
+- Choose a supported provider
+- Set model_id or artifact_path
+- Pin revision or artifact hash
+- Configure input_mapper and output_mapper
+- Install optional dependencies
+- Pass contract and evaluation tests

@@ -1,0 +1,53 @@
+model_slot_count: 10
+slots:
+  A04:
+    config: configs/models/A04.yaml
+    task: ocr
+    architecture_pattern: Tesseract LSTM line recognizer
+    enabled: false
+  I03:
+    config: configs/models/I03.yaml
+    task: text_retrieval
+    architecture_pattern: Character n-gram TF-IDF retrieval
+    enabled: false
+  I06:
+    config: configs/models/I06.yaml
+    task: time_series_forecasting
+    architecture_pattern: Seasonal naive with empirical residuals
+    enabled: false
+  I07:
+    config: configs/models/I07.yaml
+    task: tabular_quantile_regression
+    architecture_pattern: Histogram gradient-boosted quantile trees
+    enabled: false
+  O03:
+    config: configs/models/O03.yaml
+    task: text_retrieval
+    architecture_pattern: Character n-gram TF-IDF retrieval
+    enabled: false
+  O04:
+    config: configs/models/O04.yaml
+    task: embedding_pooling
+    architecture_pattern: Masked mean pooling and L2 normalization
+    enabled: false
+  O16:
+    config: configs/models/O16.yaml
+    task: risk_estimation
+    architecture_pattern: Beta-binomial reliability and empirical quantiles
+    enabled: false
+  L04:
+    config: configs/models/L04.yaml
+    task: drift_detection
+    architecture_pattern: Rolling residual, coverage and missingness monitoring
+    enabled: false
+  L05:
+    config: configs/models/L05.yaml
+    task: offline_model_training
+    architecture_pattern: Scoped offline fit and calibration pipeline
+    enabled: false
+  O19:
+    config: configs/models/O19.yaml
+    task: feature_extraction
+    architecture_pattern: Shared compact multilingual encoder; local ONNX CPU; optional
+      INT8 after benchmark
+    enabled: false

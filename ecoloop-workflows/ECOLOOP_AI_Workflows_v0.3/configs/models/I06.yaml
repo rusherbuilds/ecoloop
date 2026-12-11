@@ -1,0 +1,73 @@
+component_id: I06
+component_name: Seasonal baseline
+task: time_series_forecasting
+architecture_pattern: Seasonal naive with empirical residuals
+provider: local_algorithm
+model_id: null
+revision: null
+artifact_path: null
+enabled: false
+runtime:
+  adapter: custom_algorithm_plugin
+  device: cpu
+  dtype: auto
+  batch_size: 8
+  max_length: 512
+  trust_remote_code: false
+  local_files_only: true
+  allow_download: false
+  allow_external_calls: false
+  token_env: HF_TOKEN
+input_mapper: null
+output_mapper: null
+preprocessing: {}
+postprocessing: {}
+thresholds: {}
+custom_parameters: {}
+input_contracts:
+- TemporalSnapshot
+output_contracts:
+- ForecastBand
+fallback: &id001
+  component_or_behavior: null
+  policy: fallback_if_safe_otherwise_abstain
+source_registry_entry:
+  component_id: I06
+  component_name: Seasonal baseline
+  component_kind: model
+  task: time_series_forecasting
+  architecture_pattern: Seasonal naive with empirical residuals
+  provider: local_algorithm
+  model_or_repository_id: null
+  revision_or_commit: null
+  artifact_path: null
+  status: selection_deferred
+  fallback: *id001
+  pending_decision: baseline_implementation
+  inputs:
+  - - M02
+    - TemporalSnapshot
+  outputs:
+  - - I08
+    - ForecastBand
+  selection_note: Architecture pattern is specified; exact checkpoint is intentionally
+    unselected. Choose after benchmark, license review, hardware test and held-out
+    evaluation.
+  activation:
+    enabled: false
+    reason: No runtime handler/checkpoint has been bound in this workflow specification
+      yet.
+    ready_when:
+    - runtime_handler_registered
+    - fallback_test_passed
+  output_contract: ForecastBand
+  input_contracts:
+  - TemporalSnapshot
+activation_requirements:
+- Set enabled=true
+- Choose a supported provider
+- Set model_id or artifact_path
+- Pin revision or artifact hash
+- Configure input_mapper and output_mapper
+- Install optional dependencies
+- Pass contract and evaluation tests

@@ -1,0 +1,73 @@
+component_id: O03
+component_name: Lexical retrieval
+task: text_retrieval
+architecture_pattern: Character n-gram TF-IDF retrieval
+provider: local_algorithm
+model_id: null
+revision: null
+artifact_path: null
+enabled: false
+runtime:
+  adapter: custom_algorithm_plugin
+  device: cpu
+  dtype: auto
+  batch_size: 8
+  max_length: 512
+  trust_remote_code: false
+  local_files_only: true
+  allow_download: false
+  allow_external_calls: false
+  token_env: HF_TOKEN
+input_mapper: null
+output_mapper: null
+preprocessing: {}
+postprocessing: {}
+thresholds: {}
+custom_parameters: {}
+input_contracts:
+- NetworkSlice
+output_contracts:
+- OpportunityHit
+fallback: &id001
+  component_or_behavior: approved_code_alias_lookup
+  policy: fallback_if_safe_otherwise_abstain
+source_registry_entry:
+  component_id: O03
+  component_name: Lexical retrieval
+  component_kind: model
+  task: text_retrieval
+  architecture_pattern: Character n-gram TF-IDF retrieval
+  provider: local_algorithm
+  model_or_repository_id: null
+  revision_or_commit: null
+  artifact_path: null
+  status: selection_deferred
+  fallback: *id001
+  pending_decision: implementation_package
+  inputs:
+  - - O01
+    - NetworkSlice
+  outputs:
+  - - O05
+    - OpportunityHit
+  selection_note: Architecture pattern is specified; exact checkpoint is intentionally
+    unselected. Choose after benchmark, license review, hardware test and held-out
+    evaluation.
+  activation:
+    enabled: false
+    reason: No runtime handler/checkpoint has been bound in this workflow specification
+      yet.
+    ready_when:
+    - runtime_handler_registered
+    - fallback_test_passed
+  output_contract: OpportunityHit
+  input_contracts:
+  - NetworkSlice
+activation_requirements:
+- Set enabled=true
+- Choose a supported provider
+- Set model_id or artifact_path
+- Pin revision or artifact hash
+- Configure input_mapper and output_mapper
+- Install optional dependencies
+- Pass contract and evaluation tests

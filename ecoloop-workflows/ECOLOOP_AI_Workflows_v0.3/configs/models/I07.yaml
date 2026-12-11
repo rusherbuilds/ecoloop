@@ -1,0 +1,77 @@
+component_id: I07
+component_name: Quantile challenger
+task: tabular_quantile_regression
+architecture_pattern: Histogram gradient-boosted quantile trees
+provider: local_algorithm
+model_id: null
+revision: null
+artifact_path: null
+enabled: false
+runtime:
+  adapter: custom_algorithm_plugin
+  device: cpu
+  dtype: auto
+  batch_size: 8
+  max_length: 512
+  trust_remote_code: false
+  local_files_only: true
+  allow_download: false
+  allow_external_calls: false
+  token_env: HF_TOKEN
+input_mapper: null
+output_mapper: null
+preprocessing: {}
+postprocessing: {}
+thresholds: {}
+custom_parameters: {}
+input_contracts:
+- TemporalSnapshot
+- ModelRelease
+output_contracts:
+- ForecastBand
+fallback: &id001
+  component_or_behavior: I06
+  policy: fallback_if_safe_otherwise_abstain
+source_registry_entry:
+  component_id: I07
+  component_name: Quantile challenger
+  component_kind: model
+  task: tabular_quantile_regression
+  architecture_pattern: Histogram gradient-boosted quantile trees
+  provider: local_algorithm
+  model_or_repository_id: null
+  revision_or_commit: null
+  artifact_path: null
+  status: selection_deferred
+  fallback: *id001
+  pending_decision: library_and_training_pipeline
+  inputs:
+  - - M02
+    - TemporalSnapshot
+  - - M05
+    - ModelRelease
+  outputs:
+  - - I08
+    - ForecastBand
+  selection_note: Architecture pattern is specified; exact checkpoint is intentionally
+    unselected. Choose after benchmark, license review, hardware test and held-out
+    evaluation.
+  activation:
+    enabled: false
+    reason: No runtime handler/checkpoint has been bound in this workflow specification
+      yet.
+    ready_when:
+    - runtime_handler_registered
+    - fallback_test_passed
+  output_contract: ForecastBand
+  input_contracts:
+  - TemporalSnapshot
+  - ModelRelease
+activation_requirements:
+- Set enabled=true
+- Choose a supported provider
+- Set model_id or artifact_path
+- Pin revision or artifact hash
+- Configure input_mapper and output_mapper
+- Install optional dependencies
+- Pass contract and evaluation tests
