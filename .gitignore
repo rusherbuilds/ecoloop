@@ -5,7 +5,7 @@ __pycache__/
 .env.*
 !.env.example
 .cache/
-models/
+/models/
 artifacts/
 logs/
 local-data/
