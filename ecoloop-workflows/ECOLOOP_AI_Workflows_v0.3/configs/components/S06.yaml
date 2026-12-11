@@ -1,0 +1,24 @@
+component_id: S06
+name: Service declaration
+kind: input
+architecture_pattern: Provider and operator form
+purpose: Declare offered processes, vehicle classes, lab tests or storage services
+  with resource calendars and evidence references.
+inputs: []
+outputs:
+- CapabilityDeclaration
+enabled: true
+handler:
+  handler_id: builtin.input.receive
+  entrypoint: null
+  status: builtin_ready
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

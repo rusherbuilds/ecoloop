@@ -1,0 +1,30 @@
+component_id: H10
+name: Reservation coordinator
+kind: gate
+architecture_pattern: Version checks and transactional holds
+purpose: After required party approvals, revalidate stock, grant epoch and expiry,
+  reserve shared resources atomically or use expiring compensating holds across sites.
+inputs:
+- DecisionApproval
+- PolicyDecision
+- DecisionCertificate
+outputs:
+- ReservationResult
+- ReservationResult
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

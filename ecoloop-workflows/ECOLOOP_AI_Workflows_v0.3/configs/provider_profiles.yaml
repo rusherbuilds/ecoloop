@@ -1,0 +1,26 @@
+huggingface_transformers:
+  enabled: false
+  description: Local Transformers pipeline. Enable explicitly per model slot.
+  allow_download: false
+  trust_remote_code: false
+  token_env: HF_TOKEN
+huggingface_inference_endpoint:
+  enabled: false
+  description: External hosted inference. Requires explicit approval and HF_TOKEN.
+  allow_external_calls: false
+  token_env: HF_TOKEN
+sentence_transformers:
+  enabled: false
+  description: Local sentence-transformers embedding runtime.
+  allow_download: false
+tesseract_ocr:
+  enabled: false
+  description: Local pytesseract adapter. Requires the Tesseract binary, language
+    data, and input/output mappers.
+scikit_learn:
+  enabled: false
+  description: Local fitted sklearn/joblib artifact. Requires an existing artifact_path;
+    supports predict, predict_proba and decision_function.
+custom_python:
+  enabled: false
+  description: Explicitly registered Python plugin entrypoint.

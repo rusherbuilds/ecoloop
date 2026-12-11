@@ -1,0 +1,4016 @@
+[
+  {
+    "contract": "MaterialPassport",
+    "meta": {
+      "record_id": "passport-A",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "factory-A",
+      "visibility": "factory",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "P02",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "3b95d6d7c4b19a93c864bf70c84d05b7bf05fb043ebbc13ea8f505df2b2bf644",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "lot_id": "A",
+      "concept_id": "cotton-clipping",
+      "mass": {
+        "state": "observed",
+        "value": 6,
+        "lower": null,
+        "upper": null,
+        "unit": "t",
+        "basis": "dry",
+        "missing_reason": null,
+        "method_ref": "LAB-Q1"
+      },
+      "assays": [
+        {
+          "analyte": "cotton_fraction",
+          "sample_id": "sample-A",
+          "lot_id": "A",
+          "result": {
+            "state": "observed",
+            "value": null,
+            "lower": 0.96,
+            "upper": 0.98,
+            "unit": "1",
+            "basis": "dry",
+            "missing_reason": null,
+            "method_ref": "LAB-Q1"
+          },
+          "lab_ref": "lab-demo",
+          "method_id": "LAB-Q1",
+          "sampled_at": "2026-12-09T06:00:00Z",
+          "valid_until": "2026-12-10T00:00:00Z",
+          "evidence_ref": "assay-A-01"
+        }
+      ],
+      "quality_state": "complete",
+      "missing_properties": [],
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      },
+      "supersedes": null
+    }
+  },
+  {
+    "contract": "PublicationRequest",
+    "meta": {
+      "record_id": "publication-A",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "factory-A",
+      "visibility": "factory",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G03",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "3b95d6d7c4b19a93c864bf70c84d05b7bf05fb043ebbc13ea8f505df2b2bf644",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "request_id": "req-A",
+      "issuer_id": "supplier-A",
+      "grant_id": "fixture-grant-A",
+      "epoch": 1,
+      "audience": "buyer-and-exchange",
+      "purpose": "evaluate",
+      "fields": [
+        "kind",
+        "lot_alias",
+        "passport_version",
+        "concept_id",
+        "mass",
+        "assays",
+        "missing_properties",
+        "validity"
+      ],
+      "projection": {
+        "kind": "passport",
+        "lot_alias": "A",
+        "passport_version": 1,
+        "concept_id": "cotton-clipping",
+        "mass": {
+          "state": "observed",
+          "value": 6,
+          "lower": null,
+          "upper": null,
+          "unit": "t",
+          "basis": "dry",
+          "missing_reason": null,
+          "method_ref": "LAB-Q1"
+        },
+        "assays": [
+          {
+            "analyte": "cotton_fraction",
+            "sample_alias": "public-sample-A",
+            "lot_alias": "A",
+            "result": {
+              "state": "observed",
+              "value": null,
+              "lower": 0.96,
+              "upper": 0.98,
+              "unit": "1",
+              "basis": "dry",
+              "missing_reason": null,
+              "method_ref": "LAB-Q1"
+            },
+            "method_id": "LAB-Q1",
+            "sampled_at": "2026-12-09T06:00:00Z",
+            "valid_until": "2026-12-10T00:00:00Z",
+            "attestation_alias": "public-assay-A"
+          }
+        ],
+        "missing_properties": [],
+        "validity": {
+          "start": "2026-12-09T06:00:00Z",
+          "end": "2026-12-10T00:00:00Z"
+        }
+      },
+      "payload_hash": "d33a179795c0ed9b98eff219264bc64eebe30371904574ad0c16bf7048ca16a7",
+      "expires_at": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "PolicyDecision",
+    "meta": {
+      "record_id": "permit-A",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "factory-A",
+      "visibility": "factory",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G04",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "3b95d6d7c4b19a93c864bf70c84d05b7bf05fb043ebbc13ea8f505df2b2bf644",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "request_hash": "d33a179795c0ed9b98eff219264bc64eebe30371904574ad0c16bf7048ca16a7",
+      "action": "publish",
+      "allow": true,
+      "allowed_fields": [
+        "kind",
+        "lot_alias",
+        "passport_version",
+        "concept_id",
+        "mass",
+        "assays",
+        "missing_properties",
+        "validity"
+      ],
+      "grant_id": "fixture-grant-A",
+      "audience": "buyer-and-exchange",
+      "purpose": "evaluate",
+      "epoch": 1,
+      "policy_revision": "fixture-policy-1",
+      "valid_until": "2026-12-10T00:00:00Z",
+      "reason_codes": [
+        "owner-opt-in"
+      ]
+    }
+  },
+  {
+    "contract": "SharedEnvelope",
+    "meta": {
+      "record_id": "shared-A",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G05",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "public_id": "envelope-A",
+      "issuer_alias": "supplier-A",
+      "grant_id": "fixture-grant-A",
+      "epoch": 1,
+      "audience": "buyer-and-exchange",
+      "purpose": "evaluate",
+      "projection": {
+        "kind": "passport",
+        "lot_alias": "A",
+        "passport_version": 1,
+        "concept_id": "cotton-clipping",
+        "mass": {
+          "state": "observed",
+          "value": 6,
+          "lower": null,
+          "upper": null,
+          "unit": "t",
+          "basis": "dry",
+          "missing_reason": null,
+          "method_ref": "LAB-Q1"
+        },
+        "assays": [
+          {
+            "analyte": "cotton_fraction",
+            "sample_alias": "public-sample-A",
+            "lot_alias": "A",
+            "result": {
+              "state": "observed",
+              "value": null,
+              "lower": 0.96,
+              "upper": 0.98,
+              "unit": "1",
+              "basis": "dry",
+              "missing_reason": null,
+              "method_ref": "LAB-Q1"
+            },
+            "method_id": "LAB-Q1",
+            "sampled_at": "2026-12-09T06:00:00Z",
+            "valid_until": "2026-12-10T00:00:00Z",
+            "attestation_alias": "public-assay-A"
+          }
+        ],
+        "missing_properties": [],
+        "validity": {
+          "start": "2026-12-09T06:00:00Z",
+          "end": "2026-12-10T00:00:00Z"
+        }
+      },
+      "payload_hash": "d33a179795c0ed9b98eff219264bc64eebe30371904574ad0c16bf7048ca16a7",
+      "signature_ref": "synthetic-signature-A",
+      "expires_at": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "PassportHead",
+    "meta": {
+      "record_id": "head-A",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G06",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "public_lot_id": "A",
+      "passport_rev": 1,
+      "material_id": "cotton-clipping",
+      "mass": {
+        "state": "observed",
+        "value": 6,
+        "lower": null,
+        "upper": null,
+        "unit": "t",
+        "basis": "dry",
+        "missing_reason": null,
+        "method_ref": "LAB-Q1"
+      },
+      "assays": [
+        {
+          "analyte": "cotton_fraction",
+          "sample_alias": "public-sample-A",
+          "lot_alias": "A",
+          "result": {
+            "state": "observed",
+            "value": null,
+            "lower": 0.96,
+            "upper": 0.98,
+            "unit": "1",
+            "basis": "dry",
+            "missing_reason": null,
+            "method_ref": "LAB-Q1"
+          },
+          "method_id": "LAB-Q1",
+          "sampled_at": "2026-12-09T06:00:00Z",
+          "valid_until": "2026-12-10T00:00:00Z",
+          "attestation_alias": "public-assay-A"
+        }
+      ],
+      "missing_properties": [],
+      "status": "active",
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      }
+    }
+  },
+  {
+    "contract": "MaterialPassport",
+    "meta": {
+      "record_id": "passport-B",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "factory-B",
+      "visibility": "factory",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "P02",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "3b95d6d7c4b19a93c864bf70c84d05b7bf05fb043ebbc13ea8f505df2b2bf644",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "lot_id": "B",
+      "concept_id": "cotton-clipping",
+      "mass": {
+        "state": "observed",
+        "value": 6,
+        "lower": null,
+        "upper": null,
+        "unit": "t",
+        "basis": "dry",
+        "missing_reason": null,
+        "method_ref": "LAB-Q1"
+      },
+      "assays": [
+        {
+          "analyte": "cotton_fraction",
+          "sample_id": "sample-B",
+          "lot_id": "B",
+          "result": {
+            "state": "observed",
+            "value": null,
+            "lower": 0.83,
+            "upper": 0.86,
+            "unit": "1",
+            "basis": "dry",
+            "missing_reason": null,
+            "method_ref": "LAB-Q1"
+          },
+          "lab_ref": "lab-demo",
+          "method_id": "LAB-Q1",
+          "sampled_at": "2026-12-09T06:00:00Z",
+          "valid_until": "2026-12-10T00:00:00Z",
+          "evidence_ref": "assay-B-01"
+        }
+      ],
+      "quality_state": "complete",
+      "missing_properties": [],
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      },
+      "supersedes": null
+    }
+  },
+  {
+    "contract": "PublicationRequest",
+    "meta": {
+      "record_id": "publication-B",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "factory-B",
+      "visibility": "factory",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G03",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "3b95d6d7c4b19a93c864bf70c84d05b7bf05fb043ebbc13ea8f505df2b2bf644",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "request_id": "req-B",
+      "issuer_id": "supplier-B",
+      "grant_id": "fixture-grant-B",
+      "epoch": 1,
+      "audience": "buyer-and-exchange",
+      "purpose": "evaluate",
+      "fields": [
+        "kind",
+        "lot_alias",
+        "passport_version",
+        "concept_id",
+        "mass",
+        "assays",
+        "missing_properties",
+        "validity"
+      ],
+      "projection": {
+        "kind": "passport",
+        "lot_alias": "B",
+        "passport_version": 1,
+        "concept_id": "cotton-clipping",
+        "mass": {
+          "state": "observed",
+          "value": 6,
+          "lower": null,
+          "upper": null,
+          "unit": "t",
+          "basis": "dry",
+          "missing_reason": null,
+          "method_ref": "LAB-Q1"
+        },
+        "assays": [
+          {
+            "analyte": "cotton_fraction",
+            "sample_alias": "public-sample-B",
+            "lot_alias": "B",
+            "result": {
+              "state": "observed",
+              "value": null,
+              "lower": 0.83,
+              "upper": 0.86,
+              "unit": "1",
+              "basis": "dry",
+              "missing_reason": null,
+              "method_ref": "LAB-Q1"
+            },
+            "method_id": "LAB-Q1",
+            "sampled_at": "2026-12-09T06:00:00Z",
+            "valid_until": "2026-12-10T00:00:00Z",
+            "attestation_alias": "public-assay-B"
+          }
+        ],
+        "missing_properties": [],
+        "validity": {
+          "start": "2026-12-09T06:00:00Z",
+          "end": "2026-12-10T00:00:00Z"
+        }
+      },
+      "payload_hash": "d2ee6838ce7b9d7e4a63d262208d8de6c4c2c4644a1ef6b1763da3fc76b0f6d7",
+      "expires_at": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "PolicyDecision",
+    "meta": {
+      "record_id": "permit-B",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "factory-B",
+      "visibility": "factory",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G04",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "3b95d6d7c4b19a93c864bf70c84d05b7bf05fb043ebbc13ea8f505df2b2bf644",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "request_hash": "d2ee6838ce7b9d7e4a63d262208d8de6c4c2c4644a1ef6b1763da3fc76b0f6d7",
+      "action": "publish",
+      "allow": true,
+      "allowed_fields": [
+        "kind",
+        "lot_alias",
+        "passport_version",
+        "concept_id",
+        "mass",
+        "assays",
+        "missing_properties",
+        "validity"
+      ],
+      "grant_id": "fixture-grant-B",
+      "audience": "buyer-and-exchange",
+      "purpose": "evaluate",
+      "epoch": 1,
+      "policy_revision": "fixture-policy-1",
+      "valid_until": "2026-12-10T00:00:00Z",
+      "reason_codes": [
+        "owner-opt-in"
+      ]
+    }
+  },
+  {
+    "contract": "SharedEnvelope",
+    "meta": {
+      "record_id": "shared-B",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G05",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "public_id": "envelope-B",
+      "issuer_alias": "supplier-B",
+      "grant_id": "fixture-grant-B",
+      "epoch": 1,
+      "audience": "buyer-and-exchange",
+      "purpose": "evaluate",
+      "projection": {
+        "kind": "passport",
+        "lot_alias": "B",
+        "passport_version": 1,
+        "concept_id": "cotton-clipping",
+        "mass": {
+          "state": "observed",
+          "value": 6,
+          "lower": null,
+          "upper": null,
+          "unit": "t",
+          "basis": "dry",
+          "missing_reason": null,
+          "method_ref": "LAB-Q1"
+        },
+        "assays": [
+          {
+            "analyte": "cotton_fraction",
+            "sample_alias": "public-sample-B",
+            "lot_alias": "B",
+            "result": {
+              "state": "observed",
+              "value": null,
+              "lower": 0.83,
+              "upper": 0.86,
+              "unit": "1",
+              "basis": "dry",
+              "missing_reason": null,
+              "method_ref": "LAB-Q1"
+            },
+            "method_id": "LAB-Q1",
+            "sampled_at": "2026-12-09T06:00:00Z",
+            "valid_until": "2026-12-10T00:00:00Z",
+            "attestation_alias": "public-assay-B"
+          }
+        ],
+        "missing_properties": [],
+        "validity": {
+          "start": "2026-12-09T06:00:00Z",
+          "end": "2026-12-10T00:00:00Z"
+        }
+      },
+      "payload_hash": "d2ee6838ce7b9d7e4a63d262208d8de6c4c2c4644a1ef6b1763da3fc76b0f6d7",
+      "signature_ref": "synthetic-signature-B",
+      "expires_at": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "PassportHead",
+    "meta": {
+      "record_id": "head-B",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "G06",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "public_lot_id": "B",
+      "passport_rev": 1,
+      "material_id": "cotton-clipping",
+      "mass": {
+        "state": "observed",
+        "value": 6,
+        "lower": null,
+        "upper": null,
+        "unit": "t",
+        "basis": "dry",
+        "missing_reason": null,
+        "method_ref": "LAB-Q1"
+      },
+      "assays": [
+        {
+          "analyte": "cotton_fraction",
+          "sample_alias": "public-sample-B",
+          "lot_alias": "B",
+          "result": {
+            "state": "observed",
+            "value": null,
+            "lower": 0.83,
+            "upper": 0.86,
+            "unit": "1",
+            "basis": "dry",
+            "missing_reason": null,
+            "method_ref": "LAB-Q1"
+          },
+          "method_id": "LAB-Q1",
+          "sampled_at": "2026-12-09T06:00:00Z",
+          "valid_until": "2026-12-10T00:00:00Z",
+          "attestation_alias": "public-assay-B"
+        }
+      ],
+      "missing_properties": [],
+      "status": "active",
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      }
+    }
+  },
+  {
+    "contract": "CompatibilityAssessment",
+    "meta": {
+      "record_id": "assessment-A-road",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O06",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "pair_id": "A-buyer",
+      "path_id": "A-road",
+      "stage_id": null,
+      "verdict": "pass",
+      "rule_results": [
+        {
+          "rule_id": "cotton-min",
+          "verdict": "pass",
+          "reason": "lot and pathway evidence accepted in fixture",
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "passport_rev": 1,
+      "pack_rev": 1,
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "CandidateMatch",
+    "meta": {
+      "record_id": "match-A-road",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O11",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "candidate_id": "match-A-road",
+      "offer": {
+        "id": "offer-A",
+        "revision": 1
+      },
+      "demand": {
+        "id": "buyer",
+        "revision": 1
+      },
+      "path_id": "A-road",
+      "service_option": null,
+      "technical_pass_ref": "assessment-A-road",
+      "yield_ratio": 1,
+      "proof_refs": [
+        "assessment-A-road"
+      ],
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      }
+    }
+  },
+  {
+    "contract": "CompatibilityAssessment",
+    "meta": {
+      "record_id": "assessment-A-consolidated",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O06",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "pair_id": "A-buyer",
+      "path_id": "A-consolidated",
+      "stage_id": null,
+      "verdict": "pass",
+      "rule_results": [
+        {
+          "rule_id": "cotton-min",
+          "verdict": "pass",
+          "reason": "lot and pathway evidence accepted in fixture",
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "passport_rev": 1,
+      "pack_rev": 1,
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "CandidateMatch",
+    "meta": {
+      "record_id": "match-A-consolidated",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O11",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "candidate_id": "match-A-consolidated",
+      "offer": {
+        "id": "offer-A",
+        "revision": 1
+      },
+      "demand": {
+        "id": "buyer",
+        "revision": 1
+      },
+      "path_id": "A-consolidated",
+      "service_option": null,
+      "technical_pass_ref": "assessment-A-consolidated",
+      "yield_ratio": 1,
+      "proof_refs": [
+        "assessment-A-consolidated"
+      ],
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      }
+    }
+  },
+  {
+    "contract": "CompatibilityAssessment",
+    "meta": {
+      "record_id": "assessment-B-direct",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O06",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "pair_id": "B-buyer",
+      "path_id": "B-direct",
+      "stage_id": null,
+      "verdict": "fail",
+      "rule_results": [
+        {
+          "rule_id": "cotton-min",
+          "verdict": "fail",
+          "reason": "entire cotton interval below buyer minimum",
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "passport_rev": 1,
+      "pack_rev": 1,
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "CompatibilityAssessment",
+    "meta": {
+      "record_id": "assessment-B-sorted",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O09",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "pair_id": "B-buyer",
+      "path_id": "B-sorted",
+      "stage_id": "sorter-P",
+      "verdict": "pass",
+      "rule_results": [
+        {
+          "rule_id": "cotton-min",
+          "verdict": "pass",
+          "reason": "lot and pathway evidence accepted in fixture",
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "passport_rev": 1,
+      "pack_rev": 1,
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "CandidateMatch",
+    "meta": {
+      "record_id": "match-B-sorted",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O11",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "candidate_id": "match-B-sorted",
+      "offer": {
+        "id": "offer-B",
+        "revision": 1
+      },
+      "demand": {
+        "id": "buyer",
+        "revision": 1
+      },
+      "path_id": "B-sorted",
+      "service_option": "sorter-P",
+      "technical_pass_ref": "assessment-B-sorted",
+      "yield_ratio": 0.8,
+      "proof_refs": [
+        "assessment-B-sorted"
+      ],
+      "validity": {
+        "start": "2026-12-09T06:00:00Z",
+        "end": "2026-12-10T00:00:00Z"
+      }
+    }
+  },
+  {
+    "contract": "CompatibilityAssessment",
+    "meta": {
+      "record_id": "assessment-C-direct",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "O06",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "pair_id": "C-buyer",
+      "path_id": "C-direct",
+      "stage_id": null,
+      "verdict": "hold",
+      "rule_results": [
+        {
+          "rule_id": "cotton-min",
+          "verdict": "hold",
+          "reason": "missing or expired lot assay",
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "passport_rev": 1,
+      "pack_rev": 1,
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "OptimizationInput",
+    "meta": {
+      "record_id": "nominal-in",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H01",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "nominal",
+      "scenario_id": "nominal",
+      "scope_hash": "56bf936ac8a1d5133c9f4bf7c4e60fbee1435a179153182a454aef7d72d2324a",
+      "variables": [
+        {
+          "id": "input-A-road",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-A-consolidated",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-B-sorted",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-road",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-consolidated",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-B-sorted",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "virgin",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        }
+      ],
+      "rows": [
+        {
+          "id": "prebooked-trip-A-road",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": -5.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "demand",
+          "lower": 10.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 0.8
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-A",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-B",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "sorter",
+          "lower": null,
+          "upper": 5.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "supplier participation",
+          "lower": 0.0,
+          "upper": null,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 75.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "buyer participation",
+          "lower": null,
+          "upper": 10000.0,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 150.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 275.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "id": "system-cost",
+          "sense": "min",
+          "unit": "EGP",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 80.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 110.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 200.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ]
+        },
+        {
+          "id": "footprint",
+          "sense": "min",
+          "unit": "kgCO2e",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 65.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 25.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 88.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 400.0
+            }
+          ]
+        }
+      ],
+      "epsilon_limits": [],
+      "currency": "EGP",
+      "candidate_refs": [
+        {
+          "id": "match-A-road",
+          "revision": 1
+        },
+        {
+          "id": "match-A-consolidated",
+          "revision": 1
+        },
+        {
+          "id": "match-B-sorted",
+          "revision": 1
+        }
+      ],
+      "all_inputs": [
+        {
+          "id": "fixture-v1",
+          "revision": 1
+        }
+      ],
+      "route_mode": "certified_lanes",
+      "solver_family": "MILP"
+    }
+  },
+  {
+    "contract": "OptimizationResult",
+    "meta": {
+      "record_id": "nominal-out",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H02",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "nominal",
+      "solver": "SciPy milp / bundled HiGHS",
+      "solver_version": "scipy-1.17.0",
+      "native_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "has_incumbent": true,
+      "sense": "min",
+      "values": [
+        {
+          "var": "input-A-road",
+          "value": 6.0
+        },
+        {
+          "var": "input-A-consolidated",
+          "value": -0.0
+        },
+        {
+          "var": "input-B-sorted",
+          "value": 5.0
+        },
+        {
+          "var": "trip-A-road",
+          "value": 1.0
+        },
+        {
+          "var": "trip-A-consolidated",
+          "value": 0.0
+        },
+        {
+          "var": "trip-B-sorted",
+          "value": 1.0
+        },
+        {
+          "var": "virgin",
+          "value": 0.0
+        }
+      ],
+      "objective": 1760.0,
+      "best_bound": 1760.0,
+      "relative_gap": 0.0,
+      "solve_seconds": 0.004716,
+      "scope_hash": "56bf936ac8a1d5133c9f4bf7c4e60fbee1435a179153182a454aef7d72d2324a"
+    }
+  },
+  {
+    "contract": "ValidatedPlan",
+    "meta": {
+      "record_id": "nominal-validated",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H07",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "nominal",
+      "result_ref": "nominal-out",
+      "validation": "pass",
+      "row_checks": [
+        {
+          "id": "prebooked-trip-A-road",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "demand",
+          "activity": 10.0,
+          "lower": 10.0,
+          "upper": 10.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "lot-A",
+          "activity": 6.0,
+          "lower": null,
+          "upper": 6.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "lot-B",
+          "activity": 5.0,
+          "lower": null,
+          "upper": 6.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "sorter",
+          "activity": 5.0,
+          "lower": null,
+          "upper": 5.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "supplier participation",
+          "activity": 615.0,
+          "lower": 0.0,
+          "upper": null,
+          "violation": 0,
+          "unit": "EGP"
+        },
+        {
+          "id": "buyer participation",
+          "activity": 2375.0,
+          "lower": null,
+          "upper": 10000.0,
+          "violation": 0,
+          "unit": "EGP"
+        }
+      ],
+      "max_residual": 0,
+      "unit_residuals": [
+        {
+          "name": "max_EGP",
+          "value": 0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "max_t dry",
+          "value": 0,
+          "unit": "t dry",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "financials": [
+        {
+          "name": "cost",
+          "value": 1760.0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "saving",
+          "value": 8240.0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "environment": [
+        {
+          "name": "footprint",
+          "value": 830.0,
+          "unit": "kgCO2e",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "subproblem_witnesses": [
+        "fixture-prebooked-lanes"
+      ],
+      "checks": [
+        {
+          "rule_id": "independent-replay",
+          "verdict": "pass",
+          "reason": "Rebuilt from stock, lots, yields, trip windows and party terms.",
+          "source_refs": [
+            "nominal-in"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "contract": "ScenarioComparison",
+    "meta": {
+      "record_id": "nominal-comparison",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H08",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "baseline_id": "all-virgin",
+      "functional_unit": "10 dry t delivered",
+      "plan_refs": [
+        "nominal-validated",
+        "all-virgin"
+      ],
+      "metrics": [
+        {
+          "plan_ref": "nominal-validated",
+          "metrics": [
+            {
+              "name": "external-cost",
+              "value": 1760.0,
+              "unit": "EGP",
+              "basis": "10 t dry delivered; synthetic baseline"
+            },
+            {
+              "name": "footprint",
+              "value": 830.0,
+              "unit": "kgCO2e",
+              "basis": "10 t dry delivered; synthetic baseline"
+            }
+          ],
+          "status": "optimal"
+        },
+        {
+          "plan_ref": "all-virgin",
+          "metrics": [
+            {
+              "name": "external-cost",
+              "value": 10000,
+              "unit": "EGP",
+              "basis": "10 t dry delivered; synthetic baseline"
+            },
+            {
+              "name": "footprint",
+              "value": 4000,
+              "unit": "kgCO2e",
+              "basis": "10 t dry delivered; synthetic baseline"
+            }
+          ],
+          "status": "feasible"
+        }
+      ],
+      "non_dominated": [
+        "nominal-validated"
+      ],
+      "preference": "minimum external cost within scenario",
+      "selected_id": "nominal-validated",
+      "limitations": [
+        "Baseline is arithmetic on the same service. Each budget is a separate decision context."
+      ]
+    }
+  },
+  {
+    "contract": "DecisionCertificate",
+    "meta": {
+      "record_id": "nominal-certificate",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H09",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "nominal",
+      "plan_ref": "nominal-validated",
+      "scenario_ref": "nominal-comparison",
+      "scope_hash": "56bf936ac8a1d5133c9f4bf7c4e60fbee1435a179153182a454aef7d72d2324a",
+      "status": "optimal",
+      "bound": 1760.0,
+      "gap": 0.0,
+      "evidence_sections": [
+        {
+          "kind": "mathematical",
+          "status": "checked",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Recorded incumbent, bound and gap for frozen candidate set."
+        },
+        {
+          "kind": "technical",
+          "status": "checked",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Lot and stage interval checks against the fixture buyer specification."
+        },
+        {
+          "kind": "financial",
+          "status": "checked",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Independent party gains sum to system saving."
+        },
+        {
+          "kind": "logistics",
+          "status": "checked",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Prebooked lane payload and arrival windows checked."
+        },
+        {
+          "kind": "environmental",
+          "status": "conditional",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Illustrative factors and virgin baseline only."
+        },
+        {
+          "kind": "regulatory",
+          "status": "conditional",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Synthetic assumption; production requires current owner-signed evidence."
+        },
+        {
+          "kind": "risk",
+          "status": "conditional",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Single-window fixture; reliability history absent."
+        },
+        {
+          "kind": "traceability",
+          "status": "checked",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Hashed fixture, instance and identified rule outcomes."
+        },
+        {
+          "kind": "execution",
+          "status": "conditional",
+          "refs": [
+            "nominal-validated"
+          ],
+          "detail": "Parties have not approved a real transaction."
+        }
+      ],
+      "selection_reason": "Lowest modeled external cost within this scenario.",
+      "exclusions": [
+        "B-direct",
+        "C-direct"
+      ],
+      "approval_state": "proposed",
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "OptimizationInput",
+    "meta": {
+      "record_id": "carbon-budget-in",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H01",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "carbon-budget",
+      "scenario_id": "carbon-budget",
+      "scope_hash": "f55fd31dcaf1aa07046db8cb48b8a61a5c304ec5adb736a2611ef11eec91d6bc",
+      "variables": [
+        {
+          "id": "input-A-road",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-A-consolidated",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-B-sorted",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-road",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-consolidated",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-B-sorted",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "virgin",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        }
+      ],
+      "rows": [
+        {
+          "id": "prebooked-trip-A-road",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": -5.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "demand",
+          "lower": 10.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 0.8
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-A",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-B",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "sorter",
+          "lower": null,
+          "upper": 5.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "supplier participation",
+          "lower": 0.0,
+          "upper": null,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 75.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "buyer participation",
+          "lower": null,
+          "upper": 10000.0,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 150.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 275.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "carbon budget",
+          "lower": null,
+          "upper": 650.0,
+          "unit": "kgCO2e",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 65.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 25.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 88.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 400.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "id": "system-cost",
+          "sense": "min",
+          "unit": "EGP",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 80.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 110.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 200.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ]
+        },
+        {
+          "id": "footprint",
+          "sense": "min",
+          "unit": "kgCO2e",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 65.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 25.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 88.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 400.0
+            }
+          ]
+        }
+      ],
+      "epsilon_limits": [
+        {
+          "objective_id": "footprint",
+          "upper": 650,
+          "lower": null,
+          "unit": "kgCO2e"
+        }
+      ],
+      "currency": "EGP",
+      "candidate_refs": [
+        {
+          "id": "match-A-road",
+          "revision": 1
+        },
+        {
+          "id": "match-A-consolidated",
+          "revision": 1
+        },
+        {
+          "id": "match-B-sorted",
+          "revision": 1
+        }
+      ],
+      "all_inputs": [
+        {
+          "id": "fixture-v1",
+          "revision": 1
+        }
+      ],
+      "route_mode": "certified_lanes",
+      "solver_family": "MILP"
+    }
+  },
+  {
+    "contract": "OptimizationResult",
+    "meta": {
+      "record_id": "carbon-budget-out",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H02",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "carbon-budget",
+      "solver": "SciPy milp / bundled HiGHS",
+      "solver_version": "scipy-1.17.0",
+      "native_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "has_incumbent": true,
+      "sense": "min",
+      "values": [
+        {
+          "var": "input-A-road",
+          "value": 0.0
+        },
+        {
+          "var": "input-A-consolidated",
+          "value": 6.0
+        },
+        {
+          "var": "input-B-sorted",
+          "value": 5.0
+        },
+        {
+          "var": "trip-A-road",
+          "value": 0.0
+        },
+        {
+          "var": "trip-A-consolidated",
+          "value": 1.0
+        },
+        {
+          "var": "trip-B-sorted",
+          "value": 1.0
+        },
+        {
+          "var": "virgin",
+          "value": 0.0
+        }
+      ],
+      "objective": 2000.0,
+      "best_bound": 2000.0,
+      "relative_gap": 0.0,
+      "solve_seconds": 0.003777,
+      "scope_hash": "f55fd31dcaf1aa07046db8cb48b8a61a5c304ec5adb736a2611ef11eec91d6bc"
+    }
+  },
+  {
+    "contract": "ValidatedPlan",
+    "meta": {
+      "record_id": "carbon-budget-validated",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H07",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "carbon-budget",
+      "result_ref": "carbon-budget-out",
+      "validation": "pass",
+      "row_checks": [
+        {
+          "id": "prebooked-trip-A-road",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "demand",
+          "activity": 10.0,
+          "lower": 10.0,
+          "upper": 10.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "lot-A",
+          "activity": 6.0,
+          "lower": null,
+          "upper": 6.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "lot-B",
+          "activity": 5.0,
+          "lower": null,
+          "upper": 6.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "sorter",
+          "activity": 5.0,
+          "lower": null,
+          "upper": 5.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "supplier participation",
+          "activity": 615.0,
+          "lower": 0.0,
+          "upper": null,
+          "violation": 0,
+          "unit": "EGP"
+        },
+        {
+          "id": "buyer participation",
+          "activity": 2615.0,
+          "lower": null,
+          "upper": 10000.0,
+          "violation": 0,
+          "unit": "EGP"
+        },
+        {
+          "id": "carbon budget",
+          "activity": 590.0,
+          "lower": null,
+          "upper": 650.0,
+          "violation": 0,
+          "unit": "kgCO2e"
+        }
+      ],
+      "max_residual": 0,
+      "unit_residuals": [
+        {
+          "name": "max_EGP",
+          "value": 0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "max_kgCO2e",
+          "value": 0,
+          "unit": "kgCO2e",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "max_t dry",
+          "value": 0,
+          "unit": "t dry",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "financials": [
+        {
+          "name": "cost",
+          "value": 2000.0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "saving",
+          "value": 8000.0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "environment": [
+        {
+          "name": "footprint",
+          "value": 590.0,
+          "unit": "kgCO2e",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "subproblem_witnesses": [
+        "fixture-prebooked-lanes"
+      ],
+      "checks": [
+        {
+          "rule_id": "independent-replay",
+          "verdict": "pass",
+          "reason": "Rebuilt from stock, lots, yields, trip windows and party terms.",
+          "source_refs": [
+            "carbon-budget-in"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "contract": "ScenarioComparison",
+    "meta": {
+      "record_id": "carbon-budget-comparison",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H08",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "baseline_id": "all-virgin",
+      "functional_unit": "10 dry t delivered",
+      "plan_refs": [
+        "carbon-budget-validated",
+        "all-virgin"
+      ],
+      "metrics": [
+        {
+          "plan_ref": "carbon-budget-validated",
+          "metrics": [
+            {
+              "name": "external-cost",
+              "value": 2000.0,
+              "unit": "EGP",
+              "basis": "10 t dry delivered; synthetic baseline"
+            },
+            {
+              "name": "footprint",
+              "value": 590.0,
+              "unit": "kgCO2e",
+              "basis": "10 t dry delivered; synthetic baseline"
+            }
+          ],
+          "status": "optimal"
+        },
+        {
+          "plan_ref": "all-virgin",
+          "metrics": [
+            {
+              "name": "external-cost",
+              "value": 10000,
+              "unit": "EGP",
+              "basis": "10 t dry delivered; synthetic baseline"
+            },
+            {
+              "name": "footprint",
+              "value": 4000,
+              "unit": "kgCO2e",
+              "basis": "10 t dry delivered; synthetic baseline"
+            }
+          ],
+          "status": "infeasible"
+        }
+      ],
+      "non_dominated": [
+        "carbon-budget-validated"
+      ],
+      "preference": "minimum external cost within scenario",
+      "selected_id": "carbon-budget-validated",
+      "limitations": [
+        "Baseline is arithmetic on the same service. Each budget is a separate decision context."
+      ]
+    }
+  },
+  {
+    "contract": "DecisionCertificate",
+    "meta": {
+      "record_id": "carbon-budget-certificate",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H09",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "carbon-budget",
+      "plan_ref": "carbon-budget-validated",
+      "scenario_ref": "carbon-budget-comparison",
+      "scope_hash": "f55fd31dcaf1aa07046db8cb48b8a61a5c304ec5adb736a2611ef11eec91d6bc",
+      "status": "optimal",
+      "bound": 2000.0,
+      "gap": 0.0,
+      "evidence_sections": [
+        {
+          "kind": "mathematical",
+          "status": "checked",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Recorded incumbent, bound and gap for frozen candidate set."
+        },
+        {
+          "kind": "technical",
+          "status": "checked",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Lot and stage interval checks against the fixture buyer specification."
+        },
+        {
+          "kind": "financial",
+          "status": "checked",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Independent party gains sum to system saving."
+        },
+        {
+          "kind": "logistics",
+          "status": "checked",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Prebooked lane payload and arrival windows checked."
+        },
+        {
+          "kind": "environmental",
+          "status": "conditional",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Illustrative factors and virgin baseline only."
+        },
+        {
+          "kind": "regulatory",
+          "status": "conditional",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Synthetic assumption; production requires current owner-signed evidence."
+        },
+        {
+          "kind": "risk",
+          "status": "conditional",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Single-window fixture; reliability history absent."
+        },
+        {
+          "kind": "traceability",
+          "status": "checked",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Hashed fixture, instance and identified rule outcomes."
+        },
+        {
+          "kind": "execution",
+          "status": "conditional",
+          "refs": [
+            "carbon-budget-validated"
+          ],
+          "detail": "Parties have not approved a real transaction."
+        }
+      ],
+      "selection_reason": "Lowest modeled external cost within this scenario.",
+      "exclusions": [
+        "B-direct",
+        "C-direct"
+      ],
+      "approval_state": "proposed",
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "OptimizationInput",
+    "meta": {
+      "record_id": "sorter-disruption-in",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H01",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "sorter-disruption",
+      "scenario_id": "sorter-disruption",
+      "scope_hash": "75f4f6c575d7a206b79b945c9d6dfba9b73f464cb65875b689d34e147b082794",
+      "variables": [
+        {
+          "id": "input-A-road",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-A-consolidated",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-B-sorted",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-road",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-consolidated",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-B-sorted",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "virgin",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        }
+      ],
+      "rows": [
+        {
+          "id": "prebooked-trip-A-road",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": -5.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "demand",
+          "lower": 10.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 0.8
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-A",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-B",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "sorter",
+          "lower": null,
+          "upper": 2.5,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "supplier participation",
+          "lower": 0.0,
+          "upper": null,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 75.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "buyer participation",
+          "lower": null,
+          "upper": 10000.0,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 150.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 275.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "id": "system-cost",
+          "sense": "min",
+          "unit": "EGP",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 80.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 110.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 200.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ]
+        },
+        {
+          "id": "footprint",
+          "sense": "min",
+          "unit": "kgCO2e",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 65.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 25.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 88.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 400.0
+            }
+          ]
+        }
+      ],
+      "epsilon_limits": [],
+      "currency": "EGP",
+      "candidate_refs": [
+        {
+          "id": "match-A-road",
+          "revision": 1
+        },
+        {
+          "id": "match-A-consolidated",
+          "revision": 1
+        },
+        {
+          "id": "match-B-sorted",
+          "revision": 1
+        }
+      ],
+      "all_inputs": [
+        {
+          "id": "fixture-v1",
+          "revision": 1
+        }
+      ],
+      "route_mode": "certified_lanes",
+      "solver_family": "MILP"
+    }
+  },
+  {
+    "contract": "OptimizationResult",
+    "meta": {
+      "record_id": "sorter-disruption-out",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H02",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "sorter-disruption",
+      "solver": "SciPy milp / bundled HiGHS",
+      "solver_version": "scipy-1.17.0",
+      "native_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "has_incumbent": true,
+      "sense": "min",
+      "values": [
+        {
+          "var": "input-A-road",
+          "value": 6.0
+        },
+        {
+          "var": "input-A-consolidated",
+          "value": -0.0
+        },
+        {
+          "var": "input-B-sorted",
+          "value": 2.5
+        },
+        {
+          "var": "trip-A-road",
+          "value": 1.0
+        },
+        {
+          "var": "trip-A-consolidated",
+          "value": 0.0
+        },
+        {
+          "var": "trip-B-sorted",
+          "value": 1.0
+        },
+        {
+          "var": "virgin",
+          "value": 2.0
+        }
+      ],
+      "objective": 3260.0,
+      "best_bound": 3260.0,
+      "relative_gap": 0.0,
+      "solve_seconds": 0.001345,
+      "scope_hash": "75f4f6c575d7a206b79b945c9d6dfba9b73f464cb65875b689d34e147b082794"
+    }
+  },
+  {
+    "contract": "ValidatedPlan",
+    "meta": {
+      "record_id": "sorter-disruption-validated",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H07",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "sorter-disruption",
+      "result_ref": "sorter-disruption-out",
+      "validation": "pass",
+      "row_checks": [
+        {
+          "id": "prebooked-trip-A-road",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "activity": 0.0,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "activity": -2.5,
+          "lower": null,
+          "upper": 0.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "demand",
+          "activity": 10.0,
+          "lower": 10.0,
+          "upper": 10.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "lot-A",
+          "activity": 6.0,
+          "lower": null,
+          "upper": 6.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "lot-B",
+          "activity": 2.5,
+          "lower": null,
+          "upper": 6.0,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "sorter",
+          "activity": 2.5,
+          "lower": null,
+          "upper": 2.5,
+          "violation": 0,
+          "unit": "t dry"
+        },
+        {
+          "id": "supplier participation",
+          "activity": 427.5,
+          "lower": 0.0,
+          "upper": null,
+          "violation": 0,
+          "unit": "EGP"
+        },
+        {
+          "id": "buyer participation",
+          "activity": 3687.5,
+          "lower": null,
+          "upper": 10000.0,
+          "violation": 0,
+          "unit": "EGP"
+        }
+      ],
+      "max_residual": 0,
+      "unit_residuals": [
+        {
+          "name": "max_EGP",
+          "value": 0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "max_t dry",
+          "value": 0,
+          "unit": "t dry",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "financials": [
+        {
+          "name": "cost",
+          "value": 3260.0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        },
+        {
+          "name": "saving",
+          "value": 6740.0,
+          "unit": "EGP",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "environment": [
+        {
+          "name": "footprint",
+          "value": 1410.0,
+          "unit": "kgCO2e",
+          "basis": "10 t dry delivered; synthetic baseline"
+        }
+      ],
+      "subproblem_witnesses": [
+        "fixture-prebooked-lanes"
+      ],
+      "checks": [
+        {
+          "rule_id": "independent-replay",
+          "verdict": "pass",
+          "reason": "Rebuilt from stock, lots, yields, trip windows and party terms.",
+          "source_refs": [
+            "sorter-disruption-in"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "contract": "ScenarioComparison",
+    "meta": {
+      "record_id": "sorter-disruption-comparison",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H08",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "baseline_id": "all-virgin",
+      "functional_unit": "10 dry t delivered",
+      "plan_refs": [
+        "sorter-disruption-validated",
+        "all-virgin"
+      ],
+      "metrics": [
+        {
+          "plan_ref": "sorter-disruption-validated",
+          "metrics": [
+            {
+              "name": "external-cost",
+              "value": 3260.0,
+              "unit": "EGP",
+              "basis": "10 t dry delivered; synthetic baseline"
+            },
+            {
+              "name": "footprint",
+              "value": 1410.0,
+              "unit": "kgCO2e",
+              "basis": "10 t dry delivered; synthetic baseline"
+            }
+          ],
+          "status": "optimal"
+        },
+        {
+          "plan_ref": "all-virgin",
+          "metrics": [
+            {
+              "name": "external-cost",
+              "value": 10000,
+              "unit": "EGP",
+              "basis": "10 t dry delivered; synthetic baseline"
+            },
+            {
+              "name": "footprint",
+              "value": 4000,
+              "unit": "kgCO2e",
+              "basis": "10 t dry delivered; synthetic baseline"
+            }
+          ],
+          "status": "feasible"
+        }
+      ],
+      "non_dominated": [
+        "sorter-disruption-validated"
+      ],
+      "preference": "minimum external cost within scenario",
+      "selected_id": "sorter-disruption-validated",
+      "limitations": [
+        "Baseline is arithmetic on the same service. Each budget is a separate decision context."
+      ]
+    }
+  },
+  {
+    "contract": "DecisionCertificate",
+    "meta": {
+      "record_id": "sorter-disruption-certificate",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H09",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "sorter-disruption",
+      "plan_ref": "sorter-disruption-validated",
+      "scenario_ref": "sorter-disruption-comparison",
+      "scope_hash": "75f4f6c575d7a206b79b945c9d6dfba9b73f464cb65875b689d34e147b082794",
+      "status": "optimal",
+      "bound": 3260.0,
+      "gap": 0.0,
+      "evidence_sections": [
+        {
+          "kind": "mathematical",
+          "status": "checked",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Recorded incumbent, bound and gap for frozen candidate set."
+        },
+        {
+          "kind": "technical",
+          "status": "checked",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Lot and stage interval checks against the fixture buyer specification."
+        },
+        {
+          "kind": "financial",
+          "status": "checked",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Independent party gains sum to system saving."
+        },
+        {
+          "kind": "logistics",
+          "status": "checked",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Prebooked lane payload and arrival windows checked."
+        },
+        {
+          "kind": "environmental",
+          "status": "conditional",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Illustrative factors and virgin baseline only."
+        },
+        {
+          "kind": "regulatory",
+          "status": "conditional",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Synthetic assumption; production requires current owner-signed evidence."
+        },
+        {
+          "kind": "risk",
+          "status": "conditional",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Single-window fixture; reliability history absent."
+        },
+        {
+          "kind": "traceability",
+          "status": "checked",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Hashed fixture, instance and identified rule outcomes."
+        },
+        {
+          "kind": "execution",
+          "status": "conditional",
+          "refs": [
+            "sorter-disruption-validated"
+          ],
+          "detail": "Parties have not approved a real transaction."
+        }
+      ],
+      "selection_reason": "Lowest modeled external cost within this scenario.",
+      "exclusions": [
+        "B-direct",
+        "C-direct"
+      ],
+      "approval_state": "proposed",
+      "valid_until": "2026-12-10T00:00:00Z"
+    }
+  },
+  {
+    "contract": "OptimizationInput",
+    "meta": {
+      "record_id": "infeasible-carbon-budget-in",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H01",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "infeasible-carbon-budget",
+      "scenario_id": "infeasible-carbon-budget",
+      "scope_hash": "6bd7e19f6a4260951448ec18492d42acab92d1505753dc0def69d08a5c91c782",
+      "variables": [
+        {
+          "id": "input-A-road",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-A-consolidated",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "input-B-sorted",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 6.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-road",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-A-consolidated",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "trip-B-sorted",
+          "domain": "binary",
+          "lower": 0.0,
+          "upper": 1.0,
+          "unit": "trip",
+          "role": "dispatch",
+          "resource_ref": null
+        },
+        {
+          "id": "virgin",
+          "domain": "continuous",
+          "lower": 0.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "role": "mass",
+          "resource_ref": null
+        }
+      ],
+      "rows": [
+        {
+          "id": "prebooked-trip-A-road",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-A-consolidated",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": -6.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "prebooked-trip-B-sorted",
+          "lower": null,
+          "upper": 0.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": -5.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "demand",
+          "lower": 10.0,
+          "upper": 10.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 0.8
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-A",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 1.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "lot-B",
+          "lower": null,
+          "upper": 6.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "sorter",
+          "lower": null,
+          "upper": 5.0,
+          "unit": "t dry",
+          "terms": [
+            {
+              "var": "input-B-sorted",
+              "coefficient": 1.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "supplier participation",
+          "lower": 0.0,
+          "upper": null,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 40.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 75.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "buyer participation",
+          "lower": null,
+          "upper": 10000.0,
+          "unit": "EGP",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 150.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 275.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        },
+        {
+          "id": "carbon budget",
+          "lower": null,
+          "upper": 300.0,
+          "unit": "kgCO2e",
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 65.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 25.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 88.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 400.0
+            }
+          ],
+          "source_refs": [
+            "fixture-v1"
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "id": "system-cost",
+          "sense": "min",
+          "unit": "EGP",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 80.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 110.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 200.0
+            },
+            {
+              "var": "trip-A-road",
+              "coefficient": 120.0
+            },
+            {
+              "var": "trip-A-consolidated",
+              "coefficient": 180.0
+            },
+            {
+              "var": "trip-B-sorted",
+              "coefficient": 160.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 1000.0
+            }
+          ]
+        },
+        {
+          "id": "footprint",
+          "sense": "min",
+          "unit": "kgCO2e",
+          "constant": 0,
+          "terms": [
+            {
+              "var": "input-A-road",
+              "coefficient": 65.0
+            },
+            {
+              "var": "input-A-consolidated",
+              "coefficient": 25.0
+            },
+            {
+              "var": "input-B-sorted",
+              "coefficient": 88.0
+            },
+            {
+              "var": "virgin",
+              "coefficient": 400.0
+            }
+          ]
+        }
+      ],
+      "epsilon_limits": [
+        {
+          "objective_id": "footprint",
+          "upper": 300,
+          "lower": null,
+          "unit": "kgCO2e"
+        }
+      ],
+      "currency": "EGP",
+      "candidate_refs": [
+        {
+          "id": "match-A-road",
+          "revision": 1
+        },
+        {
+          "id": "match-A-consolidated",
+          "revision": 1
+        },
+        {
+          "id": "match-B-sorted",
+          "revision": 1
+        }
+      ],
+      "all_inputs": [
+        {
+          "id": "fixture-v1",
+          "revision": 1
+        }
+      ],
+      "route_mode": "certified_lanes",
+      "solver_family": "MILP"
+    }
+  },
+  {
+    "contract": "OptimizationResult",
+    "meta": {
+      "record_id": "infeasible-carbon-budget-out",
+      "record_revision": 1,
+      "schema_version": "1.0.0",
+      "scope_id": "exchange-fixture",
+      "visibility": "network_scoped",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "recorded_at": "2026-12-09T06:00:00Z",
+      "producer": "H02",
+      "confidence": null,
+      "confidence_basis": "not_applicable",
+      "provenance": [
+        {
+          "id": "fixture-v1",
+          "kind": "fixture",
+          "digest": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+          "locator": "fixture-attestation-1",
+          "observed_at": "2026-12-09T06:00:00Z"
+        }
+      ],
+      "missing_fields": [],
+      "supersedes": null,
+      "access_epoch": 1
+    },
+    "payload": {
+      "instance_id": "infeasible-carbon-budget",
+      "solver": "SciPy milp / bundled HiGHS",
+      "solver_version": "scipy-1.17.0",
+      "native_status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "status": "infeasible",
+      "has_incumbent": false,
+      "sense": "min",
+      "values": [],
+      "objective": null,
+      "best_bound": null,
+      "relative_gap": null,
+      "solve_seconds": 0.000883,
+      "scope_hash": "6bd7e19f6a4260951448ec18492d42acab92d1505753dc0def69d08a5c91c782"
+    }
+  }
+]

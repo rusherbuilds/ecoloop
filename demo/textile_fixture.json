@@ -1,0 +1,28 @@
+{
+  "fixture": "illustrative Egyptian pre-consumer textile exchange, one delivery day",
+  "as_of": "2026-12-09T06:00:00Z",
+  "currency": "EGP",
+  "buyer": {"required_output_t": 10, "min_cotton_mass_fraction": 0.95, "basis": "dry", "method": "LAB-Q1", "delivery_deadline_min": 540},
+  "baseline": {"virgin_cost_per_t": 1000, "virgin_kgco2e_per_t": 400, "discard_credit_per_t": 0},
+  "lots": {
+    "A": {"available_t": 6, "cotton": [0.96, 0.98], "grant": true, "basis": "dry", "method": "LAB-Q1", "sample_ref": "assay-A-01", "valid_until": "2026-12-10T00:00:00Z"},
+    "B": {"available_t": 6, "cotton": [0.83, 0.86], "grant": true, "basis": "dry", "method": "LAB-Q1", "sample_ref": "assay-B-01", "valid_until": "2026-12-10T00:00:00Z"},
+    "C": {"available_t": 12, "cotton": null, "grant": true, "basis": "dry", "method": "LAB-Q1", "sample_ref": null, "valid_until": "2026-12-10T00:00:00Z"},
+    "D": {"available_t": 10, "cotton": [0.98, 0.99], "grant": false, "basis": "dry", "method": "LAB-Q1", "sample_ref": "assay-D-01", "valid_until": "2026-12-10T00:00:00Z"}
+  },
+  "processor": {"resource": "sorter-P", "input_capacity_t": 5, "eligible_lot": "B", "min_input_cotton": 0.8, "output_cotton": [0.96,0.98], "guaranteed_yield": 0.8, "reference": "lot-B-pilot-sort-Q1", "basis": "dry", "method": "LAB-Q1", "residue_destination": "approved-residual-service", "valid_until": "2026-12-10T00:00:00Z"},
+  "options": [
+    {"id":"A-road","lot":"A","step":"direct","var_cost":80,"trip_cost":120,"payload_t":6,"kgco2e_per_input_t":65,"supplier_prep_per_t":80,"transfer_per_t":120,"arrive_min":375},
+    {"id":"A-consolidated","lot":"A","step":"direct","var_cost":110,"trip_cost":180,"payload_t":6,"kgco2e_per_input_t":25,"supplier_prep_per_t":80,"transfer_per_t":120,"arrive_min":455},
+    {"id":"B-direct","lot":"B","step":"direct","var_cost":65,"trip_cost":100,"payload_t":6,"kgco2e_per_input_t":45,"supplier_prep_per_t":45,"transfer_per_t":120,"arrive_min":370},
+    {"id":"B-sorted","lot":"B","step":"sort","var_cost":200,"trip_cost":160,"payload_t":5,"kgco2e_per_input_t":88,"supplier_prep_per_t":45,"transfer_per_t":120,"arrive_min":490},
+    {"id":"C-direct","lot":"C","step":"direct","var_cost":25,"trip_cost":40,"payload_t":12,"kgco2e_per_input_t":20,"supplier_prep_per_t":25,"transfer_per_t":120,"arrive_min":390},
+    {"id":"D-direct","lot":"D","step":"direct","var_cost":30,"trip_cost":90,"payload_t":10,"kgco2e_per_input_t":20,"supplier_prep_per_t":30,"transfer_per_t":120,"arrive_min":385}
+  ],
+  "scenarios":[
+    {"id":"nominal","sorter_t":5,"emissions_cap_kg":null},
+    {"id":"carbon-budget","sorter_t":5,"emissions_cap_kg":650},
+    {"id":"sorter-disruption","sorter_t":2.5,"emissions_cap_kg":null},
+    {"id":"infeasible-carbon-budget","sorter_t":5,"emissions_cap_kg":300}
+  ]
+}

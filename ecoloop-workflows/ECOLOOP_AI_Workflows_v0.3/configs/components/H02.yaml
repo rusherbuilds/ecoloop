@@ -1,0 +1,29 @@
+component_id: H02
+name: Allocation master
+kind: solver
+architecture_pattern: HiGHS LP or MILP via SciPy
+purpose: Solve allocation, activation, capacity, unmet demand or baseline alternatives
+  and objectives for the frozen snapshot. Record incumbent, bound, native status and
+  gap.
+inputs:
+- OptimizationInput
+outputs:
+- OptimizationResult
+- OptimizationResult
+- OptimizationResult
+enabled: false
+handler:
+  handler_id: builtin.solver.invoke
+  entrypoint: null
+  status: adapter_available
+  solver_slot: H02
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: solver_slot

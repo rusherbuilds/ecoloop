@@ -1,0 +1,26 @@
+component_id: S04
+name: Steward change request
+kind: input
+architecture_pattern: Versioned reference authoring
+purpose: Submit a signed mapping, buyer specification, unit dictionary or curated
+  conversion recipe with owner, jurisdiction and effective dates.
+inputs: []
+outputs:
+- ReferenceChange
+- ReferenceChange
+- ReferenceChange
+enabled: true
+handler:
+  handler_id: builtin.input.receive
+  entrypoint: null
+  status: builtin_ready
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

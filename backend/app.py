@@ -1,0 +1,859 @@
+import os
+from contextlib import asynccontextmanager
+from datetime import timedelta
+from typing import Any, Literal
+from fastapi import FastAPI, HTTPException, Depends, Request, Response, UploadFile, File
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, ConfigDict
+from sqlalchemy import insert, select, update, delete
+from . import storage as db, accounts, workflow
+from .catalog import INDEX, NODES, MASTER, SCHEMA, ROOT, WORKFLOW_ROOT, config, inventory, graph
+from .workflow_package import WorkflowPackageError, workflow_package_status, require_workflow_package
+from .fixtures import DATA, DEMO_ACCOUNTS, seed, project
+from .planning import calculate
+from .ingest import parse, save_observations, MAX_BYTES
+from .domain.base import ts
+from .solver_examples import example, invoke
+from ecoloop_runtime.errors import WorkflowError
+
+
+class Fields(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+
+class Login(Fields):
+    username: str = Field(max_length=90)
+    password: str = Field(max_length=250)
+
+
+class Solve(Fields):
+    scenario: str = "nominal"
+    quantity: float | None = Field(None, gt=0, le=1000)
+    carbon: float | None = Field(None, ge=0, le=1e8)
+    sorter: float | None = Field(None, ge=0, le=1000)
+
+
+class Grant(Fields):
+    active: bool
+    version: int = Field(ge=1)
+    audience: Literal["exchange"] = "exchange"
+    purpose: Literal["evaluate"] = "evaluate"
+
+
+class Decision(Fields):
+    decision: Literal["approve", "decline"]
+
+
+class WorkflowRun(Fields):
+    selection: list[str] | None = None
+    bindings: dict[str, dict[str, list[dict]]] = Field(default_factory=dict)
+    sample: bool = False
+    site: str | None = None
+
+
+class Lot(Fields):
+    lot_id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,50}$")
+    site: str
+    material: str = Field(min_length=1, max_length=80)
+    available_t: float = Field(ge=0, le=1e8)
+    basis: Literal["dry", "wet", "as_received"] = "dry"
+    cotton: tuple[float, float] | None = None
+    method: str = "operator"
+    sample_ref: str | None = None
+    valid_until: str
+
+
+class Site(Fields):
+    site_id: str = Field(pattern=r"^[a-z0-9_-]{2,40}$")
+    name: str = Field(min_length=2, max_length=80)
+    kind: Literal[
+        "supplier", "buyer", "processor", "carrier", "laboratory", "warehouse"
+    ]
+
+
+class EntityRegistration(Fields):
+    name: str = Field(min_length=2, max_length=120)
+    sector: str = Field(min_length=2, max_length=40)
+    capabilities: list[str] = Field(min_length=1, max_length=12)
+    cluster: str | None = None
+    capacity_t_day: float | None = Field(None, ge=0, le=1e8)
+    description: str | None = Field(None, max_length=500)
+
+
+class NetworkAnalysis(Fields):
+    objective: Literal["balanced", "cost", "carbon", "recovery"] = "balanced"
+
+
+class Observed(Fields):
+    actual_cost: float = Field(ge=0)
+    delivered_t: float = Field(ge=0)
+    training_opt_in: bool = False
+    verification_ref: str = Field(min_length=3, max_length=100)
+
+
+class Manual(Fields):
+    lot: str
+    attribute: str
+    value: float
+    unit: str
+    observed_at: str
+
+
+def create_app(database_url=None, demo=False):
+    engine = db.database(database_url)
+    prefix = "/api/v1"
+    from .jobs import Runner
+
+    queue = Runner(engine)
+
+    @asynccontextmanager
+    async def life(app):
+        from .migrations import upgrade
+
+        upgrade(engine)
+        with engine.begin() as c:
+            seed(c, demo)
+            if demo:
+                from .market import seed_market
+
+                seed_market(c)
+            if demo and not c.scalar(select(db.runs.c.id).limit(1)):
+                result = calculate(c, {"owner": "exchange"}, DATA["as_of"], "nominal")
+                c.execute(
+                    insert(db.runs).values(
+                        id=db.uid(),
+                        owner="exchange",
+                        epoch=db.revision(c),
+                        created=db.now(),
+                        state="proposed",
+                        data=result,
+                    )
+                )
+        queue.start()
+        try:
+            yield
+        finally:
+            queue.close()
+            engine.dispose()
+
+    app = FastAPI(
+        title="ECOLOOP NEXUS",
+        version="3.0",
+        lifespan=life,
+        docs_url="/api/docs",
+        openapi_url="/api/openapi.json",
+    )
+    app.state.engine = engine
+
+    def tx():
+        with engine.begin() as c:
+            yield c
+
+    def user(req: Request, c=Depends(tx)):
+        return accounts.current(c, req)
+
+    def clock():
+        return DATA["as_of"] if demo else db.now()
+
+    def visible_run(c, u, key, lock=False):
+        epoch = db.revision(c, lock)
+        r = db.row(
+            c,
+            select(db.runs).where(
+                db.runs.c.id == key,
+                db.runs.c.owner == u["owner"],
+                db.runs.c.epoch == epoch,
+            ),
+        )
+        if not r:
+            raise HTTPException(404, "Run unavailable in the current scope")
+        return dict(r)
+
+    def public_user(u):
+        return {k: u[k] for k in ("id", "role", "owner")}
+
+    def active_releases(c, u):
+        return {
+            r["slot"]: r
+            for r in db.rows(
+                c,
+                select(db.models).where(
+                    db.models.c.owner == u["owner"], db.models.c.state == "active"
+                ),
+            )
+            if r["data"]["epoch"] == db.revision(c)
+        }
+
+    @app.exception_handler(WorkflowPackageError)
+    async def workflow_package_unavailable(request, e):
+        return JSONResponse({"detail": str(e), "code": "WORKFLOW_PACKAGE_UNAVAILABLE"}, status_code=503)
+
+    @app.exception_handler(ValueError)
+    @app.exception_handler(WorkflowError)
+    async def invalid(request, e):
+        return JSONResponse({"detail": str(e)}, status_code=422)
+
+    @app.get(prefix + "/workflow-package/status")
+    def workflow_package_status_route(u=Depends(user)):
+        return workflow_package_status()
+
+    @app.get(prefix + "/health")
+    def health():
+        return {"service": "ECOLOOP NEXUS", "version": "3.0", "demo": demo, "workflow_package": workflow_package_status()}
+
+    @app.get(prefix + "/auth/options")
+    def options():
+        return {"demo": demo, "accounts": list(DEMO_ACCOUNTS) if demo else []}
+
+    @app.post(prefix + "/auth/login")
+    def login(data: Login, response: Response, c=Depends(tx)):
+        token, csrf, who = accounts.login(c, data.username, data.password)
+        response.set_cookie(
+            "nexus_session",
+            token,
+            httponly=True,
+            samesite="strict",
+            secure=os.environ.get("ECOLOOP_SECURE_COOKIE", "1" if os.environ.get("RAILWAY_ENVIRONMENT_NAME") else "0") == "1",
+            max_age=8 * 3600,
+            path="/",
+        )
+        return dict(user=who, csrf=csrf)
+
+    @app.get(prefix + "/auth/me")
+    def me(u=Depends(user)):
+        return dict(user=public_user(u), csrf=u["csrf"])
+
+    @app.post(prefix + "/auth/logout")
+    def logout(req: Request, res: Response, u=Depends(user), c=Depends(tx)):
+        c.execute(
+            delete(db.sessions).where(
+                db.sessions.c.id == accounts.token_hash(req.cookies["nexus_session"])
+            )
+        )
+        res.delete_cookie("nexus_session", path="/")
+        return {"ok": True}
+
+    @app.get(prefix + "/architecture")
+    def architecture(u=Depends(user), c=Depends(tx)):
+        require_workflow_package()
+        active = active_releases(c, u)
+        return dict(
+            inventory=inventory(),
+            maps=INDEX["workflows"],
+            components=[
+                dict(
+                    id=k,
+                    name=v["name"],
+                    kind=v["kind"],
+                    purpose=v["purpose"],
+                    contract=v["contract"],
+                    map=v["preferred_map"],
+                    status="active" if k in active else workflow.state(k),
+                )
+                for k, v in NODES.items()
+            ],
+            edges=MASTER["edges"],
+            contracts=list(SCHEMA["$defs"]),
+        )
+
+    @app.get(prefix + "/contracts/{key}")
+    def contract(key: str, u=Depends(user)):
+        if key not in SCHEMA["$defs"]:
+            raise HTTPException(404, "Unknown contract")
+        return SCHEMA["$defs"][key]
+
+    @app.get(prefix + "/workflows/{key}")
+    def get_work(key: str, u=Depends(user), c=Depends(tx)):
+        try:
+            w = graph(key)
+        except KeyError:
+            raise HTTPException(404, "Unknown map")
+        return dict(
+            workflow=w, plan=workflow.describe(key, enabled=active_releases(c, u))
+        )
+
+    @app.get(prefix + "/sites")
+    def sites(u=Depends(user), c=Depends(tx)):
+        from .market import book
+
+        visible = {r["site"] for r in project(c, u, clock())} | {
+            r["site"] for r in book(c, u, clock())
+        }
+        rr = db.rows(c, select(db.sites))
+        return [
+            dict(
+                id=s["id"],
+                name=s["name"],
+                kind=s["kind"],
+                data=s["data"],
+                owned=s["owner"] == u["owner"],
+            )
+            for s in rr
+            if s["owner"] == u["owner"]
+            or s["id"] in visible
+            or s["data"].get("public_profile", False)
+        ]
+
+    @app.post(prefix + "/sites", status_code=201)
+    def newsite(q: Site, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "steward", "engineer")
+        db.revision(c, True)
+        if c.scalar(select(db.sites.c.id).where(db.sites.c.id == q.site_id)):
+            raise HTTPException(409, "Unavailable site ID")
+        c.execute(
+            insert(db.sites).values(
+                id=q.site_id,
+                owner=u["owner"],
+                name=q.name,
+                kind=q.kind,
+                data={"sector": "industrial", "public_profile": False},
+            )
+        )
+        db.log(c, u, "register-site", q.site_id)
+        return {"id": q.site_id}
+
+    @app.get(prefix + "/lots")
+    def lots(u=Depends(user), c=Depends(tx)):
+        return project(c, u, clock())
+
+    @app.post(prefix + "/lots", status_code=201)
+    def newlot(q: Lot, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "steward", "engineer")
+        accounts.own_site(c, u, q.site)
+        db.revision(c, True)
+        if ts(q.valid_until).tzinfo is None or ts(q.valid_until) <= ts(clock()):
+            raise ValueError("Future timezone-aware expiry required")
+        if q.cotton is not None and not 0 <= q.cotton[0] <= q.cotton[1] <= 1:
+            raise ValueError("Cotton fraction must be an ordered interval within 0–1")
+        if c.scalar(select(db.lots.c.id).where(db.lots.c.id == q.lot_id)):
+            raise HTTPException(409, "Unavailable lot ID")
+        c.execute(
+            insert(db.lots).values(
+                id=q.lot_id,
+                site=q.site,
+                version=1,
+                data=q.model_dump(exclude={"lot_id", "site"}),
+            )
+        )
+        db.log(c, u, "create-private-lot", q.lot_id)
+        return {"id": q.lot_id, "published": False}
+
+    @app.put(prefix + "/lots/{key}/grant")
+    def share(key: str, q: Grant, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "steward")
+        epoch = db.revision(c, True)
+        lot = db.row(c, select(db.lots).where(db.lots.c.id == key))
+        if not lot:
+            raise HTTPException(404, "Lot unavailable")
+        accounts.own_site(c, u, lot["site"])
+        if q.version != lot["version"]:
+            raise HTTPException(409, "Lot changed; refresh before sharing")
+        if q.active and ts(lot["data"]["valid_until"]) <= ts(clock()):
+            raise HTTPException(409, "Passport expired")
+        old = db.row(c, select(db.grants).where(db.grants.c.lot == key))
+        if bool(old and old["active"]) == q.active:
+            return {"active": q.active, "epoch": epoch, "version": q.version}
+        vals = dict(
+            active=int(q.active),
+            audience=q.audience,
+            purpose=q.purpose,
+            expires=lot["data"]["valid_until"],
+            epoch=epoch + 1,
+        )
+        if old:
+            c.execute(update(db.grants).where(db.grants.c.lot == key).values(**vals))
+        else:
+            c.execute(insert(db.grants).values(lot=key, **vals))
+        c.execute(
+            update(db.lots).where(db.lots.c.id == key).values(version=q.version + 1)
+        )
+        from .publication import publish
+
+        if q.active:
+            publish(c, key, clock())
+        db.advance(c)
+        db.log(c, u, "publish" if q.active else "withdraw", key)
+        return {"active": q.active, "epoch": epoch + 1, "version": q.version + 1}
+
+    @app.get(prefix + "/network")
+    def network(u=Depends(user), c=Depends(tx)):
+        nodes = sites(u, c)
+        permitted = {s["id"] for s in nodes}
+        public = project(c, {"owner": "exchange"}, clock())
+        has = {r["id"] for r in public}
+        lanes = [
+            ("nile", "cairo", "A", "direct"),
+            ("delta", "recovery", "B", "sorting"),
+            ("recovery", "cairo", "B", "recovered"),
+            ("nile", "lab", "C", "assay"),
+        ]
+        return dict(
+            nodes=nodes,
+            edges=[
+                dict(source=a, target=b, lot=k, kind=kind)
+                for a, b, k, kind in lanes
+                if k in has and a in permitted and b in permitted
+            ],
+            epoch=db.revision(c),
+            as_of=clock(),
+        )
+
+    @app.get(prefix + "/connection-ground")
+    def connection_ground(u=Depends(user), c=Depends(tx)):
+        if not demo:
+            raise HTTPException(409, "The 200-entity synthetic Connection Ground is available only in isolated demo mode")
+        from .connection_ground import load_demo_network, add_registered_entities
+
+        base = load_demo_network()
+        custom = db.rows(
+            c,
+            select(db.connection_entities).where(db.connection_entities.c.owner == u["owner"]),
+        )
+        payload = add_registered_entities(base, custom)
+        payload.pop("candidate_paths", None)
+        return payload
+
+    @app.get(prefix + "/connection-ground/ai-status")
+    def connection_ground_ai_status(u=Depends(user)):
+        require_workflow_package()
+        model_slots = []
+        model_root = WORKFLOW_ROOT / "configs" / "models"
+        for path in sorted(model_root.glob("*.yaml")):
+            if path.stem == "index":
+                continue
+            try:
+                import yaml
+                raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+                model_slots.append({
+                    "id": path.stem,
+                    "name": raw.get("component_name", path.stem),
+                    "enabled": bool(raw.get("enabled", False)),
+                    "model_id": raw.get("model_id"),
+                    "artifact_path": raw.get("artifact_path"),
+                    "status": "bound" if raw.get("enabled") and (raw.get("model_id") or raw.get("artifact_path")) else "unbound",
+                })
+            except Exception:
+                model_slots.append({"id": path.stem, "name": path.stem, "enabled": False, "status": "configuration_error"})
+        h02 = config("solvers", "H02")
+        return {
+            "workflow_runtime": "connected",
+            "workflow_map": "X1",
+            "allocation_component": "H02",
+            "allocation_engine": h02.get("package", "SciPy / HiGHS"),
+            "allocation_enabled": bool(h02.get("enabled")),
+            "candidate_retrieval": "deterministic_demo_fallback",
+            "neural_models": model_slots,
+            "bound_neural_models": sum(1 for m in model_slots if m["status"] == "bound"),
+            "notice": "Neural model slots remain unbound in the supplied architecture. The demo uses deterministic retrieval and the connected H02 MILP workflow.",
+        }
+
+    @app.post(prefix + "/connection-ground/analyze")
+    def analyze_connection_ground(q: NetworkAnalysis, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "planner", "engineer")
+        if not demo:
+            raise HTTPException(409, "Synthetic network optimization is available only in isolated demo mode")
+        from .connection_ground import load_demo_network, analyze_network
+
+        network_data = load_demo_network()
+        result = analyze_network(network_data, q.objective)
+        db.log(c, u, "connection-ground-optimize", network_data["network_id"], {
+            "objective": q.objective,
+            "candidate_count": result.get("summary", {}).get("candidate_count"),
+            "selected_count": result.get("summary", {}).get("selected_count"),
+            "solver": result.get("solver", {}).get("component"),
+            "status": result.get("status"),
+        })
+        return result
+
+    @app.post(prefix + "/connection-ground/entities", status_code=201)
+    def register_connection_entity(q: EntityRegistration, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "planner", "engineer", "steward")
+        if not demo:
+            raise HTTPException(409, "Demo entity registration is available only in isolated demo mode")
+        from .connection_ground import (
+            SECTOR_BY_ID, CLUSTERS, CATEGORY_LABELS, CAPABILITY_LABELS,
+        )
+        allowed = set(CAPABILITY_LABELS)
+        capabilities = list(dict.fromkeys(q.capabilities))
+        unknown = sorted(set(capabilities) - allowed)
+        if unknown:
+            raise ValueError("Unsupported capabilities: " + ", ".join(unknown))
+        if q.sector not in SECTOR_BY_ID:
+            raise ValueError("Unknown industrial sector")
+        cluster = next((x for x in CLUSTERS if x["id"] == q.cluster), None) if q.cluster else next(x for x in CLUSTERS if x["sector"] == q.sector)
+        if not cluster:
+            raise ValueError("Unknown industrial cluster")
+        category_order = [
+            ("manufacturing", "manufacturer"), ("waste_generation", "manufacturer"),
+            ("material_consumption", "manufacturer"), ("recycling", "recycler"),
+            ("material_processing", "processor"), ("laboratory_testing", "laboratory"),
+            ("quality_certification", "laboratory"), ("transportation", "carrier"),
+            ("reverse_logistics", "carrier"), ("storage", "warehouse"),
+            ("cross_docking", "warehouse"), ("waste_collection", "waste_manager"),
+            ("sorting", "waste_manager"), ("raw_material_supply", "supplier"),
+            ("material_trading", "trader"), ("waste_treatment", "treatment"),
+            ("hazardous_material_handling", "treatment"),
+        ]
+        category = next((cat for cap, cat in category_order if cap in capabilities), "manufacturer")
+        entity_id = "ENT-" + db.uid()[:10].upper()
+        import random
+        seed_value = int(entity_id[-8:], 16)
+        rng = random.Random(seed_value)
+        data = {
+            "category": category,
+            "category_label": CATEGORY_LABELS[category],
+            "sector_label": SECTOR_BY_ID[q.sector][1],
+            "cluster": cluster["id"],
+            "cluster_name": cluster["name"],
+            "x": round(cluster["x"] + rng.uniform(-6, 6), 3),
+            "z": round(cluster["z"] + rng.uniform(-6, 6), 3),
+            "capacity_t_day": q.capacity_t_day,
+            "description": q.description,
+            "profile_status": "needs_operational_profile",
+            "visibility": "private",
+            "synthetic": False,
+        }
+        c.execute(insert(db.connection_entities).values(
+            id=entity_id, owner=u["owner"], name=q.name, sector=q.sector,
+            capabilities=capabilities, data=data, created=db.now(),
+        ))
+        db.log(c, u, "register-connection-entity", entity_id, {"category": category, "capabilities": capabilities})
+        return {"id": entity_id, "name": q.name, "category": category, "capabilities": capabilities, "profile_status": "needs_operational_profile", "visible": True}
+
+    @app.get(prefix + "/scenarios")
+    def scenarios(u=Depends(user)):
+        return DATA["scenarios"] if demo else []
+
+    @app.get(prefix + "/runs")
+    def runs(u=Depends(user), c=Depends(tx)):
+        rr = db.rows(
+            c,
+            select(db.runs)
+            .where(db.runs.c.owner == u["owner"], db.runs.c.epoch == db.revision(c))
+            .order_by(db.runs.c.created.desc())
+            .limit(100),
+        )
+        return [
+            dict(
+                id=r["id"],
+                created=r["created"],
+                state=r["state"],
+                scenario=r["data"]["scenario"]["id"],
+                status=r["data"]["result"]["status"],
+                cost=r["data"]["result"].get("objective_EGP"),
+                carbon=r["data"]["result"].get("plan", {}).get("kgCO2e"),
+            )
+            for r in rr
+        ]
+
+    @app.post(prefix + "/runs", status_code=201)
+    def solve(q: Solve, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "planner")
+        epoch = db.revision(c, True)
+        if not demo:
+            raise HTTPException(
+                409,
+                "Install a commissioned planning fixture and site rules before running live allocation",
+            )
+        data = calculate(c, u, clock(), q.scenario, q.quantity, q.carbon, q.sorter)
+        key = db.uid()
+        c.execute(
+            insert(db.runs).values(
+                id=key,
+                owner=u["owner"],
+                epoch=epoch,
+                created=db.now(),
+                state="proposed" if data["result"]["has_incumbent"] else "no_plan",
+                data=data,
+            )
+        )
+        db.log(c, u, "solve", key, {"scenario": q.scenario})
+        return {"id": key, "status": data["result"]["status"]}
+
+    @app.get(prefix + "/runs/{key}")
+    def detail(key: str, u=Depends(user), c=Depends(tx)):
+        return visible_run(c, u, key)
+
+    @app.get(prefix + "/runs/{key}/certificate")
+    def certificate(key: str, u=Depends(user), c=Depends(tx)):
+        r = visible_run(c, u, key)
+        raw = next(
+            (t["payload"] for t in r["data"]["trace"] if t["node"] == "H09"), None
+        )
+        if not raw:
+            raise HTTPException(409, "No independently verified incumbent")
+        cert = dict(raw, approval_state=r["state"])
+        return dict(
+            run_id=key,
+            data_class=r["data"]["data_class"],
+            certificate=cert,
+            sha256=db.digest(cert),
+            trace=[
+                {k: v for k, v in t.items() if k != "payload"}
+                for t in r["data"]["trace"]
+            ],
+        )
+
+    @app.post(prefix + "/runs/{key}/decision")
+    def decide(key: str, q: Decision, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "approver")
+        r = visible_run(c, u, key, True)
+        dest = "approved" if q.decision == "approve" else "declined"
+        if r["state"] == dest:
+            return {"state": dest}
+        if r["state"] != "proposed":
+            raise HTTPException(409, "Only a current verified proposal can be decided")
+        cert = certificate(key, u, c)["certificate"]
+        if ts(cert["valid_until"]) <= ts(clock()):
+            raise HTTPException(409, "Certificate expired")
+        if dest == "approved":
+            caps = {o["id"]: o for o in DATA["options"]}
+            resources = {}
+            for item in r["data"]["result"]["plan"]["allocations"]:
+                o = caps[item["option"]]
+                k = "lot-" + o["lot"]
+                resources[k] = resources.get(k, 0) + item["input_t"]
+                resources["lane-" + o["id"]] = item["trips"]
+                if o["step"] == "sort":
+                    resources["sorter-P"] = (
+                        resources.get("sorter-P", 0) + item["input_t"]
+                    )
+            for k, amt in resources.items():
+                cap = (
+                    DATA["processor"]["input_capacity_t"]
+                    if k == "sorter-P"
+                    else 1
+                    if k.startswith("lane-")
+                    else c.scalar(select(db.lots.c.data).where(db.lots.c.id == k[4:]))[
+                        "available_t"
+                    ]
+                )
+                used = sum(
+                    float(x)
+                    for x in c.scalars(
+                        select(db.reservations.c.amount).where(
+                            db.reservations.c.resource == k
+                        )
+                    )
+                )
+                if used + amt > cap + 1e-7:
+                    raise HTTPException(409, "Capacity already committed for " + k)
+            for k, amt in resources.items():
+                c.execute(
+                    insert(db.reservations).values(
+                        id=db.uid(), run=key, resource=k, amount=str(amt)
+                    )
+                )
+        c.execute(update(db.runs).where(db.runs.c.id == key).values(state=dest))
+        db.log(c, u, dest, key, {"proposed_certificate_sha256": db.digest(cert)})
+        return {"state": dest}
+
+    @app.post(prefix + "/runs/{key}/outcomes")
+    def outcome(key: str, q: Observed, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "approver")
+        r = visible_run(c, u, key, True)
+        if r["state"] != "approved":
+            raise HTTPException(409, "Approve before recording an outcome")
+        existing = db.row(c, select(db.outcomes).where(db.outcomes.c.run == key))
+        if existing:
+            if existing["data"] == q.model_dump():
+                return {"id": existing["id"]}
+            raise HTTPException(409, "A verified outcome already exists")
+        oid = db.uid()
+        c.execute(
+            insert(db.outcomes).values(
+                id=oid, run=key, owner=u["owner"], created=db.now(), data=q.model_dump()
+            )
+        )
+        db.log(c, u, "record-outcome", key)
+        return {"id": oid}
+
+    @app.get(prefix + "/outcomes")
+    def outcomes(u=Depends(user), c=Depends(tx)):
+        return db.rows(
+            c,
+            select(db.outcomes)
+            .join(db.runs, db.runs.c.id == db.outcomes.c.run)
+            .where(
+                db.outcomes.c.owner == u["owner"], db.runs.c.epoch == db.revision(c)
+            ),
+        )
+
+    @app.get(prefix + "/evidence/{site}")
+    def evidence(site: str, u=Depends(user), c=Depends(tx)):
+        accounts.own_site(c, u, site)
+        return db.rows(
+            c,
+            select(db.evidence)
+            .where(db.evidence.c.site == site)
+            .order_by(db.evidence.c.created.desc())
+            .limit(150),
+        )
+
+    @app.post(prefix + "/evidence/{site}/manual")
+    def manual(site: str, q: Manual, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "steward", "engineer")
+        accounts.own_site(c, u, site)
+        db.revision(c, True)
+        return save_observations(c, u, site, "manual", [q.model_dump()])
+
+    @app.post(prefix + "/evidence/{site}/upload")
+    def upload(site: str, file: UploadFile = File(...), u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "steward", "engineer")
+        accounts.own_site(c, u, site)
+        blob = file.file.read(MAX_BYTES + 1)
+        try:
+            kind, items = parse(file.filename or "", blob)
+        except Exception as exc:
+            raise HTTPException(422, "Unreadable input: " + str(exc))
+        db.revision(c, True)
+        return save_observations(c, u, site, kind, items)
+
+    @app.post(prefix + "/workflows/{key}/run")
+    def run_workflow(key: str, q: WorkflowRun, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "steward", "engineer", "planner")
+        site = q.site or u["owner"]
+        if q.site:
+            accounts.own_site(c, u, site)
+        try:
+            graph(key)
+        except KeyError:
+            raise HTTPException(404, "Unknown map")
+        links = {
+            r["id"]: [r["id"]]
+            for r in project(c, u, clock())
+            if r["owner_view"] and r["site"] == site
+        }
+        ctx = workflow.site_context(
+            site, clock(), (ts(clock()) + timedelta(days=1)).isoformat(), links
+        )
+        ctx["epoch"] = db.revision(c)
+        ctx["releases"] = active_releases(c, u)
+        ctx["actor"] = u["id"]
+        selection = q.selection
+        bindings = q.bindings
+        if q.sample:
+            if key != "I1" or not demo:
+                raise ValueError("The supplied acquisition replay belongs to map I1")
+            selection = ["S01", "A01", "M01"]
+            bindings = {"S01": {"SourceBatch": [workflow.sample_batch(site)]}}
+        result = workflow.execute(key, selection, bindings, ctx)
+        rid = db.uid()
+        c.execute(
+            insert(db.workflow_runs).values(
+                id=rid,
+                scope_epoch=db.revision(c),
+                owner=u["owner"],
+                site=site,
+                workflow=key,
+                created=db.now(),
+                data=result,
+            )
+        )
+        db.log(c, u, "workflow-" + result["status"], key, {"run": rid})
+        return dict(id=rid, **result)
+
+    @app.get(prefix + "/workflow-history")
+    def work_history(u=Depends(user), c=Depends(tx)):
+        rr = db.rows(
+            c,
+            select(db.workflow_runs)
+            .where(
+                db.workflow_runs.c.owner == u["owner"],
+                db.workflow_runs.c.scope_epoch == db.revision(c),
+            )
+            .order_by(db.workflow_runs.c.created.desc())
+            .limit(60),
+        )
+        return [
+            dict(
+                id=x["id"],
+                site=x["site"],
+                workflow=x["workflow"],
+                created=x["created"],
+                status=x["data"]["status"],
+                trace=x["data"]["trace"],
+                reason=x["data"].get("reason"),
+            )
+            for x in rr
+        ]
+
+    @app.get(prefix + "/solvers/{key}")
+    def solver(key: str, u=Depends(user)):
+        if key not in ("H02", "H03", "H04", "H06"):
+            raise HTTPException(404)
+        return dict(config=config("solvers", key), example=example(key))
+
+    @app.post(prefix + "/solvers/{key}")
+    def solve_one(key: str, q: dict[str, Any], u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "planner", "engineer")
+        if (
+            len(q.get("variables", [])) > 1000
+            or len(q.get("rows", [])) > 1500
+            or len(q.get("dispatch", {}).get("jobs", [])) > 60
+        ):
+            raise ValueError("Interactive instance limit exceeded")
+        if key not in ("H02", "H03", "H04", "H06"):
+            raise HTTPException(404)
+        res = invoke(key, q)
+        rid = db.uid()
+        c.execute(
+            insert(db.workflow_runs).values(
+                id=rid,
+                scope_epoch=db.revision(c),
+                owner=u["owner"],
+                site=u["owner"],
+                workflow=key,
+                created=db.now(),
+                data=dict(
+                    status=res["status"],
+                    trace=[
+                        {"node": key, "status": res["status"], "hash": db.digest(res)}
+                    ],
+                    input=q,
+                    result=res,
+                ),
+            )
+        )
+        db.log(c, u, "solve-" + key, rid)
+        return res
+
+    @app.get(prefix + "/audit")
+    def audit(u=Depends(user), c=Depends(tx)):
+        return db.rows(
+            c,
+            select(db.audit)
+            .where(db.audit.c.owner == u["owner"])
+            .order_by(db.audit.c.created.desc())
+            .limit(200),
+        )
+
+    from .jobs import mount as mount_jobs
+
+    mount_jobs(app, prefix, tx, user, queue, solve, run_workflow, Solve, WorkflowRun)
+    from .market import mount as mount_market
+    from .inspection import mount as mount_inspection
+
+    mount_market(app, prefix, tx, user, clock)
+    mount_inspection(app, prefix, tx, user, clock, engine, demo)
+    from .twins import mount as mount_twins
+
+    mount_twins(app, prefix, user, tx, sites, network, lots)
+    from .learning import mount
+
+    mount(app, prefix, tx, user, clock, demo)
+    public = ROOT / "frontend" / "dist"
+
+    @app.get("/connection-ground", include_in_schema=False)
+    def connection_ground_console():
+        if not demo:
+            raise HTTPException(404, "Connection Ground demo is available only in isolated demo mode")
+        page = public / "connection-ground.html"
+        if not page.is_file():
+            raise HTTPException(404, "Connection Ground console is not packaged")
+        return FileResponse(page)
+
+    if public.is_dir():
+        app.mount("/", StaticFiles(directory=public, html=True), name="console")
+    return app

@@ -1,0 +1,92 @@
+profile_id: ECOLOOP_ONPREM_COST_OPTIMIZED_V1
+profile_version: 1
+status: proposed_default_requires_benchmark
+principles:
+  - deterministic_first_neural_on_demand
+  - one_shared_text_encoder_per_runtime
+  - lazy_model_loading
+  - local_artifacts_only
+  - no_cloud_inference
+  - no_automatic_model_downloads
+  - cache_embeddings_by_model_hash_and_input_hash
+  - persist_predictions_and_reuse_until_source_revision_changes
+  - never_use_neural_output_as_a_hard_feasibility_decision
+  - OR_solvers_own_allocation_and_hard_constraints
+compute:
+  default_device: cpu
+  gpu_policy: use_only_after_measured_latency_or_throughput_benefit
+  worker_policy: bounded_concurrency
+  model_load_policy: lazy_singleton
+  batch_inference: true
+  max_inference_batch_size: 32
+  max_text_tokens: 256
+  inference_cache: local_sqlite_or_postgresql
+  cache_invalidation: model_hash_plus_input_revision
+shared_text_encoder:
+  component_slot: O19
+  shared_consumers: [I03, O03, O04, O19]
+  candidate_model_family: multilingual-e5-small
+  exact_model_id: null
+  immutable_revision: null
+  artifact_path: null
+  runtime: ONNX Runtime CPU Execution Provider
+  quantization_candidate: dynamic_int8
+  enabled: false
+  activation_gate:
+    - select_model_after_arabic_english_industrial_vocabulary_benchmark
+    - pin_immutable_revision
+    - provision_local_artifact
+    - verify_artifact_sha256
+    - pass_contract_tests
+    - pass_retrieval_quality_and_latency_tests
+  note: O04 is deterministic masked pooling and normalization; it is not a second encoder model.
+ocr:
+  component_slot: A04
+  strategy: invoke_only_for_scanned_images_or_unstructured_scans
+  engine: Tesseract_LSTM
+  device: cpu
+  enabled: false
+  note: Do not invoke OCR for native PDFs, structured XLSX, CSV or API payloads.
+material_understanding:
+  primary: deterministic_ontology_and_quality_rules
+  optional_classifier: I03
+  classifier_candidate: character_ngram_tfidf_or_small_linear_model
+  enabled: false
+  note: Rules and laboratory specifications decide admissibility; classifier only proposes labels.
+forecasting:
+  baseline_slot: I06
+  primary_strategy: seasonal_naive_plus_empirical_residual_intervals
+  challenger_slot: I07
+  challenger_strategy: histogram_gradient_boosted_quantile_trees
+  challenger_policy: evaluate_only_when_history_is_sufficient_and_baseline_error_is_material
+  deep_learning_candidate: temporal_fusion_transformer
+  deep_learning_enabled: false
+risk:
+  slot: O16
+  primary_strategy: beta_binomial_reliability_and_empirical_quantiles
+  learned_classifier_enabled: false
+anomaly_detection:
+  primary_strategy: robust_statistics_ewma_and_missingness_drift
+  recurrent_autoencoder_enabled: false
+network_reasoning:
+  primary_strategy: indexed_relational_queries_and_bounded_graph_search
+  graph_neural_network_candidate: R-GCN
+  graph_neural_network_enabled: false
+opportunity_ranking:
+  primary_strategy: deterministic_multi_criteria_score_with_explainable_features
+  learned_ranker_enabled: false
+orchestration:
+  strategy: event_driven_partition_router
+  invoke_only_required_components: true
+  parallelize_independent_read_only_stages: true
+  idempotency_key: [workflow_id, tenant_id, input_revision, config_digest]
+  retry_policy: bounded_exponential_backoff_for_transient_failures_only
+  do_not_retry: [invalid_contract, missing_permission, missing_package, hard_constraint_failure]
+  execution_trace: append_only
+  human_approval_required_for: [cross_company_data_publication, commercial_commitment, resource_reservation]
+model_governance:
+  registry_pattern: immutable_versions_plus_champion_alias
+  model_lineage: [training_dataset_revision, code_revision, model_hash, tokenizer_hash, evaluation_report]
+  promotion: offline_evaluation_then_staging_then_manual_approval
+  rollback: previous_approved_version
+  cross_tenant_training: explicit_opt_in_only

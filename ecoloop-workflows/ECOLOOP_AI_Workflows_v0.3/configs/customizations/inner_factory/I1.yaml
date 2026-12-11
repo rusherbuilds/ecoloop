@@ -1,0 +1,22 @@
+workflow_id: I1
+partition_id: inner_factory
+enabled: true
+execution_mode: dry_run_by_default
+timeout_seconds: 300
+max_parallel_nodes: 4
+fail_fast: true
+allow_external_calls: false
+allow_model_downloads: false
+retry_policy:
+  max_attempts: 1
+  backoff_seconds: 0
+provenance:
+  enabled: true
+  record_input_hashes: true
+  record_component_versions: true
+  record_model_revision: true
+privacy:
+  default_visibility: private
+  cross_factory_access: explicit_grant_only
+custom_parameters: {}
+notes: Customize this file for the workflow without editing the architecture graph.

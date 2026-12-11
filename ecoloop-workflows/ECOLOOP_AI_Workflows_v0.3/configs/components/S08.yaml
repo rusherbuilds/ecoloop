@@ -1,0 +1,26 @@
+component_id: S08
+name: Execution observation
+kind: input
+architecture_pattern: Signed operating event
+purpose: Ingest actual receipts, failed acceptance, scale tickets, lab results, carrier
+  invoices, process yields and outcomes with lot and decision references.
+inputs:
+- ReservationResult
+outputs:
+- ExecutionObservation
+- ExecutionObservation
+enabled: true
+handler:
+  handler_id: builtin.input.receive
+  entrypoint: null
+  status: builtin_ready
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

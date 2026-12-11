@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "S0",
+  "partition_id": "system",
+  "title": "End-to-end architecture",
+  "group": "System",
+  "description_ar": "المعمارية الكاملة",
+  "summary_ar": "من بيانات المصنع الخاصة إلى اقتراح تبادل قابل للمراجعة. افتح أي مجموعة لتتبع النماذج وقواعد التحقق وعقود البيانات داخلها.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "F1": {
+      "id": "F1",
+      "name": "Factory data and evidence",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Factory data acquisition and validated evidence",
+      "component_refs": [
+        "S01",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "M01",
+        "N01",
+        "N02",
+        "N03",
+        "V01",
+        "V02",
+        "V03"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F2": {
+      "id": "F2",
+      "name": "Factory intelligence",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Industrial understanding, factory profile and material passport",
+      "component_refs": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "P01",
+        "P02"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F3": {
+      "id": "F3",
+      "name": "Permissioned exchange",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Connection Ground publication and permissioned registry",
+      "component_refs": [
+        "G01",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F4": {
+      "id": "F4",
+      "name": "Opportunity discovery",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Network mapping and candidate discovery",
+      "component_refs": [
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O05",
+        "O18",
+        "O19",
+        "M06"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F5": {
+      "id": "F5",
+      "name": "Candidate match and pathways",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Compatibility, processing, providers, logistics and risk",
+      "component_refs": [
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16",
+        "O17"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F6": {
+      "id": "F6",
+      "name": "Mathematical optimization",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Admission, model building, allocation, scheduling and routing",
+      "component_refs": [
+        "H00",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F7": {
+      "id": "F7",
+      "name": "Decision and approval",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Scenario comparison, certificate, approval and reservation",
+      "component_refs": [
+        "H08",
+        "H09",
+        "H10",
+        "M04"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    },
+    "F8": {
+      "id": "F8",
+      "name": "Learning and memory",
+      "kind": "macro",
+      "architecture_pattern": "macro_system_stage",
+      "purpose": "Outcome learning, release governance, memory and context",
+      "component_refs": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "M02",
+        "M03",
+        "M05",
+        "M07"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "macro",
+        "status": "visual_orchestration_only"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "F1",
+      "to": "F2",
+      "contract": "ValidatedMaterialRecord",
+      "component_edges": [
+        [
+          "V03",
+          "I05"
+        ]
+      ]
+    },
+    {
+      "from": "F2",
+      "to": "F3",
+      "contract": "FactoryDigitalProfile / MaterialPassport",
+      "component_edges": [
+        [
+          "I09",
+          "G01"
+        ],
+        [
+          "P02",
+          "G03"
+        ]
+      ]
+    },
+    {
+      "from": "F3",
+      "to": "F4",
+      "contract": "SharedEnvelope",
+      "component_edges": [
+        [
+          "G05",
+          "G07"
+        ]
+      ]
+    },
+    {
+      "from": "F4",
+      "to": "F5",
+      "contract": "PairCandidate",
+      "component_edges": [
+        [
+          "O05",
+          "O06"
+        ]
+      ]
+    },
+    {
+      "from": "F5",
+      "to": "F6",
+      "contract": "CandidateMatch / RouteOption",
+      "component_edges": [
+        [
+          "O11",
+          "H00"
+        ],
+        [
+          "O15",
+          "H00"
+        ]
+      ]
+    },
+    {
+      "from": "F6",
+      "to": "F7",
+      "contract": "ScenarioComparison",
+      "component_edges": [
+        [
+          "H08",
+          "H09"
+        ]
+      ]
+    },
+    {
+      "from": "F7",
+      "to": "F8",
+      "contract": "ReservationResult / HistoricalDecision",
+      "component_edges": [
+        [
+          "H10",
+          "S08"
+        ],
+        [
+          "M04",
+          "L02"
+        ]
+      ]
+    },
+    {
+      "from": "F3",
+      "to": "F8",
+      "contract": "SharedEnvelope",
+      "component_edges": [
+        [
+          "G05",
+          "M03"
+        ]
+      ]
+    },
+    {
+      "from": "F8",
+      "to": "F2",
+      "contract": "ModelRelease",
+      "component_edges": [
+        [
+          "M05",
+          "I08"
+        ]
+      ]
+    },
+    {
+      "from": "F8",
+      "to": "F5",
+      "contract": "OutcomeHistory",
+      "component_edges": [
+        [
+          "M03",
+          "O16"
+        ]
+      ]
+    }
+  ],
+  "entry_nodes": [
+    "F1"
+  ],
+  "exit_nodes": [],
+  "external_inputs": [],
+  "external_outputs": [],
+  "core_components": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "feedback_description": "Actual production stays local unless the owner publishes a separate outcome projection. Learning requires its own grant.",
+  "handoff_description": "The gate H00 admits each material–route–buyer option before the mathematical model builder H01.",
+  "execution": {
+    "mode": "macro_overview",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

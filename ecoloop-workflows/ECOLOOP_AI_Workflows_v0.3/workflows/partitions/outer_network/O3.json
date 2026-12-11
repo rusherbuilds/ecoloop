@@ -1,0 +1,642 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "O3",
+  "partition_id": "outer_network",
+  "title": "Material compatibility",
+  "group": "Outer",
+  "description_ar": "توافق الخامة مع طلب المشتري",
+  "summary_ar": "يُختبر نطاق القياس بالكامل أمام حدود المشتري. لو ينقص التحليل تُعلّق الدفعة، ولو فشل المسار المباشر يمكن تقييم معالجة موثقة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "O05": {
+      "id": "O05",
+      "name": "Candidate union",
+      "kind": "software",
+      "architecture_pattern": "Recall union and duplicate collapse",
+      "purpose": "Union exact, recipe, sparse and optional dense hits on offer, demand and revision. Keep retrieval reasons and cap only exploratory search with logged limits.",
+      "rationale": "Canonical candidates preserve a credible account of what was searched.",
+      "contract": "PairCandidate",
+      "inputs": [
+        {
+          "component_id": "O02",
+          "contract": "OpportunityHit"
+        },
+        {
+          "component_id": "O03",
+          "contract": "OpportunityHit"
+        },
+        {
+          "component_id": "M06",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O06",
+          "contract": "PairCandidate"
+        },
+        {
+          "component_id": "O07",
+          "contract": "PairCandidate"
+        }
+      ],
+      "views": [
+        "O0",
+        "O2",
+        "O3",
+        "O4",
+        "O8"
+      ],
+      "preferred_map": "O4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G06": {
+      "id": "G06",
+      "name": "Passport head index",
+      "kind": "memory",
+      "architecture_pattern": "Versioned shared projection",
+      "purpose": "Resolve the latest authorized passport projection for a lot at a stated time. Detect withdrawn and superseded versions.",
+      "rationale": "A certificate can expire between discovery and reservation.",
+      "contract": "PassportHead",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G10",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O09",
+          "contract": "PassportHead"
+        }
+      ],
+      "views": [
+        "G0",
+        "G4",
+        "G7",
+        "G9",
+        "O1",
+        "O3"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "T03": {
+      "id": "T03",
+      "name": "Specification and recipe registry",
+      "kind": "memory",
+      "architecture_pattern": "Reviewed, scoped rule repository",
+      "purpose": "Store buyer limits, material basis, exclusions, permitted transformation definitions, jurisdiction and expiry. Keep site rules local. At the exchange, serve consortium public rules or buyer rules received through G05 and authorized for this request.",
+      "rationale": "Technical validity belongs to a named owner and time period.",
+      "contract": "RulePack",
+      "inputs": [
+        {
+          "component_id": "S04",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "P02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O06",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O07",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O09",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "H00",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "H07",
+          "contract": "RulePack"
+        }
+      ],
+      "views": [
+        "I6",
+        "G3",
+        "G6",
+        "O3",
+        "O8"
+      ],
+      "preferred_map": "G3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/T03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O06": {
+      "id": "O06",
+      "name": "Direct quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Interval and evidence checks",
+      "purpose": "Compare each measured lot interval with the buyer's bounds on the same method, basis and validity. Emit pass, hold or fail per rule for the direct path.",
+      "rationale": "Material names and similarity scores cannot establish physical compatibility.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G4",
+        "O0",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O07": {
+      "id": "O07",
+      "name": "Process pathway expander",
+      "kind": "software",
+      "architecture_pattern": "Bounded graph path enumeration",
+      "purpose": "Enumerate direct or approved transformation sequences within a recorded depth, lead time and jurisdiction. Require distinct intermediate material states.",
+      "rationale": "A rejected direct pair may still have a separately verifiable processed route.",
+      "contract": "ProcessPath",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O08",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O09",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ProcessPath"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O4",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O8",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O09": {
+      "id": "O09",
+      "name": "Stage quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Per-stage specification and output checks",
+      "purpose": "Validate stage input acceptance, yield bounds, output assay or contracted specification, residual handling, expiry and final buyer limits. Require evidence for the exact stage or lot.",
+      "rationale": "A sorting recipe by itself cannot prove the outgoing quality of an actual shipment.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O08",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O5",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O11": {
+      "id": "O11",
+      "name": "Match assembler",
+      "kind": "software",
+      "architecture_pattern": "Eligible candidate record assembly",
+      "purpose": "Bind the offer, buyer and direct or processed pathway to a versioned technical verdict, required services and evidence. Only technical pass advances.",
+      "rationale": "Every downstream cost and allocation must refer to a specific lot-path-buyer option.",
+      "contract": "CandidateMatch",
+      "inputs": [
+        {
+          "component_id": "O06",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O09",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O12",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O13",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O14",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O15",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O16",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "H00",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "views": [
+        "O0",
+        "O3",
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "O5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O11.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "T03",
+      "to": "O06",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O09",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G06",
+      "to": "O06",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "G06",
+      "to": "O09",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "O05",
+      "to": "O06",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O05",
+      "to": "O07",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O06",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O07",
+      "to": "O09",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O09",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    }
+  ],
+  "entry_nodes": [
+    "O05",
+    "G06",
+    "T03"
+  ],
+  "exit_nodes": [
+    "O11"
+  ],
+  "external_inputs": [
+    {
+      "from": "S04",
+      "to": "T03",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "T02",
+      "to": "T03",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G05",
+      "to": "T03",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G05",
+      "to": "G06",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "O01",
+      "to": "O06",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O07",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O02",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O03",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "M06",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O08",
+      "to": "O09",
+      "contract": "ProviderCandidates"
+    },
+    {
+      "from": "O10",
+      "to": "O11",
+      "contract": "ServiceOption"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "T03",
+      "to": "G03",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "G02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "P02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H00",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G06",
+      "to": "G10",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "O07",
+      "to": "O08",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O10",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O11",
+      "to": "O12",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O13",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O14",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O15",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O16",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "H00",
+      "contract": "CandidateMatch"
+    }
+  ],
+  "core_components": [
+    "O06",
+    "O09"
+  ],
+  "feedback_description": "A new assay or rule release invalidates the old assessment.",
+  "handoff_description": "Only a pass for the exact direct or processed path can reach H00.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

@@ -1,0 +1,35 @@
+component_id: V03
+name: Fact adjudicator
+kind: gate
+architecture_pattern: Three-state evidence gate
+purpose: Join the original linked fact with mandatory check results. Admit, hold or
+  reject individual facts with explicit rule and evidence IDs.
+inputs:
+- LinkedRecord
+- ValidationFinding
+- ValidationFinding
+outputs:
+- ValidatedMaterialRecord
+- ValidatedMaterialRecord
+- ValidatedMaterialRecord
+- ValidatedMaterialRecord
+- ValidatedMaterialRecord
+- ValidatedMaterialRecord
+- ValidatedMaterialRecord
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

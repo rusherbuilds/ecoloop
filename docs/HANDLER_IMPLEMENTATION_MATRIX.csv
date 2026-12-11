@@ -1,0 +1,95 @@
+﻿component_id,name,kind,architecture_pattern,handler_id,status,config_path
+S01,Factory systems and meters,input,Read-only owner interface,builtin.input.receive,builtin_ready,configs/components/S01.yaml
+S02,Certificates and files,input,Controlled document inbox,builtin.input.receive,builtin_ready,configs/components/S02.yaml
+S03,Operator observation,input,Signed human input,builtin.input.receive,builtin_ready,configs/components/S03.yaml
+S04,Steward change request,input,Versioned reference authoring,builtin.input.receive,builtin_ready,configs/components/S04.yaml
+S05,Membership claimant,input,Entity onboarding entry,builtin.input.receive,builtin_ready,configs/components/S05.yaml
+S06,Service declaration,input,Provider and operator form,builtin.input.receive,builtin_ready,configs/components/S06.yaml
+S07,Owner sharing instruction,input,Explicit opt-in or withdrawal,builtin.input.receive,builtin_ready,configs/components/S07.yaml
+S08,Execution observation,input,Signed operating event,builtin.input.receive,builtin_ready,configs/components/S08.yaml
+S09,Commercial intent,input,Owner form or approved ERP requisition,builtin.input.receive,builtin_ready,configs/components/S09.yaml
+S10,Decision owner,input,Authenticated approval event,builtin.input.receive,builtin_ready,configs/components/S10.yaml
+A01,Structured reader,software,Checkpointed API / file / OPC UA adapter,,implementation_required,configs/components/A01.yaml
+A02,Document page router,software,Native-text and scan detector,,implementation_required,configs/components/A02.yaml
+A03,Native text extractor,software,Coordinate-aware text extraction,,implementation_required,configs/components/A03.yaml
+A04,Scanned line reader,neural,Tesseract LSTM line recognizer,builtin.model.invoke,model_slot_unconfigured,configs/components/A04.yaml
+A05,Assay and field binder,software,"Header, anchor and unit parser",,implementation_required,configs/components/A05.yaml
+A06,Manual input adapter,software,Validated input form,,implementation_required,configs/components/A06.yaml
+M01,Local evidence ledger,memory,Append-only metadata and object store,,implementation_required,configs/components/M01.yaml
+N01,Field crosswalk,software,Versioned mapping tables,,implementation_required,configs/components/N01.yaml
+N02,Unit and time normalizer,software,"Dimension, basis and UTC converter",,implementation_required,configs/components/N02.yaml
+N03,Lot and asset linker,software,Scoped exact ID and crosswalk join,,implementation_required,configs/components/N03.yaml
+V01,Structural validator,gate,Schema and reference checks,,implementation_required,configs/components/V01.yaml
+V02,Physical reconciliation,gate,Mass balance and time reconciliation,,implementation_required,configs/components/V02.yaml
+V03,Fact adjudicator,gate,Three-state evidence gate,,implementation_required,configs/components/V03.yaml
+V04,Exception work queue,software,Human review workflow,,implementation_required,configs/components/V04.yaml
+I01,Production lineage builder,software,Directed process and batch graph,,implementation_required,configs/components/I01.yaml
+I02,Material code resolver,software,Curated alias and code lookup,,implementation_required,configs/components/I02.yaml
+I03,Label candidate scorer,model,Character n-gram TF-IDF retrieval,builtin.model.invoke,model_slot_unconfigured,configs/components/I03.yaml
+I04,Stream adjudicator,gate,Taxonomy decision and abstention,,implementation_required,configs/components/I04.yaml
+I05,Factory fact projector,software,As-of aggregation and BOM joins,,implementation_required,configs/components/I05.yaml
+M02,Local temporal memory,memory,Bitemporal feature store,,implementation_required,configs/components/M02.yaml
+I06,Seasonal baseline,model,Seasonal naive with empirical residuals,builtin.model.invoke,model_slot_unconfigured,configs/components/I06.yaml
+I07,Quantile challenger,model,Histogram gradient-boosted trees,builtin.model.invoke,model_slot_unconfigured,configs/components/I07.yaml
+I08,Forecast selector,gate,Champion selection and interval calibration,,implementation_required,configs/components/I08.yaml
+I09,Factory profile assembler,software,Versioned read model,,implementation_required,configs/components/I09.yaml
+P01,Lot evidence join,software,Sample and chain-of-custody join,,implementation_required,configs/components/P01.yaml
+P02,Passport issuer,gate,Immutable revision and completeness gate,,implementation_required,configs/components/P02.yaml
+E01,Identity registrar,gate,Attested entity and site registry,,implementation_required,configs/components/E01.yaml
+T01,Standards compiler,software,Canonical dictionary and unit crosswalk,,implementation_required,configs/components/T01.yaml
+T02,Ontology publisher,software,Typed graph vocabulary and release,,implementation_required,configs/components/T02.yaml
+T03,Specification and recipe registry,memory,"Reviewed, scoped rule repository",,implementation_required,configs/components/T03.yaml
+G01,Private listing composer,software,"Offer, demand and lot projection",,implementation_required,configs/components/G01.yaml
+G02,Capability verifier,gate,Registry and calendar validator,,implementation_required,configs/components/G02.yaml
+G03,Disclosure projector,software,Field allowlist and pseudonymous projection,,implementation_required,configs/components/G03.yaml
+G04,Policy decision point,gate,Attribute-based access control with OPA,,implementation_required,configs/components/G04.yaml
+G05,Publication gateway,gate,Transactional outbox and receiver,,implementation_required,configs/components/G05.yaml
+G06,Passport head index,memory,Versioned shared projection,,implementation_required,configs/components/G06.yaml
+G07,Supply and demand book,memory,Temporal listing index,,implementation_required,configs/components/G07.yaml
+G08,Service and resource index,memory,Time-indexed capability registry,,implementation_required,configs/components/G08.yaml
+G09,Provenance linker,memory,PROV-style evidence relationships,,implementation_required,configs/components/G09.yaml
+G10,Permissioned graph builder,memory,Relational property graph projection,,implementation_required,configs/components/G10.yaml
+O01,Network slice reader,software,As-of scoped graph traversal,,implementation_required,configs/components/O01.yaml
+O02,Opportunity rule search,software,Ontology and recipe traversal,,implementation_required,configs/components/O02.yaml
+O03,Lexical retrieval,model,Character n-gram TF-IDF,builtin.model.invoke,model_slot_unconfigured,configs/components/O03.yaml
+O04,Multilingual embedding head,model,Masked mean pooling and L2 normalization,builtin.model.invoke,model_slot_unconfigured,configs/components/O04.yaml
+M06,Scoped vector index,memory,Partitioned vector lookup,,implementation_required,configs/components/M06.yaml
+O05,Candidate union,software,Recall union and duplicate collapse,,implementation_required,configs/components/O05.yaml
+O06,Direct quality gate,gate,Interval and evidence checks,,implementation_required,configs/components/O06.yaml
+O07,Process pathway expander,software,Bounded graph path enumeration,,implementation_required,configs/components/O07.yaml
+O08,Provider discovery,software,"Capability, calendar and role join",,implementation_required,configs/components/O08.yaml
+O09,Stage quality gate,gate,Per-stage specification and output checks,,implementation_required,configs/components/O09.yaml
+O10,Service option binder,software,Quote and slot binding,,implementation_required,configs/components/O10.yaml
+O11,Match assembler,software,Eligible candidate record assembly,,implementation_required,configs/components/O11.yaml
+O12,Joint resource analysis,software,Incidence matrix and hypergraph,,implementation_required,configs/components/O12.yaml
+O13,Commercial comparison,software,Party ledgers and baseline accounting,,implementation_required,configs/components/O13.yaml
+O14,Lane and transit evaluator,software,Approved lane matrix and calendar,,implementation_required,configs/components/O14.yaml
+O15,Transport bundle builder,software,Pickup-delivery and resource incidence,,implementation_required,configs/components/O15.yaml
+O16,Outcome risk estimator,model,Beta-binomial and empirical quantiles,builtin.model.invoke,model_slot_unconfigured,configs/components/O16.yaml
+O17,Scenario generator,software,Joint historical blocks and stress scenarios,,implementation_required,configs/components/O17.yaml
+H00,Optimization admission,gate,Deterministic snapshot and evidence filter,,implementation_required,configs/components/H00.yaml
+H01,Mathematical model builder,software,Typed sparse coefficient compiler,,implementation_required,configs/components/H01.yaml
+H02,Allocation master,solver,HiGHS LP or MILP via SciPy,builtin.solver.invoke,adapter_available,configs/components/H02.yaml
+H03,Slot scheduler,solver,OR-Tools CP-SAT interval scheduling,builtin.solver.invoke,domain_adapter_required,configs/components/H03.yaml
+H04,Vehicle route solver,solver,OR-Tools pickup-delivery VRPTW,builtin.solver.invoke,domain_adapter_required,configs/components/H04.yaml
+H05,Capacity cut or replan,gate,Validated decomposition feedback,,implementation_required,configs/components/H05.yaml
+H06,Flow specialization,solver,OR-Tools integral min-cost flow,builtin.solver.invoke,domain_adapter_required,configs/components/H06.yaml
+H07,Independent plan checker,gate,"Constraint, arithmetic and scope replay",,implementation_required,configs/components/H07.yaml
+H08,Scenario comparator,software,Epsilon-constraint frontier and dominance,,implementation_required,configs/components/H08.yaml
+H09,Decision certificate issuer,software,Structured evidence and explanation,,implementation_required,configs/components/H09.yaml
+H10,Reservation coordinator,gate,Version checks and transactional holds,,implementation_required,configs/components/H10.yaml
+M03,Network outcome memory,memory,Permitted execution-event ledger,,implementation_required,configs/components/M03.yaml
+M04,Decision memory,memory,Versioned decision and evidence ledger,,implementation_required,configs/components/M04.yaml
+M05,Artifact and release memory,memory,Signed champion registry per scope,,implementation_required,configs/components/M05.yaml
+L01,Factory outcome join,software,Event-time local label builder,,implementation_required,configs/components/L01.yaml
+L02,Network outcome join,software,Scoped execution-to-decision join,,implementation_required,configs/components/L02.yaml
+L03,Split and scope planner,software,As-of cohort and split builder,,implementation_required,configs/components/L03.yaml
+L04,Drift monitor,model,Rolling residual and coverage monitoring,builtin.model.invoke,model_slot_unconfigured,configs/components/L04.yaml
+L05,Challenger trainer,model,Offline fit and calibration pipeline,builtin.model.invoke,model_slot_unconfigured,configs/components/L05.yaml
+L06,Release evaluator,gate,Temporal holdout and shadow evaluation,,implementation_required,configs/components/L06.yaml
+L07,Promotion controller,gate,Signed human-approved release,,implementation_required,configs/components/L07.yaml
+S11,Access request,input,Authenticated subject and purpose,builtin.input.receive,builtin_ready,configs/components/S11.yaml
+M07,Scoped context resolver,memory,Authorized as-of evidence retrieval,,implementation_required,configs/components/M07.yaml
+A07,Scan layout analyzer,software,Deskew and line segmentation,,implementation_required,configs/components/A07.yaml
+O18,Multilingual tokenizer,software,Version-matched subword tokenizer,,implementation_required,configs/components/O18.yaml
+O19,Shared text encoder,neural,"Multilingual MiniLM, 12-layer Transformer",builtin.model.invoke,model_slot_unconfigured,configs/components/O19.yaml

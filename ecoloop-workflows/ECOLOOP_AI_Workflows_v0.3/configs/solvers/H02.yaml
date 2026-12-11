@@ -1,0 +1,41 @@
+component_id: H02
+name: Allocation master
+solver_pattern: HiGHS LP or MILP via SciPy
+package: scipy.optimize.milp + HiGHS
+adapter: scipy_milp
+enabled: true
+status: adapter_available
+input_contracts: &id001
+- OptimizationInput
+output_contract: OptimizationResult
+parameters:
+  time_limit_seconds: 30
+  relative_gap_limit: 0.01
+  num_search_workers: 4
+  log_search_progress: false
+customization:
+  objective_policy: single_objective_per_run
+  integer_scaling_required_for_cp_sat: true
+  verify_independently: true
+source_registry_entry:
+  component_id: H02
+  name: Allocation master
+  solver_pattern: HiGHS LP or MILP via SciPy
+  package: scipy.optimize.milp + HiGHS
+  package_version: null
+  status: architecture_defined_dependency_lock_pending
+  inputs:
+  - - H01
+    - OptimizationInput
+  outputs:
+  - - H03
+    - OptimizationResult
+  - - H04
+    - OptimizationResult
+  - - H07
+    - OptimizationResult
+  purpose: Solve allocation, activation, capacity, unmet demand or baseline alternatives
+    and objectives for the frozen snapshot. Record incumbent, bound, native status
+    and gap.
+  output_contract: OptimizationResult
+  input_contracts: *id001

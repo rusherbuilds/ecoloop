@@ -1,0 +1,524 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "O2",
+  "partition_id": "outer_network",
+  "title": "Opportunity discovery",
+  "group": "Outer",
+  "description_ar": "اكتشاف فرص التبادل",
+  "summary_ar": "يبحث النظام بالتوازي في القاموس والأسماء، ويمكن إضافة نموذج لغوي محلي لاسترجاع أوصاف عربية وإنجليزية متشابهة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "O01": {
+      "id": "O01",
+      "name": "Network slice reader",
+      "kind": "software",
+      "architecture_pattern": "As-of scoped graph traversal",
+      "purpose": "Bind identity and purpose before traversal, restrict all joins to the same permission epoch, and expose an induced neighborhood with expiry.",
+      "rationale": "Queries and later optimization see the same permitted snapshot.",
+      "contract": "NetworkSlice",
+      "inputs": [
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G10",
+          "contract": "NetworkSnapshot"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O02",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O03",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O18",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O06",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O07",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O08",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O13",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O14",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "views": [
+        "G0",
+        "G7",
+        "G9",
+        "O1",
+        "O2"
+      ],
+      "preferred_map": "G9",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O02": {
+      "id": "O02",
+      "name": "Opportunity rule search",
+      "kind": "software",
+      "architecture_pattern": "Ontology and recipe traversal",
+      "purpose": "Expand offered and demanded concepts via approved substitution or treatment relations within time, region and audience.",
+      "rationale": "Provides an explainable recall path even with sparse historical matches.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O1",
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O03": {
+      "id": "O03",
+      "name": "Lexical retrieval",
+      "kind": "model",
+      "architecture_pattern": "Character n-gram TF-IDF",
+      "purpose": "Retrieve permitted Arabic and English labels against the local alias index and attach score and index revision.",
+      "rationale": "A light lexical baseline provides testable recall without GPU dependencies.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "O0",
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "O03",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/O03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "O18": {
+      "id": "O18",
+      "name": "Multilingual tokenizer",
+      "kind": "software",
+      "architecture_pattern": "Version-matched subword tokenizer",
+      "purpose": "Encode only allowed descriptions and emit token IDs and attention masks, retaining truncation flags and the pinned tokenizer revision.",
+      "rationale": "A vocabulary change changes every vector in the index.",
+      "contract": "TokenBatch",
+      "inputs": [
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O19",
+          "contract": "TokenBatch"
+        }
+      ],
+      "views": [
+        "O2"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O18.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O19": {
+      "id": "O19",
+      "name": "Shared text encoder",
+      "kind": "neural",
+      "architecture_pattern": "Multilingual MiniLM, 12-layer Transformer",
+      "purpose": "Run the same frozen encoder on each side independently. Emit per-token hidden states, the mask and input identifiers for local pooling.",
+      "rationale": "Precomputing listing vectors makes retrieval practical without pairwise cross-encoding.",
+      "contract": "TokenStates",
+      "inputs": [
+        {
+          "component_id": "O18",
+          "contract": "TokenBatch"
+        },
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O04",
+          "contract": "TokenStates"
+        }
+      ],
+      "views": [
+        "O2"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "O19",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/O19.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "O04": {
+      "id": "O04",
+      "name": "Multilingual embedding head",
+      "kind": "model",
+      "architecture_pattern": "Masked mean pooling and L2 normalization",
+      "purpose": "Pool only unmasked Transformer states into a 384-dimensional sentence vector. Normalize with L2 and retain the model and index revision.",
+      "rationale": "Cross-language retrieval may recover fits missed by aliases and lexical scoring.",
+      "contract": "EmbeddingVector",
+      "inputs": [
+        {
+          "component_id": "O19",
+          "contract": "TokenStates"
+        },
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M06",
+          "contract": "EmbeddingVector"
+        }
+      ],
+      "views": [
+        "O2"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "O04",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/O04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "M06": {
+      "id": "M06",
+      "name": "Scoped vector index",
+      "kind": "memory",
+      "architecture_pattern": "Partitioned vector lookup",
+      "purpose": "Write approved offer or demand vectors by audience and model release. Search only live authorized partitions and return IDs, cosine scores and TTL.",
+      "rationale": "A cached vector is a derived disclosure that must follow revocation.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O04",
+          "contract": "EmbeddingVector"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O05": {
+      "id": "O05",
+      "name": "Candidate union",
+      "kind": "software",
+      "architecture_pattern": "Recall union and duplicate collapse",
+      "purpose": "Union exact, recipe, sparse and optional dense hits on offer, demand and revision. Keep retrieval reasons and cap only exploratory search with logged limits.",
+      "rationale": "Canonical candidates preserve a credible account of what was searched.",
+      "contract": "PairCandidate",
+      "inputs": [
+        {
+          "component_id": "O02",
+          "contract": "OpportunityHit"
+        },
+        {
+          "component_id": "O03",
+          "contract": "OpportunityHit"
+        },
+        {
+          "component_id": "M06",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O06",
+          "contract": "PairCandidate"
+        },
+        {
+          "component_id": "O07",
+          "contract": "PairCandidate"
+        }
+      ],
+      "views": [
+        "O0",
+        "O2",
+        "O3",
+        "O4",
+        "O8"
+      ],
+      "preferred_map": "O4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "O01",
+      "to": "O02",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O03",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O18",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O02",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O03",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O18",
+      "to": "O19",
+      "contract": "TokenBatch"
+    },
+    {
+      "from": "O19",
+      "to": "O04",
+      "contract": "TokenStates"
+    },
+    {
+      "from": "O04",
+      "to": "M06",
+      "contract": "EmbeddingVector"
+    },
+    {
+      "from": "M06",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    }
+  ],
+  "entry_nodes": [
+    "O01"
+  ],
+  "exit_nodes": [
+    "O05"
+  ],
+  "external_inputs": [
+    {
+      "from": "T02",
+      "to": "O02",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T03",
+      "to": "O02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "O01",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M06",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G10",
+      "to": "O01",
+      "contract": "NetworkSnapshot"
+    },
+    {
+      "from": "M05",
+      "to": "O19",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "O04",
+      "contract": "ModelRelease"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "O01",
+      "to": "O06",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O07",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O08",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O13",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O14",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O05",
+      "to": "O06",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O05",
+      "to": "O07",
+      "contract": "PairCandidate"
+    }
+  ],
+  "core_components": [
+    "O02",
+    "O03",
+    "O18",
+    "O19",
+    "O04"
+  ],
+  "feedback_description": "The optional dense branch reads an approved release and a scoped vector partition.",
+  "handoff_description": "Hits feed O05. A hit is evidence for discovery only.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

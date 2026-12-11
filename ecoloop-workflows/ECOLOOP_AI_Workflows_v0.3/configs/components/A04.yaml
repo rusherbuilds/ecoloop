@@ -1,0 +1,26 @@
+component_id: A04
+name: Scanned line reader
+kind: neural
+architecture_pattern: Tesseract LSTM line recognizer
+purpose: Use language-specific local traineddata on segmented lines and emit word
+  text, bounding boxes and raw OCR scores.
+inputs:
+- LineRegionSet
+outputs:
+- TextSpanSet
+enabled: false
+handler:
+  handler_id: builtin.model.invoke
+  entrypoint: null
+  status: model_slot_unconfigured
+  model_slot: A04
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: model_slot

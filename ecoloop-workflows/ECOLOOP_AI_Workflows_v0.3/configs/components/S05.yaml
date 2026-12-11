@@ -1,0 +1,24 @@
+component_id: S05
+name: Membership claimant
+kind: input
+architecture_pattern: Entity onboarding entry
+purpose: Submit organization, site, role, credentials and a representative authorized
+  to register or act.
+inputs: []
+outputs:
+- RegistrationClaim
+enabled: true
+handler:
+  handler_id: builtin.input.receive
+  entrypoint: null
+  status: builtin_ready
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

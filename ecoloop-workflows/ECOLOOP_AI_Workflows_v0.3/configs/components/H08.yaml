@@ -1,0 +1,28 @@
+component_id: H08
+name: Scenario comparator
+kind: software
+architecture_pattern: Epsilon-constraint frontier and dominance
+purpose: Compare validated scenarios on the same functional unit and baseline. Separate
+  policy frontiers from stress re-evaluations of a fixed plan. Record preference and
+  remaining tradeoffs.
+inputs:
+- ValidatedPlan
+outputs:
+- ScenarioComparison
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

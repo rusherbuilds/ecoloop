@@ -1,0 +1,27 @@
+component_id: I03
+name: Label candidate scorer
+kind: model
+architecture_pattern: Character n-gram TF-IDF retrieval
+purpose: Index approved labels and aliases, retrieve candidates by cosine similarity
+  and record score, source wording and top alternatives.
+inputs:
+- ValidatedMaterialRecord
+- OntologyRelease
+outputs:
+- ConceptCandidates
+enabled: false
+handler:
+  handler_id: builtin.model.invoke
+  entrypoint: null
+  status: model_slot_unconfigured
+  model_slot: I03
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: model_slot

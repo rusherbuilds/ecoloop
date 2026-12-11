@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "X5",
+  "partition_id": "engineering",
+  "title": "Certificate, approval and execution",
+  "group": "Engineering",
+  "description_ar": "الشهادة والموافقة والتنفيذ",
+  "summary_ar": "بعد مراجعة الحل تُصدر شهادة تربط النتيجة بالدليل، ثم يوافق الأطراف على نفس النسخة ويُحجز المخزون والسعة قبل تسجيل النتيجة الفعلية.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "H07": {
+      "id": "H07",
+      "name": "Independent plan checker",
+      "kind": "gate",
+      "architecture_pattern": "Constraint, arithmetic and scope replay",
+      "purpose": "Recalculate supply, yield, resource occupancies, route chronology, costs, scope and all material tests from original facts. Check applicable subproblem witnesses and record maximum residual.",
+      "rationale": "Solver feasibility alone cannot check data semantics or the external routing schedule.",
+      "contract": "ValidatedPlan",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G09",
+          "contract": "LineageReceipt"
+        },
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H02",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H03",
+          "contract": "ScheduleResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "RouteResult"
+        },
+        {
+          "component_id": "H06",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H08",
+          "contract": "ValidatedPlan"
+        }
+      ],
+      "views": [
+        "G8",
+        "X1",
+        "X2",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H08": {
+      "id": "H08",
+      "name": "Scenario comparator",
+      "kind": "software",
+      "architecture_pattern": "Epsilon-constraint frontier and dominance",
+      "purpose": "Compare validated scenarios on the same functional unit and baseline. Separate policy frontiers from stress re-evaluations of a fixed plan. Record preference and remaining tradeoffs.",
+      "rationale": "A cheapest and a lowest-emission plan can both be valid proposals.",
+      "contract": "ScenarioComparison",
+      "inputs": [
+        {
+          "component_id": "H07",
+          "contract": "ValidatedPlan"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H09",
+          "contract": "ScenarioComparison"
+        }
+      ],
+      "views": [
+        "X1",
+        "X2",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H09": {
+      "id": "H09",
+      "name": "Decision certificate issuer",
+      "kind": "software",
+      "architecture_pattern": "Structured evidence and explanation",
+      "purpose": "Attach the selected allocation, independent checks, statuses, bounds, exclusions, technical, financial, environmental and logistics evidence, permits, reliability and approval state.",
+      "rationale": "A reviewer can trace the recommendation, its scope and unresolved conditions.",
+      "contract": "DecisionCertificate",
+      "inputs": [
+        {
+          "component_id": "H08",
+          "contract": "ScenarioComparison"
+        },
+        {
+          "component_id": "M07",
+          "contract": "ContextBundle"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H10",
+          "contract": "DecisionCertificate"
+        },
+        {
+          "component_id": "M04",
+          "contract": "DecisionCertificate"
+        }
+      ],
+      "views": [
+        "X1",
+        "X4",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S10": {
+      "id": "S10",
+      "name": "Decision owner",
+      "kind": "input",
+      "architecture_pattern": "Authenticated approval event",
+      "purpose": "Approve or decline a specific certificate hash with scope, actor, expiry and optional reason.",
+      "rationale": "Only the parties can bind resources and accept commercial terms.",
+      "contract": "DecisionApproval",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "H10",
+          "contract": "DecisionApproval"
+        }
+      ],
+      "views": [
+        "X5"
+      ],
+      "preferred_map": "X5",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S10.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H10": {
+      "id": "H10",
+      "name": "Reservation coordinator",
+      "kind": "gate",
+      "architecture_pattern": "Version checks and transactional holds",
+      "purpose": "After required party approvals, revalidate stock, grant epoch and expiry, reserve shared resources atomically or use expiring compensating holds across sites.",
+      "rationale": "Concurrent approval must never commit the same physical stock twice.",
+      "contract": "ReservationResult",
+      "inputs": [
+        {
+          "component_id": "S10",
+          "contract": "DecisionApproval"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H09",
+          "contract": "DecisionCertificate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M04",
+          "contract": "ReservationResult"
+        },
+        {
+          "component_id": "S08",
+          "contract": "ReservationResult"
+        }
+      ],
+      "views": [
+        "X5"
+      ],
+      "preferred_map": "X5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H10.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M04": {
+      "id": "M04",
+      "name": "Decision memory",
+      "kind": "memory",
+      "architecture_pattern": "Versioned decision and evidence ledger",
+      "purpose": "Persist certificate, coefficients, model versions, validations, consumption IDs and reservations under audience and retention controls. Expose authorized replay handles.",
+      "rationale": "Decision history enables counterfactual replay and a human-readable audit.",
+      "contract": "HistoricalDecision",
+      "inputs": [
+        {
+          "component_id": "H09",
+          "contract": "DecisionCertificate"
+        },
+        {
+          "component_id": "H10",
+          "contract": "ReservationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L02",
+          "contract": "HistoricalDecision"
+        },
+        {
+          "component_id": "M07",
+          "contract": "HistoricalDecision"
+        }
+      ],
+      "views": [
+        "O11",
+        "X3",
+        "X4",
+        "X5"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S08": {
+      "id": "S08",
+      "name": "Execution observation",
+      "kind": "input",
+      "architecture_pattern": "Signed operating event",
+      "purpose": "Ingest actual receipts, failed acceptance, scale tickets, lab results, carrier invoices, process yields and outcomes with lot and decision references.",
+      "rationale": "Delivered facts and censored or declined offers carry different meanings for learning.",
+      "contract": "ExecutionObservation",
+      "inputs": [
+        {
+          "component_id": "H10",
+          "contract": "ReservationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L01",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "G03",
+          "contract": "ExecutionObservation"
+        }
+      ],
+      "views": [
+        "I7",
+        "X3",
+        "X5"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "L01": {
+      "id": "L01",
+      "name": "Factory outcome join",
+      "kind": "software",
+      "architecture_pattern": "Event-time local label builder",
+      "purpose": "Align forecast-as-issued with realized production, waste, lab values or later corrections by lot and horizon. Keep revised and original labels and manual source flags.",
+      "rationale": "Correct temporal joins make error estimates meaningful for this factory.",
+      "contract": "LearningFeedbackRecord",
+      "inputs": [
+        {
+          "component_id": "S08",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "M02",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "I08",
+          "contract": "SupplyForecast"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L03",
+          "contract": "LearningFeedbackRecord"
+        },
+        {
+          "component_id": "L04",
+          "contract": "LearningFeedbackRecord"
+        }
+      ],
+      "views": [
+        "I7",
+        "X3",
+        "X5"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/L01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "L02": {
+      "id": "L02",
+      "name": "Network outcome join",
+      "kind": "software",
+      "architecture_pattern": "Scoped execution-to-decision join",
+      "purpose": "Join permitted actual costs, transport, yields, refusal reasons, environment and reliability to the authorized decision revision. Record rejected and unobserved options separately.",
+      "rationale": "A declined offer is not a material failure and an untraded pair is not a negative label.",
+      "contract": "LearningFeedbackRecord",
+      "inputs": [
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M03",
+          "contract": "OutcomeHistory"
+        },
+        {
+          "component_id": "M04",
+          "contract": "HistoricalDecision"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L03",
+          "contract": "LearningFeedbackRecord"
+        },
+        {
+          "component_id": "L04",
+          "contract": "LearningFeedbackRecord"
+        }
+      ],
+      "views": [
+        "O11",
+        "X3",
+        "X5"
+      ],
+      "preferred_map": "O11",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/L02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S08",
+      "to": "L01",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "S10",
+      "to": "H10",
+      "contract": "DecisionApproval"
+    },
+    {
+      "from": "H07",
+      "to": "H08",
+      "contract": "ValidatedPlan"
+    },
+    {
+      "from": "H08",
+      "to": "H09",
+      "contract": "ScenarioComparison"
+    },
+    {
+      "from": "H09",
+      "to": "H10",
+      "contract": "DecisionCertificate"
+    },
+    {
+      "from": "H09",
+      "to": "M04",
+      "contract": "DecisionCertificate"
+    },
+    {
+      "from": "H10",
+      "to": "M04",
+      "contract": "ReservationResult"
+    },
+    {
+      "from": "H10",
+      "to": "S08",
+      "contract": "ReservationResult"
+    },
+    {
+      "from": "M04",
+      "to": "L02",
+      "contract": "HistoricalDecision"
+    }
+  ],
+  "entry_nodes": [
+    "H07",
+    "S10"
+  ],
+  "exit_nodes": [
+    "L01",
+    "L02"
+  ],
+  "external_inputs": [
+    {
+      "from": "M02",
+      "to": "L01",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "I08",
+      "to": "L01",
+      "contract": "SupplyForecast"
+    },
+    {
+      "from": "T03",
+      "to": "H07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H10",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L02",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G09",
+      "to": "H07",
+      "contract": "LineageReceipt"
+    },
+    {
+      "from": "H01",
+      "to": "H07",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H02",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H03",
+      "to": "H07",
+      "contract": "ScheduleResult"
+    },
+    {
+      "from": "H04",
+      "to": "H07",
+      "contract": "RouteResult"
+    },
+    {
+      "from": "H06",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "M03",
+      "to": "L02",
+      "contract": "OutcomeHistory"
+    },
+    {
+      "from": "M07",
+      "to": "H09",
+      "contract": "ContextBundle"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "S08",
+      "to": "G03",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "M04",
+      "to": "M07",
+      "contract": "HistoricalDecision"
+    },
+    {
+      "from": "L01",
+      "to": "L03",
+      "contract": "LearningFeedbackRecord"
+    },
+    {
+      "from": "L01",
+      "to": "L04",
+      "contract": "LearningFeedbackRecord"
+    },
+    {
+      "from": "L02",
+      "to": "L03",
+      "contract": "LearningFeedbackRecord"
+    },
+    {
+      "from": "L02",
+      "to": "L04",
+      "contract": "LearningFeedbackRecord"
+    }
+  ],
+  "core_components": [
+    "H08",
+    "H09",
+    "H10",
+    "M04"
+  ],
+  "feedback_description": "Execution evidence can be linked to a commitment or a documented refusal. Network training requires an additional grant.",
+  "handoff_description": "A changed grant, quote or stock version prevents commitment and requires a new checked instance.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

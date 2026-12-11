@@ -1,0 +1,740 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "X4",
+  "partition_id": "engineering",
+  "title": "Persistent memory and context",
+  "group": "Engineering",
+  "description_ar": "الذاكرة والسياق",
+  "summary_ar": "يسترجع المراجع نسخة الدليل والقرار التي كانت متاحة وقت القرار، مع تطبيق صلاحياته الحالية على كل قراءة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "M01": {
+      "id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "architecture_pattern": "Append-only metadata and object store",
+      "purpose": "Store source bytes by protected reference and hash, deduplicate by tenant, source key and revision, and expose history through purpose-bound reads.",
+      "rationale": "The same evidence supports replay, audit and correction without exporting the raw source.",
+      "contract": "EvidenceRecord",
+      "inputs": [
+        {
+          "component_id": "A01",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A05",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A06",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M07",
+          "contract": "EvidenceRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "G2",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M02": {
+      "id": "M02",
+      "name": "Local temporal memory",
+      "kind": "memory",
+      "architecture_pattern": "Bitemporal feature store",
+      "purpose": "Store event-time and recorded-time versions of validated production and quality. Expose lagged features with availability cutoffs.",
+      "rationale": "Prevents training on future corrections or dispatch outcomes.",
+      "contract": "TemporalSnapshot",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I06",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "I07",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "L01",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "M07",
+          "contract": "TemporalSnapshot"
+        }
+      ],
+      "views": [
+        "I5",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M03": {
+      "id": "M03",
+      "name": "Network outcome memory",
+      "kind": "memory",
+      "architecture_pattern": "Permitted execution-event ledger",
+      "purpose": "Store verified, deduplicated outcome projections by plan, participant, event time and training grant. Keep acceptance, rejection, route, yield, costs and factors distinct.",
+      "rationale": "Network learning can use only outcomes whose scope and quality permit it.",
+      "contract": "OutcomeHistory",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O16",
+          "contract": "OutcomeHistory"
+        },
+        {
+          "component_id": "L02",
+          "contract": "OutcomeHistory"
+        },
+        {
+          "component_id": "M07",
+          "contract": "OutcomeHistory"
+        }
+      ],
+      "views": [
+        "O10",
+        "O11",
+        "X3",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M04": {
+      "id": "M04",
+      "name": "Decision memory",
+      "kind": "memory",
+      "architecture_pattern": "Versioned decision and evidence ledger",
+      "purpose": "Persist certificate, coefficients, model versions, validations, consumption IDs and reservations under audience and retention controls. Expose authorized replay handles.",
+      "rationale": "Decision history enables counterfactual replay and a human-readable audit.",
+      "contract": "HistoricalDecision",
+      "inputs": [
+        {
+          "component_id": "H09",
+          "contract": "DecisionCertificate"
+        },
+        {
+          "component_id": "H10",
+          "contract": "ReservationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L02",
+          "contract": "HistoricalDecision"
+        },
+        {
+          "component_id": "M07",
+          "contract": "HistoricalDecision"
+        }
+      ],
+      "views": [
+        "O11",
+        "X3",
+        "X4",
+        "X5"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S11": {
+      "id": "S11",
+      "name": "Access request",
+      "kind": "input",
+      "architecture_pattern": "Authenticated subject and purpose",
+      "purpose": "Request a read, export, reservation, solve, training run or replay against a named object projection with audience, purpose and action.",
+      "rationale": "Authorization must be evaluated again whenever a derivative is used.",
+      "contract": "AccessRequest",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "G04",
+          "contract": "AccessRequest"
+        },
+        {
+          "component_id": "M07",
+          "contract": "AccessRequest"
+        }
+      ],
+      "views": [
+        "G7",
+        "X4"
+      ],
+      "preferred_map": "G7",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S11.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G04": {
+      "id": "G04",
+      "name": "Policy decision point",
+      "kind": "gate",
+      "architecture_pattern": "Attribute-based access control with OPA",
+      "purpose": "Check subject, action, audience, fields, purpose, grant epoch and expiry. Bind the evaluated payload or query hash to a short-lived decision.",
+      "rationale": "The same artifact may be searchable yet restricted from training or quoting.",
+      "contract": "PolicyDecision",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S11",
+          "contract": "AccessRequest"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G03",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "T03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O01",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H00",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H07",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H10",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L02",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M06",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M07",
+          "contract": "PolicyDecision"
+        }
+      ],
+      "views": [
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G7",
+        "G8",
+        "G9",
+        "O1",
+        "O11",
+        "X4"
+      ],
+      "preferred_map": "G7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M07": {
+      "id": "M07",
+      "name": "Scoped context resolver",
+      "kind": "memory",
+      "architecture_pattern": "Authorized as-of evidence retrieval",
+      "purpose": "Resolve a question or incident to approved revisions, controlled evidence handles and similar prior decisions in one scope. Redact fields and log the read.",
+      "rationale": "Models and reviewers can recover context while local and network memories remain separate.",
+      "contract": "ContextBundle",
+      "inputs": [
+        {
+          "component_id": "S11",
+          "contract": "AccessRequest"
+        },
+        {
+          "component_id": "M01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M02",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M03",
+          "contract": "OutcomeHistory"
+        },
+        {
+          "component_id": "M04",
+          "contract": "HistoricalDecision"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ContextBundle"
+        },
+        {
+          "component_id": "H09",
+          "contract": "ContextBundle"
+        }
+      ],
+      "views": [
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "V04": {
+      "id": "V04",
+      "name": "Exception work queue",
+      "kind": "software",
+      "architecture_pattern": "Human review workflow",
+      "purpose": "Assign unresolved mappings, conflicting reports or expired assays to an owner, retain due date and route a signed correction through ingestion.",
+      "rationale": "The replayed correction rebuilds downstream versions without mutating history.",
+      "contract": "ReviewTask",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "M07",
+          "contract": "ContextBundle"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "S03",
+          "contract": "ReviewTask"
+        }
+      ],
+      "views": [
+        "I3",
+        "I4",
+        "I6",
+        "X4"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H09": {
+      "id": "H09",
+      "name": "Decision certificate issuer",
+      "kind": "software",
+      "architecture_pattern": "Structured evidence and explanation",
+      "purpose": "Attach the selected allocation, independent checks, statuses, bounds, exclusions, technical, financial, environmental and logistics evidence, permits, reliability and approval state.",
+      "rationale": "A reviewer can trace the recommendation, its scope and unresolved conditions.",
+      "contract": "DecisionCertificate",
+      "inputs": [
+        {
+          "component_id": "H08",
+          "contract": "ScenarioComparison"
+        },
+        {
+          "component_id": "M07",
+          "contract": "ContextBundle"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H10",
+          "contract": "DecisionCertificate"
+        },
+        {
+          "component_id": "M04",
+          "contract": "DecisionCertificate"
+        }
+      ],
+      "views": [
+        "X1",
+        "X4",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S11",
+      "to": "G04",
+      "contract": "AccessRequest"
+    },
+    {
+      "from": "S11",
+      "to": "M07",
+      "contract": "AccessRequest"
+    },
+    {
+      "from": "M01",
+      "to": "M07",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M02",
+      "to": "M07",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "G04",
+      "to": "M07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "H09",
+      "to": "M04",
+      "contract": "DecisionCertificate"
+    },
+    {
+      "from": "M03",
+      "to": "M07",
+      "contract": "OutcomeHistory"
+    },
+    {
+      "from": "M04",
+      "to": "M07",
+      "contract": "HistoricalDecision"
+    },
+    {
+      "from": "M07",
+      "to": "V04",
+      "contract": "ContextBundle"
+    },
+    {
+      "from": "M07",
+      "to": "H09",
+      "contract": "ContextBundle"
+    }
+  ],
+  "entry_nodes": [
+    "M01",
+    "M02",
+    "M03",
+    "S11"
+  ],
+  "exit_nodes": [
+    "V04"
+  ],
+  "external_inputs": [
+    {
+      "from": "S07",
+      "to": "G04",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "A01",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A05",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A06",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "V03",
+      "to": "V04",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "M02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "I04",
+      "to": "V04",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "P02",
+      "to": "V04",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "E01",
+      "to": "G04",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "G03",
+      "to": "G04",
+      "contract": "PublicationRequest"
+    },
+    {
+      "from": "G05",
+      "to": "M03",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "H08",
+      "to": "H09",
+      "contract": "ScenarioComparison"
+    },
+    {
+      "from": "H10",
+      "to": "M04",
+      "contract": "ReservationResult"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "M01",
+      "to": "N01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "P01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "V04",
+      "to": "S03",
+      "contract": "ReviewTask"
+    },
+    {
+      "from": "M02",
+      "to": "I06",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "M02",
+      "to": "I07",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "M02",
+      "to": "L01",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "G05",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "O01",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H10",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L02",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M06",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "H09",
+      "to": "H10",
+      "contract": "DecisionCertificate"
+    },
+    {
+      "from": "M03",
+      "to": "O16",
+      "contract": "OutcomeHistory"
+    },
+    {
+      "from": "M03",
+      "to": "L02",
+      "contract": "OutcomeHistory"
+    },
+    {
+      "from": "M04",
+      "to": "L02",
+      "contract": "HistoricalDecision"
+    }
+  ],
+  "core_components": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M07"
+  ],
+  "feedback_description": "G10 supplies semantic graph memory, M06 vector retrieval and M05 model versions. Their read/write paths appear on their component cards.",
+  "handoff_description": "Only authorized context handles can accompany a checker result or a certificate.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

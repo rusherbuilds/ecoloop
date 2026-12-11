@@ -1,0 +1,10 @@
+# Optional AI/model runtime. Install only the providers selected in configs/models/*.yaml
+transformers>=4.45.0
+huggingface_hub>=0.26.0
+sentence-transformers>=3.2.0
+scikit-learn>=1.5.0
+joblib>=1.4.2
+pytesseract>=0.3.13
+Pillow>=10.4.0
+# Install a compatible PyTorch build separately for the target CPU/GPU.
+onnxruntime>=1.19.0

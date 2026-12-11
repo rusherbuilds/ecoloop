@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "G2",
+  "partition_id": "connection_ground",
+  "title": "Industrial standardization",
+  "group": "Ground",
+  "description_ar": "توحيد البيانات بين الجهات",
+  "summary_ar": "يُترجم كود المصنع المحلي لكود صناعي مشترك ويظل الكود الأصلي محفوظًا في المصنع.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "S04": {
+      "id": "S04",
+      "name": "Steward change request",
+      "kind": "input",
+      "architecture_pattern": "Versioned reference authoring",
+      "purpose": "Submit a signed mapping, buyer specification, unit dictionary or curated conversion recipe with owner, jurisdiction and effective dates.",
+      "rationale": "Business and technical authorities own the applicable definitions.",
+      "contract": "ReferenceChange",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "T01",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T02",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T03",
+          "contract": "ReferenceChange"
+        }
+      ],
+      "views": [
+        "G2",
+        "G3"
+      ],
+      "preferred_map": "G2",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "T01": {
+      "id": "T01",
+      "name": "Standards compiler",
+      "kind": "software",
+      "architecture_pattern": "Canonical dictionary and unit crosswalk",
+      "purpose": "Approve source-to-canonical attribute paths, unit dimensions and process identifiers using an effective-dated mapping release.",
+      "rationale": "Versioning allows independent factories to interpret the same interface consistently.",
+      "contract": "TermMapping",
+      "inputs": [
+        {
+          "component_id": "S04",
+          "contract": "ReferenceChange"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "N02",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "G03",
+          "contract": "TermMapping"
+        }
+      ],
+      "views": [
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "G2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/T01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M01": {
+      "id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "architecture_pattern": "Append-only metadata and object store",
+      "purpose": "Store source bytes by protected reference and hash, deduplicate by tenant, source key and revision, and expose history through purpose-bound reads.",
+      "rationale": "The same evidence supports replay, audit and correction without exporting the raw source.",
+      "contract": "EvidenceRecord",
+      "inputs": [
+        {
+          "component_id": "A01",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A05",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A06",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M07",
+          "contract": "EvidenceRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "G2",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N01": {
+      "id": "N01",
+      "name": "Field crosswalk",
+      "kind": "software",
+      "architecture_pattern": "Versioned mapping tables",
+      "purpose": "Translate vendor column paths to canonical attributes. Keep the raw identifier, lexeme and mapping version, and send unrecognized fields for review.",
+      "rationale": "One adapter change should not silently redefine a factory measure.",
+      "contract": "MappedObservation",
+      "inputs": [
+        {
+          "component_id": "M01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N02",
+          "contract": "MappedObservation"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N02": {
+      "id": "N02",
+      "name": "Unit and time normalizer",
+      "kind": "software",
+      "architecture_pattern": "Dimension, basis and UTC converter",
+      "purpose": "Convert compatible units, record original basis and offset, handle censored values as intervals and refuse a wet/dry conversion without measured moisture.",
+      "rationale": "Dry tonnes, wet tonnes and percentages cannot be directly added.",
+      "contract": "NormalizedIndustrialRecord",
+      "inputs": [
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "N01",
+          "contract": "MappedObservation"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N03",
+          "contract": "NormalizedIndustrialRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G03": {
+      "id": "G03",
+      "name": "Disclosure projector",
+      "kind": "software",
+      "architecture_pattern": "Field allowlist and pseudonymous projection",
+      "purpose": "Build exactly one allowed payload for a listing, passport, service, buyer specification, verified outcome or withdrawal. Remove private identifiers, raw locations and free-text evidence unless expressly granted.",
+      "rationale": "Privacy starts before the message leaves the factory or provider.",
+      "contract": "PublicationRequest",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S08",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G01",
+          "contract": "PrivateListing"
+        },
+        {
+          "component_id": "G02",
+          "contract": "PrivateCapability"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G04",
+          "contract": "PublicationRequest"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "views": [
+        "I6",
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G04": {
+      "id": "G04",
+      "name": "Policy decision point",
+      "kind": "gate",
+      "architecture_pattern": "Attribute-based access control with OPA",
+      "purpose": "Check subject, action, audience, fields, purpose, grant epoch and expiry. Bind the evaluated payload or query hash to a short-lived decision.",
+      "rationale": "The same artifact may be searchable yet restricted from training or quoting.",
+      "contract": "PolicyDecision",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S11",
+          "contract": "AccessRequest"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G03",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "T03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O01",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H00",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H07",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H10",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L02",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M06",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M07",
+          "contract": "PolicyDecision"
+        }
+      ],
+      "views": [
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G7",
+        "G8",
+        "G9",
+        "O1",
+        "O11",
+        "X4"
+      ],
+      "preferred_map": "G7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S04",
+      "to": "T01",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "M01",
+      "to": "N01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "T01",
+      "to": "N01",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T01",
+      "to": "N02",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T01",
+      "to": "G03",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "N01",
+      "to": "N02",
+      "contract": "MappedObservation"
+    },
+    {
+      "from": "G03",
+      "to": "G04",
+      "contract": "PublicationRequest"
+    }
+  ],
+  "entry_nodes": [
+    "S04",
+    "M01"
+  ],
+  "exit_nodes": [
+    "N02",
+    "G04"
+  ],
+  "external_inputs": [
+    {
+      "from": "S07",
+      "to": "G03",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "S07",
+      "to": "G04",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "S08",
+      "to": "G03",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "A01",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A05",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A06",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "P02",
+      "to": "G03",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "E01",
+      "to": "G03",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G04",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "T03",
+      "to": "G03",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G01",
+      "to": "G03",
+      "contract": "PrivateListing"
+    },
+    {
+      "from": "G02",
+      "to": "G03",
+      "contract": "PrivateCapability"
+    },
+    {
+      "from": "S11",
+      "to": "G04",
+      "contract": "AccessRequest"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "S04",
+      "to": "T02",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "S04",
+      "to": "T03",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "M01",
+      "to": "P01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "M07",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "N02",
+      "to": "N03",
+      "contract": "NormalizedIndustrialRecord"
+    },
+    {
+      "from": "G03",
+      "to": "G05",
+      "contract": "PublicationRequest"
+    },
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "G05",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "O01",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H10",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L02",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M06",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M07",
+      "contract": "PolicyDecision"
+    }
+  ],
+  "core_components": [
+    "T01",
+    "N01",
+    "N02"
+  ],
+  "feedback_description": "Stewards version every crosswalk and preserve the local source value.",
+  "handoff_description": "The builder rejects mixed dimensions or unmatched time buckets.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

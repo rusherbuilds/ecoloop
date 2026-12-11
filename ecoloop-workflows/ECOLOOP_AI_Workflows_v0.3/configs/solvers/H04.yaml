@@ -1,0 +1,46 @@
+component_id: H04
+name: Vehicle route solver
+solver_pattern: OR-Tools pickup-delivery VRPTW
+package: ortools.constraint_solver
+adapter: ortools_vrptw
+enabled: true
+status: adapter_available
+input_contracts: &id001
+- OptimizationInput
+- OptimizationResult
+- ScheduleResult
+output_contract: RouteResult
+parameters:
+  time_limit_seconds: 30
+  relative_gap_limit: 0.01
+  num_search_workers: 4
+  log_search_progress: false
+customization:
+  objective_policy: single_objective_per_run
+  integer_scaling_required_for_cp_sat: true
+  verify_independently: true
+source_registry_entry:
+  component_id: H04
+  name: Vehicle route solver
+  solver_pattern: OR-Tools pickup-delivery VRPTW
+  package: ortools.constraint_solver
+  package_version: null
+  status: architecture_defined_dependency_lock_pending
+  inputs:
+  - - H01
+    - OptimizationInput
+  - - H02
+    - OptimizationResult
+  - - H03
+    - ScheduleResult
+  outputs:
+  - - H05
+    - RouteResult
+  - - H07
+    - RouteResult
+  purpose: Assign shipments to eligible vehicles with capacity, pickup precedence,
+    working hours, loading windows and route costs. Record validated routes, search
+    status and any available bound.
+  output_contract: RouteResult
+  input_contracts: *id001
+plugin_entrypoint: backend.dispatch:route

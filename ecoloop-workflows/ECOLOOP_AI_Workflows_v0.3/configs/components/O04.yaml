@@ -1,0 +1,27 @@
+component_id: O04
+name: Multilingual embedding head
+kind: model
+architecture_pattern: Masked mean pooling and L2 normalization
+purpose: Pool only unmasked Transformer states into a 384-dimensional sentence vector.
+  Normalize with L2 and retain the model and index revision.
+inputs:
+- TokenStates
+- ModelRelease
+outputs:
+- EmbeddingVector
+enabled: false
+handler:
+  handler_id: builtin.model.invoke
+  entrypoint: null
+  status: model_slot_unconfigured
+  model_slot: O04
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: model_slot

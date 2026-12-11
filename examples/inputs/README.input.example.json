@@ -1,0 +1,11 @@
+{
+  "S01": {
+    "SourceBatch": {
+      "source_kind": "CSV",
+      "source_key": "demo-source-001",
+      "cursor": "row-0",
+      "rows": []
+    }
+  },
+  "note": "Example input envelope only. A real source adapter must populate records matching the declared contract."
+}

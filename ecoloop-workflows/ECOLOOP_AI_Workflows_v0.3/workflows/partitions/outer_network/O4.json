@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "O4",
+  "partition_id": "outer_network",
+  "title": "Candidate generation",
+  "group": "Outer",
+  "description_ar": "تكوين المرشحين",
+  "summary_ar": "تُدمج نتائج البحث على مفتاح العرض والطلب والإصدار، مع الاحتفاظ بسبب ظهور كل مرشح وحدود البحث.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "O02": {
+      "id": "O02",
+      "name": "Opportunity rule search",
+      "kind": "software",
+      "architecture_pattern": "Ontology and recipe traversal",
+      "purpose": "Expand offered and demanded concepts via approved substitution or treatment relations within time, region and audience.",
+      "rationale": "Provides an explainable recall path even with sparse historical matches.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O1",
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O03": {
+      "id": "O03",
+      "name": "Lexical retrieval",
+      "kind": "model",
+      "architecture_pattern": "Character n-gram TF-IDF",
+      "purpose": "Retrieve permitted Arabic and English labels against the local alias index and attach score and index revision.",
+      "rationale": "A light lexical baseline provides testable recall without GPU dependencies.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "O0",
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "O03",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/O03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "M06": {
+      "id": "M06",
+      "name": "Scoped vector index",
+      "kind": "memory",
+      "architecture_pattern": "Partitioned vector lookup",
+      "purpose": "Write approved offer or demand vectors by audience and model release. Search only live authorized partitions and return IDs, cosine scores and TTL.",
+      "rationale": "A cached vector is a derived disclosure that must follow revocation.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O04",
+          "contract": "EmbeddingVector"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O05": {
+      "id": "O05",
+      "name": "Candidate union",
+      "kind": "software",
+      "architecture_pattern": "Recall union and duplicate collapse",
+      "purpose": "Union exact, recipe, sparse and optional dense hits on offer, demand and revision. Keep retrieval reasons and cap only exploratory search with logged limits.",
+      "rationale": "Canonical candidates preserve a credible account of what was searched.",
+      "contract": "PairCandidate",
+      "inputs": [
+        {
+          "component_id": "O02",
+          "contract": "OpportunityHit"
+        },
+        {
+          "component_id": "O03",
+          "contract": "OpportunityHit"
+        },
+        {
+          "component_id": "M06",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O06",
+          "contract": "PairCandidate"
+        },
+        {
+          "component_id": "O07",
+          "contract": "PairCandidate"
+        }
+      ],
+      "views": [
+        "O0",
+        "O2",
+        "O3",
+        "O4",
+        "O8"
+      ],
+      "preferred_map": "O4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O06": {
+      "id": "O06",
+      "name": "Direct quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Interval and evidence checks",
+      "purpose": "Compare each measured lot interval with the buyer's bounds on the same method, basis and validity. Emit pass, hold or fail per rule for the direct path.",
+      "rationale": "Material names and similarity scores cannot establish physical compatibility.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G4",
+        "O0",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O07": {
+      "id": "O07",
+      "name": "Process pathway expander",
+      "kind": "software",
+      "architecture_pattern": "Bounded graph path enumeration",
+      "purpose": "Enumerate direct or approved transformation sequences within a recorded depth, lead time and jurisdiction. Require distinct intermediate material states.",
+      "rationale": "A rejected direct pair may still have a separately verifiable processed route.",
+      "contract": "ProcessPath",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O08",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O09",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ProcessPath"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O4",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O8",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "O02",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O03",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "M06",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O05",
+      "to": "O06",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O05",
+      "to": "O07",
+      "contract": "PairCandidate"
+    }
+  ],
+  "entry_nodes": [
+    "O02",
+    "O03",
+    "M06"
+  ],
+  "exit_nodes": [
+    "O06",
+    "O07"
+  ],
+  "external_inputs": [
+    {
+      "from": "T02",
+      "to": "O02",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T03",
+      "to": "O02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O06",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "M06",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G06",
+      "to": "O06",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "O01",
+      "to": "O02",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O03",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O06",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O07",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O04",
+      "to": "M06",
+      "contract": "EmbeddingVector"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "O06",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O07",
+      "to": "O08",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O09",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O10",
+      "contract": "ProcessPath"
+    }
+  ],
+  "core_components": [
+    "O05"
+  ],
+  "feedback_description": "Record search depth, top-k and rejected reasons for later recall evaluation.",
+  "handoff_description": "Candidate truncation limits the scope of any optimality claim.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

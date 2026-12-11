@@ -1,0 +1,29 @@
+component_id: N03
+name: Lot and asset linker
+kind: software
+architecture_pattern: Scoped exact ID and crosswalk join
+purpose: Resolve aliases against factory, batch, sample, asset and time validity.
+  Mark competing links unresolved.
+inputs:
+- NormalizedIndustrialRecord
+outputs:
+- LinkedRecord
+- LinkedRecord
+- LinkedRecord
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

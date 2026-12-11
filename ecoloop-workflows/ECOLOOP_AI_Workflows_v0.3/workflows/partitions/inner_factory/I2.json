@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I2",
+  "partition_id": "inner_factory",
+  "title": "Normalization",
+  "group": "Inner",
+  "description_ar": "توحيد الوحدات والمعرّفات",
+  "summary_ar": "يتحوّل اسم الحقل ووحدته وتوقيته إلى قياس موحد. الكمية ذات الأساس الرطب تظل مميزة عن الجاف حتى يتوفر معامل تحويل مقاس.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "M01": {
+      "id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "architecture_pattern": "Append-only metadata and object store",
+      "purpose": "Store source bytes by protected reference and hash, deduplicate by tenant, source key and revision, and expose history through purpose-bound reads.",
+      "rationale": "The same evidence supports replay, audit and correction without exporting the raw source.",
+      "contract": "EvidenceRecord",
+      "inputs": [
+        {
+          "component_id": "A01",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A05",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A06",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M07",
+          "contract": "EvidenceRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "G2",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "T01": {
+      "id": "T01",
+      "name": "Standards compiler",
+      "kind": "software",
+      "architecture_pattern": "Canonical dictionary and unit crosswalk",
+      "purpose": "Approve source-to-canonical attribute paths, unit dimensions and process identifiers using an effective-dated mapping release.",
+      "rationale": "Versioning allows independent factories to interpret the same interface consistently.",
+      "contract": "TermMapping",
+      "inputs": [
+        {
+          "component_id": "S04",
+          "contract": "ReferenceChange"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "N02",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "G03",
+          "contract": "TermMapping"
+        }
+      ],
+      "views": [
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "G2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/T01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N01": {
+      "id": "N01",
+      "name": "Field crosswalk",
+      "kind": "software",
+      "architecture_pattern": "Versioned mapping tables",
+      "purpose": "Translate vendor column paths to canonical attributes. Keep the raw identifier, lexeme and mapping version, and send unrecognized fields for review.",
+      "rationale": "One adapter change should not silently redefine a factory measure.",
+      "contract": "MappedObservation",
+      "inputs": [
+        {
+          "component_id": "M01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N02",
+          "contract": "MappedObservation"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N02": {
+      "id": "N02",
+      "name": "Unit and time normalizer",
+      "kind": "software",
+      "architecture_pattern": "Dimension, basis and UTC converter",
+      "purpose": "Convert compatible units, record original basis and offset, handle censored values as intervals and refuse a wet/dry conversion without measured moisture.",
+      "rationale": "Dry tonnes, wet tonnes and percentages cannot be directly added.",
+      "contract": "NormalizedIndustrialRecord",
+      "inputs": [
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "N01",
+          "contract": "MappedObservation"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N03",
+          "contract": "NormalizedIndustrialRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N03": {
+      "id": "N03",
+      "name": "Lot and asset linker",
+      "kind": "software",
+      "architecture_pattern": "Scoped exact ID and crosswalk join",
+      "purpose": "Resolve aliases against factory, batch, sample, asset and time validity. Mark competing links unresolved.",
+      "rationale": "Confusing lots corrupts both the profile and every downstream compatibility check.",
+      "contract": "LinkedRecord",
+      "inputs": [
+        {
+          "component_id": "N02",
+          "contract": "NormalizedIndustrialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V01",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V02",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V03",
+          "contract": "LinkedRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "I3"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "V01": {
+      "id": "V01",
+      "name": "Structural validator",
+      "kind": "gate",
+      "architecture_pattern": "Schema and reference checks",
+      "purpose": "Check types, evidence origin, missing reason, ID uniqueness, freshness and method/unit consistency. Emit a reason per failing field.",
+      "rationale": "Separates malformed or untraceable values before aggregation.",
+      "contract": "ValidationFinding",
+      "inputs": [
+        {
+          "component_id": "N03",
+          "contract": "LinkedRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidationFinding"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "I3"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "M01",
+      "to": "N01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "T01",
+      "to": "N01",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T01",
+      "to": "N02",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "N01",
+      "to": "N02",
+      "contract": "MappedObservation"
+    },
+    {
+      "from": "N02",
+      "to": "N03",
+      "contract": "NormalizedIndustrialRecord"
+    },
+    {
+      "from": "N03",
+      "to": "V01",
+      "contract": "LinkedRecord"
+    }
+  ],
+  "entry_nodes": [
+    "M01",
+    "T01"
+  ],
+  "exit_nodes": [
+    "V01"
+  ],
+  "external_inputs": [
+    {
+      "from": "S04",
+      "to": "T01",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "A01",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A05",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A06",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "M01",
+      "to": "P01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "M07",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "N03",
+      "to": "V02",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "N03",
+      "to": "V03",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "V01",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "T01",
+      "to": "G03",
+      "contract": "TermMapping"
+    }
+  ],
+  "core_components": [
+    "N01",
+    "N02",
+    "N03"
+  ],
+  "feedback_description": "Reference changes are effective-dated. Old versions can be replayed from M01.",
+  "handoff_description": "Canonical mass, basis and period become coefficients only after technical checks.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

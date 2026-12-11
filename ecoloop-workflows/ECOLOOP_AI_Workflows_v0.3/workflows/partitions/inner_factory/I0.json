@@ -1,0 +1,793 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I0",
+  "partition_id": "inner_factory",
+  "title": "Factory intelligence overview",
+  "group": "Inner",
+  "description_ar": "داخل المصنع",
+  "summary_ar": "يمكن تتبع كل قياس إلى المصدر، ثم إلى ملف المصنع أو جواز الدفعة. الخرائط السبعة التالية تفصّل كل وظيفة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "A01": {
+      "id": "A01",
+      "name": "Structured reader",
+      "kind": "software",
+      "architecture_pattern": "Checkpointed API / file / OPC UA adapter",
+      "purpose": "Read source rows or approved exports using a persisted cursor, attach source units and timestamps and emit idempotent events. Acknowledge a cursor after durable commit.",
+      "rationale": "Retains native measurements and works with vendor exports or an OT historian mirror.",
+      "contract": "RawExtractionResult",
+      "inputs": [
+        {
+          "component_id": "S01",
+          "contract": "SourceBatch"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M01",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M01": {
+      "id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "architecture_pattern": "Append-only metadata and object store",
+      "purpose": "Store source bytes by protected reference and hash, deduplicate by tenant, source key and revision, and expose history through purpose-bound reads.",
+      "rationale": "The same evidence supports replay, audit and correction without exporting the raw source.",
+      "contract": "EvidenceRecord",
+      "inputs": [
+        {
+          "component_id": "A01",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A05",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A06",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M07",
+          "contract": "EvidenceRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "G2",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N01": {
+      "id": "N01",
+      "name": "Field crosswalk",
+      "kind": "software",
+      "architecture_pattern": "Versioned mapping tables",
+      "purpose": "Translate vendor column paths to canonical attributes. Keep the raw identifier, lexeme and mapping version, and send unrecognized fields for review.",
+      "rationale": "One adapter change should not silently redefine a factory measure.",
+      "contract": "MappedObservation",
+      "inputs": [
+        {
+          "component_id": "M01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N02",
+          "contract": "MappedObservation"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N02": {
+      "id": "N02",
+      "name": "Unit and time normalizer",
+      "kind": "software",
+      "architecture_pattern": "Dimension, basis and UTC converter",
+      "purpose": "Convert compatible units, record original basis and offset, handle censored values as intervals and refuse a wet/dry conversion without measured moisture.",
+      "rationale": "Dry tonnes, wet tonnes and percentages cannot be directly added.",
+      "contract": "NormalizedIndustrialRecord",
+      "inputs": [
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "N01",
+          "contract": "MappedObservation"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N03",
+          "contract": "NormalizedIndustrialRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "G2"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "N03": {
+      "id": "N03",
+      "name": "Lot and asset linker",
+      "kind": "software",
+      "architecture_pattern": "Scoped exact ID and crosswalk join",
+      "purpose": "Resolve aliases against factory, batch, sample, asset and time validity. Mark competing links unresolved.",
+      "rationale": "Confusing lots corrupts both the profile and every downstream compatibility check.",
+      "contract": "LinkedRecord",
+      "inputs": [
+        {
+          "component_id": "N02",
+          "contract": "NormalizedIndustrialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V01",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V02",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V03",
+          "contract": "LinkedRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "I3"
+      ],
+      "preferred_map": "I2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/N03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "V01": {
+      "id": "V01",
+      "name": "Structural validator",
+      "kind": "gate",
+      "architecture_pattern": "Schema and reference checks",
+      "purpose": "Check types, evidence origin, missing reason, ID uniqueness, freshness and method/unit consistency. Emit a reason per failing field.",
+      "rationale": "Separates malformed or untraceable values before aggregation.",
+      "contract": "ValidationFinding",
+      "inputs": [
+        {
+          "component_id": "N03",
+          "contract": "LinkedRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidationFinding"
+        }
+      ],
+      "views": [
+        "I0",
+        "I2",
+        "I3"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "V03": {
+      "id": "V03",
+      "name": "Fact adjudicator",
+      "kind": "gate",
+      "architecture_pattern": "Three-state evidence gate",
+      "purpose": "Join the original linked fact with mandatory check results. Admit, hold or reject individual facts with explicit rule and evidence IDs.",
+      "rationale": "Missing checks must never be silently interpreted as passed.",
+      "contract": "ValidatedMaterialRecord",
+      "inputs": [
+        {
+          "component_id": "N03",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V01",
+          "contract": "ValidationFinding"
+        },
+        {
+          "component_id": "V02",
+          "contract": "ValidationFinding"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I02",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "M02",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I05": {
+      "id": "I05",
+      "name": "Factory fact projector",
+      "kind": "software",
+      "architecture_pattern": "As-of aggregation and BOM joins",
+      "purpose": "Group products, inputs, by-products, consumption, demand, physical stock and downtime-adjusted capacity by site, line, basis and period.",
+      "rationale": "A single private profile can answer supply and demand questions without replacing plant software.",
+      "contract": "ProfileFacts",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I09",
+          "contract": "ProfileFacts"
+        }
+      ],
+      "views": [
+        "I0",
+        "I4",
+        "I5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I09": {
+      "id": "I09",
+      "name": "Factory profile assembler",
+      "kind": "software",
+      "architecture_pattern": "Versioned read model",
+      "purpose": "Build a site snapshot linking processes, materials, demand, resources, physical capacity, balances and forecast references with an as-of timestamp.",
+      "rationale": "Each factory remains a separately versioned instance controlled by its owner.",
+      "contract": "FactoryDigitalProfile",
+      "inputs": [
+        {
+          "component_id": "I05",
+          "contract": "ProfileFacts"
+        },
+        {
+          "component_id": "I08",
+          "contract": "SupplyForecast"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G01",
+          "contract": "FactoryDigitalProfile"
+        }
+      ],
+      "views": [
+        "I0",
+        "I5",
+        "G5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "P01": {
+      "id": "P01",
+      "name": "Lot evidence join",
+      "kind": "software",
+      "architecture_pattern": "Sample and chain-of-custody join",
+      "purpose": "Join validated assays to lot, sampler, lab method, basis, sampling date and certificate lineage. Track conflicting and expired records.",
+      "rationale": "A valid test on a different lot cannot establish the current lot's composition.",
+      "contract": "AssayBundle",
+      "inputs": [
+        {
+          "component_id": "M01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "P02",
+          "contract": "AssayBundle"
+        }
+      ],
+      "views": [
+        "I0",
+        "I6"
+      ],
+      "preferred_map": "I6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/P01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "P02": {
+      "id": "P02",
+      "name": "Passport issuer",
+      "kind": "gate",
+      "architecture_pattern": "Immutable revision and completeness gate",
+      "purpose": "Emit the lot material, mass, composition intervals, method, evidence and validity. Flag partial or disputed assays and supersede previous revisions.",
+      "rationale": "Prospective buyers can see which characteristics have support and which require testing.",
+      "contract": "MaterialPassport",
+      "inputs": [
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P01",
+          "contract": "AssayBundle"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G01",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "G03",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "V04",
+          "contract": "MaterialPassport"
+        }
+      ],
+      "views": [
+        "I0",
+        "I6",
+        "G4",
+        "G5"
+      ],
+      "preferred_map": "I6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/P02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G01": {
+      "id": "G01",
+      "name": "Private listing composer",
+      "kind": "software",
+      "architecture_pattern": "Offer, demand and lot projection",
+      "purpose": "Join the owner's commercial intent with its verified lot or requirements, posting window and inventory state. Keep a draft until permission is explicitly granted.",
+      "rationale": "Publishing a full site profile would expose unnecessary plant detail.",
+      "contract": "PrivateListing",
+      "inputs": [
+        {
+          "component_id": "S09",
+          "contract": "CommercialIntent"
+        },
+        {
+          "component_id": "I09",
+          "contract": "FactoryDigitalProfile"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "PrivateListing"
+        }
+      ],
+      "views": [
+        "I0",
+        "I5",
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "preferred_map": "G5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "A01",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "M01",
+      "to": "N01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "P01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "N01",
+      "to": "N02",
+      "contract": "MappedObservation"
+    },
+    {
+      "from": "N02",
+      "to": "N03",
+      "contract": "NormalizedIndustrialRecord"
+    },
+    {
+      "from": "N03",
+      "to": "V01",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "N03",
+      "to": "V03",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "V01",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "V03",
+      "to": "I05",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "P01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "I05",
+      "to": "I09",
+      "contract": "ProfileFacts"
+    },
+    {
+      "from": "I09",
+      "to": "G01",
+      "contract": "FactoryDigitalProfile"
+    },
+    {
+      "from": "P01",
+      "to": "P02",
+      "contract": "AssayBundle"
+    },
+    {
+      "from": "P02",
+      "to": "G01",
+      "contract": "MaterialPassport"
+    }
+  ],
+  "entry_nodes": [
+    "A01"
+  ],
+  "exit_nodes": [
+    "G01"
+  ],
+  "external_inputs": [
+    {
+      "from": "S01",
+      "to": "A01",
+      "contract": "SourceBatch"
+    },
+    {
+      "from": "S09",
+      "to": "G01",
+      "contract": "CommercialIntent"
+    },
+    {
+      "from": "A05",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A06",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "V02",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "I01",
+      "to": "I05",
+      "contract": "ProcessGraph"
+    },
+    {
+      "from": "I04",
+      "to": "I05",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I04",
+      "to": "P02",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I08",
+      "to": "I09",
+      "contract": "SupplyForecast"
+    },
+    {
+      "from": "E01",
+      "to": "G01",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "T01",
+      "to": "N01",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T01",
+      "to": "N02",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T03",
+      "to": "P02",
+      "contract": "RulePack"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "M01",
+      "to": "M07",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "N03",
+      "to": "V02",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "V03",
+      "to": "V04",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I03",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "M02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "P02",
+      "to": "G03",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "P02",
+      "to": "V04",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "G01",
+      "to": "G03",
+      "contract": "PrivateListing"
+    }
+  ],
+  "core_components": [
+    "M01",
+    "V03",
+    "I09",
+    "P02"
+  ],
+  "feedback_description": "M01 preserves source evidence. M02 and L01 provide the independent factory learning loop.",
+  "handoff_description": "G01 drafts a listing; G03–G05 control whether the outer system can ever see it.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

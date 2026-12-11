@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "G1",
+  "partition_id": "connection_ground",
+  "title": "Entity identification",
+  "group": "Ground",
+  "description_ar": "تسجيل الجهات",
+  "summary_ar": "تُسجل الشركة والموقع والدور منفصلين. يمكن لجهة واحدة تشغيل مخزن ومعمل بمعرّفين مستقلين للموارد.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "S05": {
+      "id": "S05",
+      "name": "Membership claimant",
+      "kind": "input",
+      "architecture_pattern": "Entity onboarding entry",
+      "purpose": "Submit organization, site, role, credentials and a representative authorized to register or act.",
+      "rationale": "A lab, warehouse, carrier, processor or factory needs a distinct legal and operating identity.",
+      "contract": "RegistrationClaim",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "E01",
+          "contract": "RegistrationClaim"
+        }
+      ],
+      "views": [
+        "G1"
+      ],
+      "preferred_map": "G1",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "E01": {
+      "id": "E01",
+      "name": "Identity registrar",
+      "kind": "gate",
+      "architecture_pattern": "Attested entity and site registry",
+      "purpose": "Verify identity, roles and representative, check duplicates and issue an opaque site ID with approval state and effective dates.",
+      "rationale": "The same legal entity may operate multiple sites or supply multiple services.",
+      "contract": "EntityIdentity",
+      "inputs": [
+        {
+          "component_id": "S05",
+          "contract": "RegistrationClaim"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G02",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G03",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G04",
+          "contract": "EntityIdentity"
+        }
+      ],
+      "views": [
+        "G1",
+        "G6"
+      ],
+      "preferred_map": "G1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/E01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S06": {
+      "id": "S06",
+      "name": "Service declaration",
+      "kind": "input",
+      "architecture_pattern": "Provider and operator form",
+      "purpose": "Declare offered processes, vehicle classes, lab tests or storage services with resource calendars and evidence references.",
+      "rationale": "A service label alone supplies neither capacity nor verified capability.",
+      "contract": "CapabilityDeclaration",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "G02",
+          "contract": "CapabilityDeclaration"
+        }
+      ],
+      "views": [
+        "G1",
+        "G6"
+      ],
+      "preferred_map": "G1",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G02": {
+      "id": "G02",
+      "name": "Capability verifier",
+      "kind": "gate",
+      "architecture_pattern": "Registry and calendar validator",
+      "purpose": "Check service identity, supported materials, certification scope, capacities, storage limits, lead time and quote expiry for each resource.",
+      "rationale": "Third parties must be selectable on current, scoped evidence.",
+      "contract": "PrivateCapability",
+      "inputs": [
+        {
+          "component_id": "S06",
+          "contract": "CapabilityDeclaration"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "PrivateCapability"
+        }
+      ],
+      "views": [
+        "G0",
+        "G1",
+        "G6"
+      ],
+      "preferred_map": "G6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S09": {
+      "id": "S09",
+      "name": "Commercial intent",
+      "kind": "input",
+      "architecture_pattern": "Owner form or approved ERP requisition",
+      "purpose": "State offer or demand, quantity window, price terms, commercial floor, acceptable substitutions, delivery basis and period.",
+      "rationale": "Physical availability and permission to trade are separate decisions.",
+      "contract": "CommercialIntent",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "G01",
+          "contract": "CommercialIntent"
+        }
+      ],
+      "views": [
+        "G1",
+        "G5"
+      ],
+      "preferred_map": "G1",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G01": {
+      "id": "G01",
+      "name": "Private listing composer",
+      "kind": "software",
+      "architecture_pattern": "Offer, demand and lot projection",
+      "purpose": "Join the owner's commercial intent with its verified lot or requirements, posting window and inventory state. Keep a draft until permission is explicitly granted.",
+      "rationale": "Publishing a full site profile would expose unnecessary plant detail.",
+      "contract": "PrivateListing",
+      "inputs": [
+        {
+          "component_id": "S09",
+          "contract": "CommercialIntent"
+        },
+        {
+          "component_id": "I09",
+          "contract": "FactoryDigitalProfile"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "PrivateListing"
+        }
+      ],
+      "views": [
+        "I0",
+        "I5",
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "preferred_map": "G5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G03": {
+      "id": "G03",
+      "name": "Disclosure projector",
+      "kind": "software",
+      "architecture_pattern": "Field allowlist and pseudonymous projection",
+      "purpose": "Build exactly one allowed payload for a listing, passport, service, buyer specification, verified outcome or withdrawal. Remove private identifiers, raw locations and free-text evidence unless expressly granted.",
+      "rationale": "Privacy starts before the message leaves the factory or provider.",
+      "contract": "PublicationRequest",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S08",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G01",
+          "contract": "PrivateListing"
+        },
+        {
+          "component_id": "G02",
+          "contract": "PrivateCapability"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G04",
+          "contract": "PublicationRequest"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "views": [
+        "I6",
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G04": {
+      "id": "G04",
+      "name": "Policy decision point",
+      "kind": "gate",
+      "architecture_pattern": "Attribute-based access control with OPA",
+      "purpose": "Check subject, action, audience, fields, purpose, grant epoch and expiry. Bind the evaluated payload or query hash to a short-lived decision.",
+      "rationale": "The same artifact may be searchable yet restricted from training or quoting.",
+      "contract": "PolicyDecision",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S11",
+          "contract": "AccessRequest"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G03",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "T03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O01",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H00",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H07",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H10",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L02",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M06",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M07",
+          "contract": "PolicyDecision"
+        }
+      ],
+      "views": [
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G7",
+        "G8",
+        "G9",
+        "O1",
+        "O11",
+        "X4"
+      ],
+      "preferred_map": "G7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S05",
+      "to": "E01",
+      "contract": "RegistrationClaim"
+    },
+    {
+      "from": "S06",
+      "to": "G02",
+      "contract": "CapabilityDeclaration"
+    },
+    {
+      "from": "S09",
+      "to": "G01",
+      "contract": "CommercialIntent"
+    },
+    {
+      "from": "E01",
+      "to": "G01",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G02",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G03",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G04",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "G01",
+      "to": "G03",
+      "contract": "PrivateListing"
+    },
+    {
+      "from": "G02",
+      "to": "G03",
+      "contract": "PrivateCapability"
+    },
+    {
+      "from": "G03",
+      "to": "G04",
+      "contract": "PublicationRequest"
+    }
+  ],
+  "entry_nodes": [
+    "S05",
+    "S06",
+    "S09"
+  ],
+  "exit_nodes": [
+    "G04"
+  ],
+  "external_inputs": [
+    {
+      "from": "S07",
+      "to": "G03",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "S07",
+      "to": "G04",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "S08",
+      "to": "G03",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "I09",
+      "to": "G01",
+      "contract": "FactoryDigitalProfile"
+    },
+    {
+      "from": "P02",
+      "to": "G01",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "P02",
+      "to": "G03",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "T01",
+      "to": "G03",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T03",
+      "to": "G03",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "G02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "S11",
+      "to": "G04",
+      "contract": "AccessRequest"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "G03",
+      "to": "G05",
+      "contract": "PublicationRequest"
+    },
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "G05",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "O01",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H10",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L02",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M06",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M07",
+      "contract": "PolicyDecision"
+    }
+  ],
+  "core_components": [
+    "E01"
+  ],
+  "feedback_description": "Renewing claims creates new validity intervals. Changes in role trigger access reevaluation.",
+  "handoff_description": "Approved identities bind every supplier, buyer and provider in H00.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

@@ -1,0 +1,40 @@
+component_id: T03
+name: Specification and recipe registry
+kind: memory
+architecture_pattern: Reviewed, scoped rule repository
+purpose: Store buyer limits, material basis, exclusions, permitted transformation
+  definitions, jurisdiction and expiry. Keep site rules local. At the exchange, serve
+  consortium public rules or buyer rules received through G05 and authorized for this
+  request.
+inputs:
+- ReferenceChange
+- OntologyRelease
+- PolicyDecision
+- SharedEnvelope
+outputs:
+- RulePack
+- RulePack
+- RulePack
+- RulePack
+- RulePack
+- RulePack
+- RulePack
+- RulePack
+- RulePack
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

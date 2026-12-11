@@ -1,0 +1,38 @@
+component_id: H06
+name: Flow specialization
+solver_pattern: OR-Tools integral min-cost flow
+package: ortools.graph.python.min_cost_flow
+adapter: ortools_min_cost_flow
+enabled: true
+status: adapter_available
+input_contracts: &id001
+- OptimizationInput
+output_contract: OptimizationResult
+parameters:
+  time_limit_seconds: 30
+  relative_gap_limit: 0.01
+  num_search_workers: 4
+  log_search_progress: false
+customization:
+  objective_policy: single_objective_per_run
+  integer_scaling_required_for_cp_sat: true
+  verify_independently: true
+source_registry_entry:
+  component_id: H06
+  name: Flow specialization
+  solver_pattern: OR-Tools integral min-cost flow
+  package: ortools.graph.python.min_cost_flow
+  package_version: null
+  status: architecture_defined_dependency_lock_pending
+  inputs:
+  - - H01
+    - OptimizationInput
+  outputs:
+  - - H07
+    - OptimizationResult
+  purpose: For a single conserved commodity with linear arc costs, solve supplies,
+    capacities and demands with integral scaling. Reject instances with fixed charges
+    or coupled resources.
+  output_contract: OptimizationResult
+  input_contracts: *id001
+plugin_entrypoint: backend.dispatch:flow

@@ -1,0 +1,219 @@
+{
+  "data_class": "synthetic",
+  "admission": {
+    "A-road": [
+      "pass",
+      "lot and pathway evidence accepted in fixture"
+    ],
+    "A-consolidated": [
+      "pass",
+      "lot and pathway evidence accepted in fixture"
+    ],
+    "B-direct": [
+      "fail",
+      "entire cotton interval below buyer minimum"
+    ],
+    "B-sorted": [
+      "pass",
+      "lot and pathway evidence accepted in fixture"
+    ],
+    "C-direct": [
+      "hold",
+      "missing or expired lot assay"
+    ],
+    "D-direct": [
+      "fail",
+      "sharing withdrawn"
+    ]
+  },
+  "results": [
+    {
+      "scenario": "nominal",
+      "fixture_hash": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+      "instance_hash": "56bf936ac8a1d5133c9f4bf7c4e60fbee1435a179153182a454aef7d72d2324a",
+      "solver": "SciPy milp / bundled HiGHS",
+      "scipy_version": "1.17.0",
+      "native_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "has_incumbent": true,
+      "best_bound": 1760.0,
+      "relative_gap": 0.0,
+      "solve_seconds": 0.02856,
+      "row_ids": [
+        "prebooked-trip-A-road",
+        "prebooked-trip-A-consolidated",
+        "prebooked-trip-B-sorted",
+        "demand",
+        "lot-A",
+        "lot-B",
+        "sorter",
+        "supplier participation",
+        "buyer participation"
+      ],
+      "objective_EGP": 1760.0,
+      "plan": {
+        "allocations": [
+          {
+            "option": "A-road",
+            "input_t": 6.0,
+            "output_t": 6.0,
+            "trips": 1
+          },
+          {
+            "option": "B-sorted",
+            "input_t": 5.0,
+            "output_t": 4.0,
+            "trips": 1
+          }
+        ],
+        "virgin_t": 0.0,
+        "delivered_t": 10.0,
+        "recovered_output_t": 10.0,
+        "sort_residue_t": 1.0,
+        "cost_EGP": 1760.0,
+        "net_saving_EGP": 8240.0,
+        "supplier_gain_EGP": 615.0,
+        "buyer_gain_EGP": 7625.0,
+        "kgCO2e": 830.0,
+        "avoided_kgCO2e_vs_virgin": 3170.0,
+        "violations": {}
+      }
+    },
+    {
+      "scenario": "carbon-budget",
+      "fixture_hash": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+      "instance_hash": "f55fd31dcaf1aa07046db8cb48b8a61a5c304ec5adb736a2611ef11eec91d6bc",
+      "solver": "SciPy milp / bundled HiGHS",
+      "scipy_version": "1.17.0",
+      "native_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "has_incumbent": true,
+      "best_bound": 2000.0,
+      "relative_gap": 0.0,
+      "solve_seconds": 0.009799,
+      "row_ids": [
+        "prebooked-trip-A-road",
+        "prebooked-trip-A-consolidated",
+        "prebooked-trip-B-sorted",
+        "demand",
+        "lot-A",
+        "lot-B",
+        "sorter",
+        "supplier participation",
+        "buyer participation",
+        "carbon budget"
+      ],
+      "objective_EGP": 2000.0,
+      "plan": {
+        "allocations": [
+          {
+            "option": "A-consolidated",
+            "input_t": 6.0,
+            "output_t": 6.0,
+            "trips": 1
+          },
+          {
+            "option": "B-sorted",
+            "input_t": 5.0,
+            "output_t": 4.0,
+            "trips": 1
+          }
+        ],
+        "virgin_t": 0.0,
+        "delivered_t": 10.0,
+        "recovered_output_t": 10.0,
+        "sort_residue_t": 1.0,
+        "cost_EGP": 2000.0,
+        "net_saving_EGP": 8000.0,
+        "supplier_gain_EGP": 615.0,
+        "buyer_gain_EGP": 7385.0,
+        "kgCO2e": 590.0,
+        "avoided_kgCO2e_vs_virgin": 3410.0,
+        "violations": {}
+      }
+    },
+    {
+      "scenario": "sorter-disruption",
+      "fixture_hash": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+      "instance_hash": "75f4f6c575d7a206b79b945c9d6dfba9b73f464cb65875b689d34e147b082794",
+      "solver": "SciPy milp / bundled HiGHS",
+      "scipy_version": "1.17.0",
+      "native_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": "optimal",
+      "has_incumbent": true,
+      "best_bound": 3260.0,
+      "relative_gap": 0.0,
+      "solve_seconds": 0.001715,
+      "row_ids": [
+        "prebooked-trip-A-road",
+        "prebooked-trip-A-consolidated",
+        "prebooked-trip-B-sorted",
+        "demand",
+        "lot-A",
+        "lot-B",
+        "sorter",
+        "supplier participation",
+        "buyer participation"
+      ],
+      "objective_EGP": 3260.0,
+      "plan": {
+        "allocations": [
+          {
+            "option": "A-road",
+            "input_t": 6.0,
+            "output_t": 6.0,
+            "trips": 1
+          },
+          {
+            "option": "B-sorted",
+            "input_t": 2.5,
+            "output_t": 2.0,
+            "trips": 1
+          }
+        ],
+        "virgin_t": 2.0,
+        "delivered_t": 10.0,
+        "recovered_output_t": 8.0,
+        "sort_residue_t": 0.5,
+        "cost_EGP": 3260.0,
+        "net_saving_EGP": 6740.0,
+        "supplier_gain_EGP": 427.5,
+        "buyer_gain_EGP": 6312.5,
+        "kgCO2e": 1410.0,
+        "avoided_kgCO2e_vs_virgin": 2590.0,
+        "violations": {}
+      }
+    },
+    {
+      "scenario": "infeasible-carbon-budget",
+      "fixture_hash": "9d951e782f41c91446fa34be2a9c8c5efca79d0093b1cb5f85fc06bfbc660d40",
+      "instance_hash": "6bd7e19f6a4260951448ec18492d42acab92d1505753dc0def69d08a5c91c782",
+      "solver": "SciPy milp / bundled HiGHS",
+      "scipy_version": "1.17.0",
+      "native_status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "status": "infeasible",
+      "has_incumbent": false,
+      "best_bound": null,
+      "relative_gap": null,
+      "solve_seconds": 0.000793,
+      "row_ids": [
+        "prebooked-trip-A-road",
+        "prebooked-trip-A-consolidated",
+        "prebooked-trip-B-sorted",
+        "demand",
+        "lot-A",
+        "lot-B",
+        "sorter",
+        "supplier participation",
+        "buyer participation",
+        "carbon budget"
+      ]
+    }
+  ],
+  "fixed_nominal_plan_under_disruption": {
+    "scenario": "sorter-disruption",
+    "violations": {
+      "sorter_input_t": 2.5
+    }
+  }
+}

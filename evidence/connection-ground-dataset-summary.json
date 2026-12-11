@@ -1,0 +1,36 @@
+{
+  "entity_count": 200,
+  "connection_count": 586,
+  "manufacturer_count": 100,
+  "service_provider_count": 100,
+  "sector_count": 10,
+  "cluster_count": 10,
+  "offer_count": 60,
+  "demand_count": 60,
+  "candidate_path_count": 196,
+  "category_counts": {
+    "manufacturer": 100,
+    "processor": 20,
+    "recycler": 15,
+    "laboratory": 10,
+    "carrier": 20,
+    "warehouse": 10,
+    "waste_manager": 10,
+    "supplier": 5,
+    "trader": 5,
+    "treatment": 5
+  },
+  "sector_counts": {
+    "textiles": 10,
+    "food": 10,
+    "petrochemicals": 10,
+    "metals": 10,
+    "cement": 10,
+    "paper": 10,
+    "plastics": 10,
+    "glass": 10,
+    "pharma": 10,
+    "agri": 10
+  },
+  "notice": "All entities, coordinates, quantities, prices, capacities, permits and connections in this network are synthetic demo data. They are not real companies or verified geographic records."
+}

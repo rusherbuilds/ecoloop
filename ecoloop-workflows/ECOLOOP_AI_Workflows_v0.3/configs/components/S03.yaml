@@ -1,0 +1,25 @@
+component_id: S03
+name: Operator observation
+kind: input
+architecture_pattern: Signed human input
+purpose: Record a missing fact or a correction with lot, unit, actor, reason and the
+  superseded observation if applicable.
+inputs:
+- ReviewTask
+outputs:
+- OperatorEntry
+enabled: true
+handler:
+  handler_id: builtin.input.receive
+  entrypoint: null
+  status: builtin_ready
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

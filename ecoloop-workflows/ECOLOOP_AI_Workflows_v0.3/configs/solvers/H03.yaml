@@ -1,0 +1,45 @@
+component_id: H03
+name: Slot scheduler
+solver_pattern: OR-Tools CP-SAT interval scheduling
+package: ortools.sat.python.cp_model
+adapter: ortools_cp_sat_scheduler
+enabled: true
+status: adapter_available
+input_contracts: &id001
+- OptimizationInput
+- OptimizationResult
+output_contract: ScheduleResult
+parameters:
+  time_limit_seconds: 30
+  relative_gap_limit: 0.01
+  num_search_workers: 4
+  log_search_progress: false
+customization:
+  objective_policy: single_objective_per_run
+  integer_scaling_required_for_cp_sat: true
+  verify_independently: true
+source_registry_entry:
+  component_id: H03
+  name: Slot scheduler
+  solver_pattern: OR-Tools CP-SAT interval scheduling
+  package: ortools.sat.python.cp_model
+  package_version: null
+  status: architecture_defined_dependency_lock_pending
+  inputs:
+  - - H01
+    - OptimizationInput
+  - - H02
+    - OptimizationResult
+  outputs:
+  - - H04
+    - ScheduleResult
+  - - H05
+    - ScheduleResult
+  - - H07
+    - ScheduleResult
+  purpose: Fix or bound master allocations, create integer-time optional intervals,
+    enforce precedence, no-overlap and cumulative capacity, then return timed slots
+    or native status.
+  output_contract: ScheduleResult
+  input_contracts: *id001
+plugin_entrypoint: backend.dispatch:schedule

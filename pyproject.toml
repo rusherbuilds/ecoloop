@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecoloop-workflow-runtime"
+version = "0.2.0"
+description = "Model-agnostic workflow runtime scaffold for ECOLOOP AI"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0.2", "jsonschema>=4.23.0"]
+
+[project.scripts]
+ecoloop-workflow = "ecoloop_runtime.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "runtime"}
+
+[tool.setuptools.packages.find]
+where = ["runtime"]

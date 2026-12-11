@@ -1,0 +1,757 @@
+{
+  "component_count": 94,
+  "components": [
+    {
+      "component_id": "S01",
+      "name": "Factory systems and meters",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S01.yaml"
+    },
+    {
+      "component_id": "S02",
+      "name": "Certificates and files",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S02.yaml"
+    },
+    {
+      "component_id": "S03",
+      "name": "Operator observation",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S03.yaml"
+    },
+    {
+      "component_id": "S04",
+      "name": "Steward change request",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S04.yaml"
+    },
+    {
+      "component_id": "S05",
+      "name": "Membership claimant",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S05.yaml"
+    },
+    {
+      "component_id": "S06",
+      "name": "Service declaration",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S06.yaml"
+    },
+    {
+      "component_id": "S07",
+      "name": "Owner sharing instruction",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S07.yaml"
+    },
+    {
+      "component_id": "S08",
+      "name": "Execution observation",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S08.yaml"
+    },
+    {
+      "component_id": "S09",
+      "name": "Commercial intent",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S09.yaml"
+    },
+    {
+      "component_id": "S10",
+      "name": "Decision owner",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S10.yaml"
+    },
+    {
+      "component_id": "A01",
+      "name": "Structured reader",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/A01.yaml"
+    },
+    {
+      "component_id": "A02",
+      "name": "Document page router",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/A02.yaml"
+    },
+    {
+      "component_id": "A03",
+      "name": "Native text extractor",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/A03.yaml"
+    },
+    {
+      "component_id": "A04",
+      "name": "Scanned line reader",
+      "kind": "neural",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/A04.yaml"
+    },
+    {
+      "component_id": "A05",
+      "name": "Assay and field binder",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/A05.yaml"
+    },
+    {
+      "component_id": "A06",
+      "name": "Manual input adapter",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/A06.yaml"
+    },
+    {
+      "component_id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M01.yaml"
+    },
+    {
+      "component_id": "N01",
+      "name": "Field crosswalk",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/N01.yaml"
+    },
+    {
+      "component_id": "N02",
+      "name": "Unit and time normalizer",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/N02.yaml"
+    },
+    {
+      "component_id": "N03",
+      "name": "Lot and asset linker",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/N03.yaml"
+    },
+    {
+      "component_id": "V01",
+      "name": "Structural validator",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/V01.yaml"
+    },
+    {
+      "component_id": "V02",
+      "name": "Physical reconciliation",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/V02.yaml"
+    },
+    {
+      "component_id": "V03",
+      "name": "Fact adjudicator",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/V03.yaml"
+    },
+    {
+      "component_id": "V04",
+      "name": "Exception work queue",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/V04.yaml"
+    },
+    {
+      "component_id": "I01",
+      "name": "Production lineage builder",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/I01.yaml"
+    },
+    {
+      "component_id": "I02",
+      "name": "Material code resolver",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/I02.yaml"
+    },
+    {
+      "component_id": "I03",
+      "name": "Label candidate scorer",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/I03.yaml"
+    },
+    {
+      "component_id": "I04",
+      "name": "Stream adjudicator",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/I04.yaml"
+    },
+    {
+      "component_id": "I05",
+      "name": "Factory fact projector",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/I05.yaml"
+    },
+    {
+      "component_id": "M02",
+      "name": "Local temporal memory",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M02.yaml"
+    },
+    {
+      "component_id": "I06",
+      "name": "Seasonal baseline",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/I06.yaml"
+    },
+    {
+      "component_id": "I07",
+      "name": "Quantile challenger",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/I07.yaml"
+    },
+    {
+      "component_id": "I08",
+      "name": "Forecast selector",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/I08.yaml"
+    },
+    {
+      "component_id": "I09",
+      "name": "Factory profile assembler",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/I09.yaml"
+    },
+    {
+      "component_id": "P01",
+      "name": "Lot evidence join",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/P01.yaml"
+    },
+    {
+      "component_id": "P02",
+      "name": "Passport issuer",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/P02.yaml"
+    },
+    {
+      "component_id": "E01",
+      "name": "Identity registrar",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/E01.yaml"
+    },
+    {
+      "component_id": "T01",
+      "name": "Standards compiler",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/T01.yaml"
+    },
+    {
+      "component_id": "T02",
+      "name": "Ontology publisher",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/T02.yaml"
+    },
+    {
+      "component_id": "T03",
+      "name": "Specification and recipe registry",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/T03.yaml"
+    },
+    {
+      "component_id": "G01",
+      "name": "Private listing composer",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G01.yaml"
+    },
+    {
+      "component_id": "G02",
+      "name": "Capability verifier",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G02.yaml"
+    },
+    {
+      "component_id": "G03",
+      "name": "Disclosure projector",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G03.yaml"
+    },
+    {
+      "component_id": "G04",
+      "name": "Policy decision point",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G04.yaml"
+    },
+    {
+      "component_id": "G05",
+      "name": "Publication gateway",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G05.yaml"
+    },
+    {
+      "component_id": "G06",
+      "name": "Passport head index",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G06.yaml"
+    },
+    {
+      "component_id": "G07",
+      "name": "Supply and demand book",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G07.yaml"
+    },
+    {
+      "component_id": "G08",
+      "name": "Service and resource index",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G08.yaml"
+    },
+    {
+      "component_id": "G09",
+      "name": "Provenance linker",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G09.yaml"
+    },
+    {
+      "component_id": "G10",
+      "name": "Permissioned graph builder",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/G10.yaml"
+    },
+    {
+      "component_id": "O01",
+      "name": "Network slice reader",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O01.yaml"
+    },
+    {
+      "component_id": "O02",
+      "name": "Opportunity rule search",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O02.yaml"
+    },
+    {
+      "component_id": "O03",
+      "name": "Lexical retrieval",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/O03.yaml"
+    },
+    {
+      "component_id": "O04",
+      "name": "Multilingual embedding head",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/O04.yaml"
+    },
+    {
+      "component_id": "M06",
+      "name": "Scoped vector index",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M06.yaml"
+    },
+    {
+      "component_id": "O05",
+      "name": "Candidate union",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O05.yaml"
+    },
+    {
+      "component_id": "O06",
+      "name": "Direct quality gate",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O06.yaml"
+    },
+    {
+      "component_id": "O07",
+      "name": "Process pathway expander",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O07.yaml"
+    },
+    {
+      "component_id": "O08",
+      "name": "Provider discovery",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O08.yaml"
+    },
+    {
+      "component_id": "O09",
+      "name": "Stage quality gate",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O09.yaml"
+    },
+    {
+      "component_id": "O10",
+      "name": "Service option binder",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O10.yaml"
+    },
+    {
+      "component_id": "O11",
+      "name": "Match assembler",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O11.yaml"
+    },
+    {
+      "component_id": "O12",
+      "name": "Joint resource analysis",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O12.yaml"
+    },
+    {
+      "component_id": "O13",
+      "name": "Commercial comparison",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O13.yaml"
+    },
+    {
+      "component_id": "O14",
+      "name": "Lane and transit evaluator",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O14.yaml"
+    },
+    {
+      "component_id": "O15",
+      "name": "Transport bundle builder",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O15.yaml"
+    },
+    {
+      "component_id": "O16",
+      "name": "Outcome risk estimator",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/O16.yaml"
+    },
+    {
+      "component_id": "O17",
+      "name": "Scenario generator",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O17.yaml"
+    },
+    {
+      "component_id": "H00",
+      "name": "Optimization admission",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H00.yaml"
+    },
+    {
+      "component_id": "H01",
+      "name": "Mathematical model builder",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H01.yaml"
+    },
+    {
+      "component_id": "H02",
+      "name": "Allocation master",
+      "kind": "solver",
+      "handler_id": "builtin.solver.invoke",
+      "status": "adapter_available",
+      "config_path": "configs/components/H02.yaml"
+    },
+    {
+      "component_id": "H03",
+      "name": "Slot scheduler",
+      "kind": "solver",
+      "handler_id": "builtin.solver.invoke",
+      "status": "domain_adapter_required",
+      "config_path": "configs/components/H03.yaml"
+    },
+    {
+      "component_id": "H04",
+      "name": "Vehicle route solver",
+      "kind": "solver",
+      "handler_id": "builtin.solver.invoke",
+      "status": "domain_adapter_required",
+      "config_path": "configs/components/H04.yaml"
+    },
+    {
+      "component_id": "H05",
+      "name": "Capacity cut or replan",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H05.yaml"
+    },
+    {
+      "component_id": "H06",
+      "name": "Flow specialization",
+      "kind": "solver",
+      "handler_id": "builtin.solver.invoke",
+      "status": "domain_adapter_required",
+      "config_path": "configs/components/H06.yaml"
+    },
+    {
+      "component_id": "H07",
+      "name": "Independent plan checker",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H07.yaml"
+    },
+    {
+      "component_id": "H08",
+      "name": "Scenario comparator",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H08.yaml"
+    },
+    {
+      "component_id": "H09",
+      "name": "Decision certificate issuer",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H09.yaml"
+    },
+    {
+      "component_id": "H10",
+      "name": "Reservation coordinator",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/H10.yaml"
+    },
+    {
+      "component_id": "M03",
+      "name": "Network outcome memory",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M03.yaml"
+    },
+    {
+      "component_id": "M04",
+      "name": "Decision memory",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M04.yaml"
+    },
+    {
+      "component_id": "M05",
+      "name": "Artifact and release memory",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M05.yaml"
+    },
+    {
+      "component_id": "L01",
+      "name": "Factory outcome join",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/L01.yaml"
+    },
+    {
+      "component_id": "L02",
+      "name": "Network outcome join",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/L02.yaml"
+    },
+    {
+      "component_id": "L03",
+      "name": "Split and scope planner",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/L03.yaml"
+    },
+    {
+      "component_id": "L04",
+      "name": "Drift monitor",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/L04.yaml"
+    },
+    {
+      "component_id": "L05",
+      "name": "Challenger trainer",
+      "kind": "model",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/L05.yaml"
+    },
+    {
+      "component_id": "L06",
+      "name": "Release evaluator",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/L06.yaml"
+    },
+    {
+      "component_id": "L07",
+      "name": "Promotion controller",
+      "kind": "gate",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/L07.yaml"
+    },
+    {
+      "component_id": "S11",
+      "name": "Access request",
+      "kind": "input",
+      "handler_id": "builtin.input.receive",
+      "status": "builtin_ready",
+      "config_path": "configs/components/S11.yaml"
+    },
+    {
+      "component_id": "M07",
+      "name": "Scoped context resolver",
+      "kind": "memory",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/M07.yaml"
+    },
+    {
+      "component_id": "A07",
+      "name": "Scan layout analyzer",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/A07.yaml"
+    },
+    {
+      "component_id": "O18",
+      "name": "Multilingual tokenizer",
+      "kind": "software",
+      "handler_id": null,
+      "status": "implementation_required",
+      "config_path": "configs/components/O18.yaml"
+    },
+    {
+      "component_id": "O19",
+      "name": "Shared text encoder",
+      "kind": "neural",
+      "handler_id": "builtin.model.invoke",
+      "status": "model_slot_unconfigured",
+      "config_path": "configs/components/O19.yaml"
+    }
+  ]
+}

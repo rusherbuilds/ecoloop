@@ -1,0 +1,9 @@
+read_only_factory_connectors: true
+production_control_write_paths: false
+private_by_default: true
+raw_factory_data_shared_by_default: false
+sharing_requires_owner_grant: true
+training_requires_separate_grant: true
+grant_revocation_invalidates_derived_views: true
+cross_tenant_memory_access: false
+fail_closed: true

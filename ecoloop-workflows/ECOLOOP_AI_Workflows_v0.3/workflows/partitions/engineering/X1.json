@@ -1,0 +1,865 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "X1",
+  "partition_id": "engineering",
+  "title": "AI to mathematical optimization",
+  "group": "Engineering",
+  "description_ar": "من المرشحين إلى الحل الرياضي",
+  "summary_ar": "تُجمّد المعاملات بعد فحص الأهلية. يحل المحرك مسألة التخصيص ثم تُراجع الكميات والأموال والقيود بشكل مستقل قبل إصدار شهادة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "O11": {
+      "id": "O11",
+      "name": "Match assembler",
+      "kind": "software",
+      "architecture_pattern": "Eligible candidate record assembly",
+      "purpose": "Bind the offer, buyer and direct or processed pathway to a versioned technical verdict, required services and evidence. Only technical pass advances.",
+      "rationale": "Every downstream cost and allocation must refer to a specific lot-path-buyer option.",
+      "contract": "CandidateMatch",
+      "inputs": [
+        {
+          "component_id": "O06",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O09",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O12",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O13",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O14",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O15",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O16",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "H00",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "views": [
+        "O0",
+        "O3",
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "O5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O11.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O12": {
+      "id": "O12",
+      "name": "Joint resource analysis",
+      "kind": "software",
+      "architecture_pattern": "Incidence matrix and hypergraph",
+      "purpose": "Expand candidates into per-input-ton consumption of stock, machine slots, storage and vehicle time. Preserve shared resource and time keys across pairs.",
+      "rationale": "Independent pair rankings can all claim the same scarce truck or lot.",
+      "contract": "ResourceIncidence",
+      "inputs": [
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H00",
+          "contract": "ResourceIncidence"
+        }
+      ],
+      "views": [
+        "O0",
+        "O5",
+        "O6",
+        "X1"
+      ],
+      "preferred_map": "O6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O12.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O13": {
+      "id": "O13",
+      "name": "Commercial comparison",
+      "kind": "software",
+      "architecture_pattern": "Party ledgers and baseline accounting",
+      "purpose": "Calculate external system costs and participant cash flows with transfer prices, quote basis, fees and participation floors. Track currency, tax scope and baseline.",
+      "rationale": "Eliminates double counting of internal payments and detects a losing participant.",
+      "contract": "PartyEconomics",
+      "inputs": [
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H00",
+          "contract": "PartyEconomics"
+        }
+      ],
+      "views": [
+        "O0",
+        "O5",
+        "O6",
+        "X1"
+      ],
+      "preferred_map": "O5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O13.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O15": {
+      "id": "O15",
+      "name": "Transport bundle builder",
+      "kind": "software",
+      "architecture_pattern": "Pickup-delivery and resource incidence",
+      "purpose": "Enumerate approved direct, via-processor, consolidation and return-leg options with loading windows, equipment fit, cleaning, temporary storage and eligibility.",
+      "rationale": "A return trip counts as available only if its vehicle and schedule permit the load.",
+      "contract": "RouteOption",
+      "inputs": [
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O14",
+          "contract": "LaneOption"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O17",
+          "contract": "RouteOption"
+        },
+        {
+          "component_id": "H00",
+          "contract": "RouteOption"
+        }
+      ],
+      "views": [
+        "O0",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "O9",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O15.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O17": {
+      "id": "O17",
+      "name": "Scenario generator",
+      "kind": "software",
+      "architecture_pattern": "Joint historical blocks and stress scenarios",
+      "purpose": "Build named low-yield, delayed or reduced-capacity cases from approved ranges or aligned historical blocks. Keep joint scenario weights null unless justified.",
+      "rationale": "Marginal forecasts can produce physically impossible combinations if sampled independently.",
+      "contract": "ScenarioSet",
+      "inputs": [
+        {
+          "component_id": "O15",
+          "contract": "RouteOption"
+        },
+        {
+          "component_id": "O16",
+          "contract": "RiskBand"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H00",
+          "contract": "ScenarioSet"
+        }
+      ],
+      "views": [
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "O10",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O17.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H00": {
+      "id": "H00",
+      "name": "Optimization admission",
+      "kind": "gate",
+      "architecture_pattern": "Deterministic snapshot and evidence filter",
+      "purpose": "Recheck resource, assay, route, permit, participant floors, stock and authorization freshness. Hold records with missing mandatory evidence and return reasons.",
+      "rationale": "Only evidenced, mutually comparable options become decision variables.",
+      "contract": "QualifiedCandidate",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O12",
+          "contract": "ResourceIncidence"
+        },
+        {
+          "component_id": "O13",
+          "contract": "PartyEconomics"
+        },
+        {
+          "component_id": "O15",
+          "contract": "RouteOption"
+        },
+        {
+          "component_id": "O17",
+          "contract": "ScenarioSet"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H01",
+          "contract": "QualifiedCandidate"
+        }
+      ],
+      "views": [
+        "G7",
+        "O0",
+        "O5",
+        "O6",
+        "O7",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H00.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H01": {
+      "id": "H01",
+      "name": "Mathematical model builder",
+      "kind": "software",
+      "architecture_pattern": "Typed sparse coefficient compiler",
+      "purpose": "Compile admitted IDs and incidence into bounded variables, indexed constraint rows, objective terms and integrality. Freeze source, policy and model hashes per scenario.",
+      "rationale": "A reproducible boundary lets the solver and an independent checker inspect the same decision problem.",
+      "contract": "OptimizationInput",
+      "inputs": [
+        {
+          "component_id": "H00",
+          "contract": "QualifiedCandidate"
+        },
+        {
+          "component_id": "H05",
+          "contract": "RepairCut"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H02",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H03",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H04",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H06",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H07",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "views": [
+        "O0",
+        "O6",
+        "O7",
+        "O9",
+        "O10",
+        "X1",
+        "X2"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H02": {
+      "id": "H02",
+      "name": "Allocation master",
+      "kind": "solver",
+      "architecture_pattern": "HiGHS LP or MILP via SciPy",
+      "purpose": "Solve allocation, activation, capacity, unmet demand or baseline alternatives and objectives for the frozen snapshot. Record incumbent, bound, native status and gap.",
+      "rationale": "Continuous tonnes and discrete trips require different variable domains.",
+      "contract": "OptimizationResult",
+      "inputs": [
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H03",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H07",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "views": [
+        "O7",
+        "X1",
+        "X2"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": "builtin.solver.invoke",
+        "handler_type": "solver",
+        "solver_slot": "H02",
+        "status": "solver_adapter_configured_or_plugin_required",
+        "config_ref": "configs/solvers/H02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "solver_slot"
+      }
+    },
+    "H06": {
+      "id": "H06",
+      "name": "Flow specialization",
+      "kind": "solver",
+      "architecture_pattern": "OR-Tools integral min-cost flow",
+      "purpose": "For a single conserved commodity with linear arc costs, solve supplies, capacities and demands with integral scaling. Reject instances with fixed charges or coupled resources.",
+      "rationale": "A network-specific exact formulation reduces model size in this special case.",
+      "contract": "OptimizationResult",
+      "inputs": [
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H07",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "views": [
+        "X1"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": "builtin.solver.invoke",
+        "handler_type": "solver",
+        "solver_slot": "H06",
+        "status": "solver_adapter_configured_or_plugin_required",
+        "config_ref": "configs/solvers/H06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "solver_slot"
+      }
+    },
+    "H07": {
+      "id": "H07",
+      "name": "Independent plan checker",
+      "kind": "gate",
+      "architecture_pattern": "Constraint, arithmetic and scope replay",
+      "purpose": "Recalculate supply, yield, resource occupancies, route chronology, costs, scope and all material tests from original facts. Check applicable subproblem witnesses and record maximum residual.",
+      "rationale": "Solver feasibility alone cannot check data semantics or the external routing schedule.",
+      "contract": "ValidatedPlan",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G09",
+          "contract": "LineageReceipt"
+        },
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H02",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H03",
+          "contract": "ScheduleResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "RouteResult"
+        },
+        {
+          "component_id": "H06",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H08",
+          "contract": "ValidatedPlan"
+        }
+      ],
+      "views": [
+        "G8",
+        "X1",
+        "X2",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H08": {
+      "id": "H08",
+      "name": "Scenario comparator",
+      "kind": "software",
+      "architecture_pattern": "Epsilon-constraint frontier and dominance",
+      "purpose": "Compare validated scenarios on the same functional unit and baseline. Separate policy frontiers from stress re-evaluations of a fixed plan. Record preference and remaining tradeoffs.",
+      "rationale": "A cheapest and a lowest-emission plan can both be valid proposals.",
+      "contract": "ScenarioComparison",
+      "inputs": [
+        {
+          "component_id": "H07",
+          "contract": "ValidatedPlan"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H09",
+          "contract": "ScenarioComparison"
+        }
+      ],
+      "views": [
+        "X1",
+        "X2",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H09": {
+      "id": "H09",
+      "name": "Decision certificate issuer",
+      "kind": "software",
+      "architecture_pattern": "Structured evidence and explanation",
+      "purpose": "Attach the selected allocation, independent checks, statuses, bounds, exclusions, technical, financial, environmental and logistics evidence, permits, reliability and approval state.",
+      "rationale": "A reviewer can trace the recommendation, its scope and unresolved conditions.",
+      "contract": "DecisionCertificate",
+      "inputs": [
+        {
+          "component_id": "H08",
+          "contract": "ScenarioComparison"
+        },
+        {
+          "component_id": "M07",
+          "contract": "ContextBundle"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H10",
+          "contract": "DecisionCertificate"
+        },
+        {
+          "component_id": "M04",
+          "contract": "DecisionCertificate"
+        }
+      ],
+      "views": [
+        "X1",
+        "X4",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "O11",
+      "to": "O12",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O13",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O15",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "H00",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O12",
+      "to": "H00",
+      "contract": "ResourceIncidence"
+    },
+    {
+      "from": "O13",
+      "to": "H00",
+      "contract": "PartyEconomics"
+    },
+    {
+      "from": "O15",
+      "to": "O17",
+      "contract": "RouteOption"
+    },
+    {
+      "from": "O15",
+      "to": "H00",
+      "contract": "RouteOption"
+    },
+    {
+      "from": "O17",
+      "to": "H00",
+      "contract": "ScenarioSet"
+    },
+    {
+      "from": "H00",
+      "to": "H01",
+      "contract": "QualifiedCandidate"
+    },
+    {
+      "from": "H01",
+      "to": "H02",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H06",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H07",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H02",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H06",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H07",
+      "to": "H08",
+      "contract": "ValidatedPlan"
+    },
+    {
+      "from": "H08",
+      "to": "H09",
+      "contract": "ScenarioComparison"
+    }
+  ],
+  "entry_nodes": [
+    "O11"
+  ],
+  "exit_nodes": [
+    "H09"
+  ],
+  "external_inputs": [
+    {
+      "from": "T03",
+      "to": "H00",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G09",
+      "to": "H07",
+      "contract": "LineageReceipt"
+    },
+    {
+      "from": "O01",
+      "to": "O13",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O06",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O09",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O10",
+      "to": "O11",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O10",
+      "to": "O12",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O10",
+      "to": "O13",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O14",
+      "to": "O15",
+      "contract": "LaneOption"
+    },
+    {
+      "from": "O16",
+      "to": "O17",
+      "contract": "RiskBand"
+    },
+    {
+      "from": "H03",
+      "to": "H07",
+      "contract": "ScheduleResult"
+    },
+    {
+      "from": "H04",
+      "to": "H07",
+      "contract": "RouteResult"
+    },
+    {
+      "from": "H05",
+      "to": "H01",
+      "contract": "RepairCut"
+    },
+    {
+      "from": "M07",
+      "to": "H09",
+      "contract": "ContextBundle"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "O11",
+      "to": "O14",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O16",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "H01",
+      "to": "H03",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H04",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H02",
+      "to": "H03",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H02",
+      "to": "H04",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H09",
+      "to": "H10",
+      "contract": "DecisionCertificate"
+    },
+    {
+      "from": "H09",
+      "to": "M04",
+      "contract": "DecisionCertificate"
+    }
+  ],
+  "core_components": [
+    "H00",
+    "H01",
+    "H02",
+    "H06",
+    "H07",
+    "H08",
+    "H09"
+  ],
+  "feedback_description": "H05 returns only proven exclusions. H07 validates the final witness against original facts.",
+  "handoff_description": "Master optimality is conditional on its candidate set and formulation.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

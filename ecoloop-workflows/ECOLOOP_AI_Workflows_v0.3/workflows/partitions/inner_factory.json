@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "partition_id": "inner_factory",
+  "title": "Inner Factory Intelligence",
+  "boundary": {
+    "inner_factory": "factory_on_prem",
+    "connection_ground": "permissioned_exchange",
+    "outer_network": "authorized_network_projection_only",
+    "engineering": "on_prem_or_authorized_solver_service",
+    "system": "system_boundary"
+  },
+  "workflow_ids": [
+    "I0",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7"
+  ],
+  "execution_policy": "Each map is an independently invokable subworkflow. Cross-map edges are recorded as external inputs/outputs; orchestration is controlled by the master graph."
+}

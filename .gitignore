@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.cache/
+models/
+artifacts/
+logs/
+local-data/
+*.sqlite
+*.sqlite3
+*.db
+node_modules/
+frontend/node_modules/
+.DS_Store

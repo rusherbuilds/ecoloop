@@ -1,0 +1,27 @@
+component_id: O19
+name: Shared text encoder
+kind: neural
+architecture_pattern: Multilingual MiniLM, 12-layer Transformer
+purpose: Run the same frozen encoder on each side independently. Emit per-token hidden
+  states, the mask and input identifiers for local pooling.
+inputs:
+- TokenBatch
+- ModelRelease
+outputs:
+- TokenStates
+enabled: false
+handler:
+  handler_id: builtin.model.invoke
+  entrypoint: null
+  status: model_slot_unconfigured
+  model_slot: O19
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: model_slot

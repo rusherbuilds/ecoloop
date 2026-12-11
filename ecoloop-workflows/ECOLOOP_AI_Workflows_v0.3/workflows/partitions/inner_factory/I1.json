@@ -1,0 +1,538 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I1",
+  "partition_id": "inner_factory",
+  "title": "Data acquisition",
+  "group": "Inner",
+  "description_ar": "استخراج بيانات المصنع",
+  "summary_ar": "نعيد استخدام سجل الإنتاج أو نتيجة المعمل، ونلجأ لقراءة المستند الممسوح أو الإدخال اليدوي عند وجود فجوة. كل قيمة ترجع لمصدرها.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "S01": {
+      "id": "S01",
+      "name": "Factory systems and meters",
+      "kind": "input",
+      "architecture_pattern": "Read-only owner interface",
+      "purpose": "Expose allowlisted ERP stock, orders and prices, MES batch and BOM events, historian tags, LIMS assays, CMMS shutdowns, EHS controls and WMS movements with source keys.",
+      "rationale": "The system of record owns the observation and its correction.",
+      "contract": "SourceBatch",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "A01",
+          "contract": "SourceBatch"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "A01": {
+      "id": "A01",
+      "name": "Structured reader",
+      "kind": "software",
+      "architecture_pattern": "Checkpointed API / file / OPC UA adapter",
+      "purpose": "Read source rows or approved exports using a persisted cursor, attach source units and timestamps and emit idempotent events. Acknowledge a cursor after durable commit.",
+      "rationale": "Retains native measurements and works with vendor exports or an OT historian mirror.",
+      "contract": "RawExtractionResult",
+      "inputs": [
+        {
+          "component_id": "S01",
+          "contract": "SourceBatch"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M01",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S02": {
+      "id": "S02",
+      "name": "Certificates and files",
+      "kind": "input",
+      "architecture_pattern": "Controlled document inbox",
+      "purpose": "Register an approved COA, PDF or image with its hash, page count, MIME type, access label and native source reference.",
+      "rationale": "The original must be locatable when an extracted digit is challenged.",
+      "contract": "DocumentObject",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "A02",
+          "contract": "DocumentObject"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "A02": {
+      "id": "A02",
+      "name": "Document page router",
+      "kind": "software",
+      "architecture_pattern": "Native-text and scan detector",
+      "purpose": "Split by page or region, preserve coordinates, deskew raster regions and route native text and scans independently.",
+      "rationale": "Mixed PDFs can contain machine text and scanned table cells on the same page.",
+      "contract": "DocumentPage",
+      "inputs": [
+        {
+          "component_id": "S02",
+          "contract": "DocumentObject"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "A03",
+          "contract": "DocumentPage"
+        },
+        {
+          "component_id": "A07",
+          "contract": "DocumentPage"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "A03": {
+      "id": "A03",
+      "name": "Native text extractor",
+      "kind": "software",
+      "architecture_pattern": "Coordinate-aware text extraction",
+      "purpose": "Extract positioned text and cell spans from an existing text layer with page and bounding boxes.",
+      "rationale": "Avoids recognition errors for born-digital certificates.",
+      "contract": "TextSpanSet",
+      "inputs": [
+        {
+          "component_id": "A02",
+          "contract": "DocumentPage"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "A05",
+          "contract": "TextSpanSet"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "A07": {
+      "id": "A07",
+      "name": "Scan layout analyzer",
+      "kind": "software",
+      "architecture_pattern": "Deskew and line segmentation",
+      "purpose": "Segment raster regions by text line, preserve page coordinate transform, direction and language hint, and retain the source pixels.",
+      "rationale": "A recognizer cannot recover a table column if the crop joined unrelated text lines.",
+      "contract": "LineRegionSet",
+      "inputs": [
+        {
+          "component_id": "A02",
+          "contract": "DocumentPage"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "A04",
+          "contract": "LineRegionSet"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "A04": {
+      "id": "A04",
+      "name": "Scanned line reader",
+      "kind": "neural",
+      "architecture_pattern": "Tesseract LSTM line recognizer",
+      "purpose": "Use language-specific local traineddata on segmented lines and emit word text, bounding boxes and raw OCR scores.",
+      "rationale": "Local inference covers scans while preserving the region that supports each reading.",
+      "contract": "TextSpanSet",
+      "inputs": [
+        {
+          "component_id": "A07",
+          "contract": "LineRegionSet"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "A05",
+          "contract": "TextSpanSet"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "A04",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/A04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "A05": {
+      "id": "A05",
+      "name": "Assay and field binder",
+      "kind": "software",
+      "architecture_pattern": "Header, anchor and unit parser",
+      "purpose": "Join words by row and header. Bind analyte, value, qualifier, unit, method and sample ID to evidence spans. Mark ambiguous numeric values for human review.",
+      "rationale": "A recognized string gains industrial meaning only when tied to the correct row and unit.",
+      "contract": "RawExtractionResult",
+      "inputs": [
+        {
+          "component_id": "A03",
+          "contract": "TextSpanSet"
+        },
+        {
+          "component_id": "A04",
+          "contract": "TextSpanSet"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M01",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "views": [
+        "I1"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S03": {
+      "id": "S03",
+      "name": "Operator observation",
+      "kind": "input",
+      "architecture_pattern": "Signed human input",
+      "purpose": "Record a missing fact or a correction with lot, unit, actor, reason and the superseded observation if applicable.",
+      "rationale": "Manual entry supports factories without instrumented production lines.",
+      "contract": "OperatorEntry",
+      "inputs": [
+        {
+          "component_id": "V04",
+          "contract": "ReviewTask"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "A06",
+          "contract": "OperatorEntry"
+        }
+      ],
+      "views": [
+        "I1",
+        "I3"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "A06": {
+      "id": "A06",
+      "name": "Manual input adapter",
+      "kind": "software",
+      "architecture_pattern": "Validated input form",
+      "purpose": "Attach actor and source basis to each value, retain missing fields and append a correction instead of overwriting the original.",
+      "rationale": "A later reviewer can distinguish attested entries from instrument measurements.",
+      "contract": "RawExtractionResult",
+      "inputs": [
+        {
+          "component_id": "S03",
+          "contract": "OperatorEntry"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M01",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "views": [
+        "I1",
+        "I3"
+      ],
+      "preferred_map": "I1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/A06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M01": {
+      "id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "architecture_pattern": "Append-only metadata and object store",
+      "purpose": "Store source bytes by protected reference and hash, deduplicate by tenant, source key and revision, and expose history through purpose-bound reads.",
+      "rationale": "The same evidence supports replay, audit and correction without exporting the raw source.",
+      "contract": "EvidenceRecord",
+      "inputs": [
+        {
+          "component_id": "A01",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A05",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A06",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M07",
+          "contract": "EvidenceRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "G2",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S01",
+      "to": "A01",
+      "contract": "SourceBatch"
+    },
+    {
+      "from": "S02",
+      "to": "A02",
+      "contract": "DocumentObject"
+    },
+    {
+      "from": "S03",
+      "to": "A06",
+      "contract": "OperatorEntry"
+    },
+    {
+      "from": "A01",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A02",
+      "to": "A03",
+      "contract": "DocumentPage"
+    },
+    {
+      "from": "A02",
+      "to": "A07",
+      "contract": "DocumentPage"
+    },
+    {
+      "from": "A07",
+      "to": "A04",
+      "contract": "LineRegionSet"
+    },
+    {
+      "from": "A03",
+      "to": "A05",
+      "contract": "TextSpanSet"
+    },
+    {
+      "from": "A04",
+      "to": "A05",
+      "contract": "TextSpanSet"
+    },
+    {
+      "from": "A05",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A06",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    }
+  ],
+  "entry_nodes": [
+    "S01",
+    "S02",
+    "S03"
+  ],
+  "exit_nodes": [
+    "M01"
+  ],
+  "external_inputs": [
+    {
+      "from": "V04",
+      "to": "S03",
+      "contract": "ReviewTask"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "M01",
+      "to": "N01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "P01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "M07",
+      "contract": "EvidenceRecord"
+    }
+  ],
+  "core_components": [
+    "A01",
+    "A02",
+    "A03",
+    "A07",
+    "A04",
+    "A05",
+    "A06"
+  ],
+  "feedback_description": "Raw file and cursor errors replay through M01. An operator can correct the exact page region through V04.",
+  "handoff_description": "A qualified measurement ultimately reaches H00 through the published lot.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

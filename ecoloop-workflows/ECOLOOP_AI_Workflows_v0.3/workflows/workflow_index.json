@@ -1,0 +1,341 @@
+{
+  "workflow_count": 36,
+  "partitions": {
+    "inner_factory": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+    ],
+    "connection_ground": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9"
+    ],
+    "outer_network": [
+      "O0",
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "O10",
+      "O11"
+    ],
+    "engineering": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5"
+    ],
+    "system": [
+      "S0"
+    ]
+  },
+  "workflows": [
+    {
+      "workflow_id": "I0",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I0.json",
+      "title": "Factory intelligence overview",
+      "node_count": 12,
+      "edge_count": 14
+    },
+    {
+      "workflow_id": "I1",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I1.json",
+      "title": "Data acquisition",
+      "node_count": 11,
+      "edge_count": 11
+    },
+    {
+      "workflow_id": "I2",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I2.json",
+      "title": "Normalization",
+      "node_count": 6,
+      "edge_count": 6
+    },
+    {
+      "workflow_id": "I3",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I3.json",
+      "title": "Validation",
+      "node_count": 8,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "I4",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I4.json",
+      "title": "Industrial understanding",
+      "node_count": 7,
+      "edge_count": 11
+    },
+    {
+      "workflow_id": "I5",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I5.json",
+      "title": "Factory digital profile",
+      "node_count": 9,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "I6",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I6.json",
+      "title": "Material passport",
+      "node_count": 8,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "I7",
+      "partition_id": "inner_factory",
+      "path": "workflows/partitions/inner_factory/I7.json",
+      "title": "Factory-specific learning",
+      "node_count": 9,
+      "edge_count": 14
+    },
+    {
+      "workflow_id": "G0",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G0.json",
+      "title": "Exchange infrastructure overview",
+      "node_count": 12,
+      "edge_count": 17
+    },
+    {
+      "workflow_id": "G1",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G1.json",
+      "title": "Entity identification",
+      "node_count": 8,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "G2",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G2.json",
+      "title": "Industrial standardization",
+      "node_count": 7,
+      "edge_count": 7
+    },
+    {
+      "workflow_id": "G3",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G3.json",
+      "title": "Material and process ontology",
+      "node_count": 7,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "G4",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G4.json",
+      "title": "Passport lifecycle",
+      "node_count": 8,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "G5",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G5.json",
+      "title": "Supply and demand registration",
+      "node_count": 9,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "G6",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G6.json",
+      "title": "Capabilities and availability",
+      "node_count": 8,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "G7",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G7.json",
+      "title": "Privacy and permissions",
+      "node_count": 8,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "G8",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G8.json",
+      "title": "Provenance and traceability",
+      "node_count": 6,
+      "edge_count": 7
+    },
+    {
+      "workflow_id": "G9",
+      "partition_id": "connection_ground",
+      "path": "workflows/partitions/connection_ground/G9.json",
+      "title": "Network knowledge representation",
+      "node_count": 7,
+      "edge_count": 6
+    },
+    {
+      "workflow_id": "O0",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O0.json",
+      "title": "Network intelligence overview",
+      "node_count": 12,
+      "edge_count": 15
+    },
+    {
+      "workflow_id": "O1",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O1.json",
+      "title": "Industrial network mapping",
+      "node_count": 8,
+      "edge_count": 7
+    },
+    {
+      "workflow_id": "O2",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O2.json",
+      "title": "Opportunity discovery",
+      "node_count": 8,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "O3",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O3.json",
+      "title": "Material compatibility",
+      "node_count": 7,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "O4",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O4.json",
+      "title": "Candidate generation",
+      "node_count": 6,
+      "edge_count": 5
+    },
+    {
+      "workflow_id": "O5",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O5.json",
+      "title": "Industrial matching",
+      "node_count": 7,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "O6",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O6.json",
+      "title": "Multi-entity relationships",
+      "node_count": 6,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "O7",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O7.json",
+      "title": "Third-party discovery and selection",
+      "node_count": 9,
+      "edge_count": 11
+    },
+    {
+      "workflow_id": "O8",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O8.json",
+      "title": "Processing pathways",
+      "node_count": 7,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "O9",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O9.json",
+      "title": "Logistics intelligence",
+      "node_count": 8,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "O10",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O10.json",
+      "title": "Risk and uncertainty",
+      "node_count": 7,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "O11",
+      "partition_id": "outer_network",
+      "path": "workflows/partitions/outer_network/O11.json",
+      "title": "Network-wide learning",
+      "node_count": 11,
+      "edge_count": 17
+    },
+    {
+      "workflow_id": "X1",
+      "partition_id": "engineering",
+      "path": "workflows/partitions/engineering/X1.json",
+      "title": "AI to mathematical optimization",
+      "node_count": 12,
+      "edge_count": 17
+    },
+    {
+      "workflow_id": "X2",
+      "partition_id": "engineering",
+      "path": "workflows/partitions/engineering/X2.json",
+      "title": "Scheduling and routing coordination",
+      "node_count": 7,
+      "edge_count": 14
+    },
+    {
+      "workflow_id": "X3",
+      "partition_id": "engineering",
+      "path": "workflows/partitions/engineering/X3.json",
+      "title": "Continuous learning",
+      "node_count": 11,
+      "edge_count": 16
+    },
+    {
+      "workflow_id": "X4",
+      "partition_id": "engineering",
+      "path": "workflows/partitions/engineering/X4.json",
+      "title": "Persistent memory and context",
+      "node_count": 9,
+      "edge_count": 10
+    },
+    {
+      "workflow_id": "X5",
+      "partition_id": "engineering",
+      "path": "workflows/partitions/engineering/X5.json",
+      "title": "Certificate, approval and execution",
+      "node_count": 9,
+      "edge_count": 9
+    },
+    {
+      "workflow_id": "S0",
+      "partition_id": "system",
+      "path": "workflows/maps/system/S0.json",
+      "title": "End-to-end architecture",
+      "node_count": 8,
+      "edge_count": 10
+    }
+  ]
+}

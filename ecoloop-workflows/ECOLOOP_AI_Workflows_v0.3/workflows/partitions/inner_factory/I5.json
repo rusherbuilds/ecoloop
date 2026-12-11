@@ -1,0 +1,590 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I5",
+  "partition_id": "inner_factory",
+  "title": "Factory digital profile",
+  "group": "Inner",
+  "description_ar": "الملف الرقمي لكل مصنع",
+  "summary_ar": "يجمع الملف المخزون الفعلي والطاقة المتاحة والطلب والتوقفات. توقع الكمية له فترة صلاحية ويظل منفصلًا عن المخزون القابل للحجز.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "I01": {
+      "id": "I01",
+      "name": "Production lineage builder",
+      "kind": "software",
+      "architecture_pattern": "Directed process and batch graph",
+      "purpose": "Join BOM and MES input, output, scrap and meter events into operation-to-lot edges with quantity, role, time and process IDs.",
+      "rationale": "A process graph identifies exactly where a by-product is generated.",
+      "contract": "ProcessGraph",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I04",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ProcessGraph"
+        }
+      ],
+      "views": [
+        "I4",
+        "I5"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I04": {
+      "id": "I04",
+      "name": "Stream adjudicator",
+      "kind": "gate",
+      "architecture_pattern": "Taxonomy decision and abstention",
+      "purpose": "Combine process role, exact codes and name proposals. Accept an approved mapping or request steward review when class or role is ambiguous.",
+      "rationale": "An inferred name must not change an assay or create a measured property.",
+      "contract": "ClassifiedStream",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I02",
+          "contract": "ConceptCandidates"
+        },
+        {
+          "component_id": "I03",
+          "contract": "ConceptCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P02",
+          "contract": "ClassifiedStream"
+        }
+      ],
+      "views": [
+        "I4",
+        "I5",
+        "I6"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I05": {
+      "id": "I05",
+      "name": "Factory fact projector",
+      "kind": "software",
+      "architecture_pattern": "As-of aggregation and BOM joins",
+      "purpose": "Group products, inputs, by-products, consumption, demand, physical stock and downtime-adjusted capacity by site, line, basis and period.",
+      "rationale": "A single private profile can answer supply and demand questions without replacing plant software.",
+      "contract": "ProfileFacts",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I09",
+          "contract": "ProfileFacts"
+        }
+      ],
+      "views": [
+        "I0",
+        "I4",
+        "I5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M02": {
+      "id": "M02",
+      "name": "Local temporal memory",
+      "kind": "memory",
+      "architecture_pattern": "Bitemporal feature store",
+      "purpose": "Store event-time and recorded-time versions of validated production and quality. Expose lagged features with availability cutoffs.",
+      "rationale": "Prevents training on future corrections or dispatch outcomes.",
+      "contract": "TemporalSnapshot",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I06",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "I07",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "L01",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "M07",
+          "contract": "TemporalSnapshot"
+        }
+      ],
+      "views": [
+        "I5",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I06": {
+      "id": "I06",
+      "name": "Seasonal baseline",
+      "kind": "model",
+      "architecture_pattern": "Seasonal naive with empirical residuals",
+      "purpose": "Use same-shift/weekday history and residual quantiles, backed off to a median when the seasonal window is sparse.",
+      "rationale": "Gives a cheap comparator and a cold-start model whose limitations are visible.",
+      "contract": "ForecastBand",
+      "inputs": [
+        {
+          "component_id": "M02",
+          "contract": "TemporalSnapshot"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I08",
+          "contract": "ForecastBand"
+        }
+      ],
+      "views": [
+        "I5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "I06",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/I06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "I07": {
+      "id": "I07",
+      "name": "Quantile challenger",
+      "kind": "model",
+      "architecture_pattern": "Histogram gradient-boosted trees",
+      "purpose": "Fit separate lower, median and upper quantiles using lagged quantities, planned runs and known maintenance. Enforce non-crossing output and tag the horizon.",
+      "rationale": "Tabular operational signals and asymmetric errors suit tree quantiles.",
+      "contract": "ForecastBand",
+      "inputs": [
+        {
+          "component_id": "M02",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I08",
+          "contract": "ForecastBand"
+        }
+      ],
+      "views": [
+        "I5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "I07",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/I07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "I08": {
+      "id": "I08",
+      "name": "Forecast selector",
+      "kind": "gate",
+      "architecture_pattern": "Champion selection and interval calibration",
+      "purpose": "Use the released model for this site, horizon and target. Compare out-of-time coverage, reapply calibration and flag unsupported horizons.",
+      "rationale": "A forecast can guide a scenario while confirmed stock remains the dispatch bound.",
+      "contract": "SupplyForecast",
+      "inputs": [
+        {
+          "component_id": "I06",
+          "contract": "ForecastBand"
+        },
+        {
+          "component_id": "I07",
+          "contract": "ForecastBand"
+        },
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I09",
+          "contract": "SupplyForecast"
+        },
+        {
+          "component_id": "L01",
+          "contract": "SupplyForecast"
+        }
+      ],
+      "views": [
+        "I5",
+        "I7"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I09": {
+      "id": "I09",
+      "name": "Factory profile assembler",
+      "kind": "software",
+      "architecture_pattern": "Versioned read model",
+      "purpose": "Build a site snapshot linking processes, materials, demand, resources, physical capacity, balances and forecast references with an as-of timestamp.",
+      "rationale": "Each factory remains a separately versioned instance controlled by its owner.",
+      "contract": "FactoryDigitalProfile",
+      "inputs": [
+        {
+          "component_id": "I05",
+          "contract": "ProfileFacts"
+        },
+        {
+          "component_id": "I08",
+          "contract": "SupplyForecast"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G01",
+          "contract": "FactoryDigitalProfile"
+        }
+      ],
+      "views": [
+        "I0",
+        "I5",
+        "G5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G01": {
+      "id": "G01",
+      "name": "Private listing composer",
+      "kind": "software",
+      "architecture_pattern": "Offer, demand and lot projection",
+      "purpose": "Join the owner's commercial intent with its verified lot or requirements, posting window and inventory state. Keep a draft until permission is explicitly granted.",
+      "rationale": "Publishing a full site profile would expose unnecessary plant detail.",
+      "contract": "PrivateListing",
+      "inputs": [
+        {
+          "component_id": "S09",
+          "contract": "CommercialIntent"
+        },
+        {
+          "component_id": "I09",
+          "contract": "FactoryDigitalProfile"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "PrivateListing"
+        }
+      ],
+      "views": [
+        "I0",
+        "I5",
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "preferred_map": "G5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "I01",
+      "to": "I04",
+      "contract": "ProcessGraph"
+    },
+    {
+      "from": "I01",
+      "to": "I05",
+      "contract": "ProcessGraph"
+    },
+    {
+      "from": "I04",
+      "to": "I05",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I05",
+      "to": "I09",
+      "contract": "ProfileFacts"
+    },
+    {
+      "from": "M02",
+      "to": "I06",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "M02",
+      "to": "I07",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "I06",
+      "to": "I08",
+      "contract": "ForecastBand"
+    },
+    {
+      "from": "I07",
+      "to": "I08",
+      "contract": "ForecastBand"
+    },
+    {
+      "from": "I08",
+      "to": "I09",
+      "contract": "SupplyForecast"
+    },
+    {
+      "from": "I09",
+      "to": "G01",
+      "contract": "FactoryDigitalProfile"
+    }
+  ],
+  "entry_nodes": [
+    "I01",
+    "M02"
+  ],
+  "exit_nodes": [
+    "G01"
+  ],
+  "external_inputs": [
+    {
+      "from": "S09",
+      "to": "G01",
+      "contract": "CommercialIntent"
+    },
+    {
+      "from": "V03",
+      "to": "I01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I05",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "M02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "I02",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "I03",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "P02",
+      "to": "G01",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "E01",
+      "to": "G01",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "T02",
+      "to": "I04",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "M05",
+      "to": "I07",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "I08",
+      "contract": "ModelRelease"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "I04",
+      "to": "V04",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I04",
+      "to": "P02",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "M02",
+      "to": "L01",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "M02",
+      "to": "M07",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "I08",
+      "to": "L01",
+      "contract": "SupplyForecast"
+    },
+    {
+      "from": "G01",
+      "to": "G03",
+      "contract": "PrivateListing"
+    }
+  ],
+  "core_components": [
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09"
+  ],
+  "feedback_description": "M02 supplies as-of lags. L01 compares forecasts with later actuals and M05 pins the released champion.",
+  "handoff_description": "Confirmed stock bounds the allocation. Forecast bands populate planning scenarios only.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

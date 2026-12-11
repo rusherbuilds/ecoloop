@@ -1,0 +1,27 @@
+component_id: O18
+name: Multilingual tokenizer
+kind: software
+architecture_pattern: Version-matched subword tokenizer
+purpose: Encode only allowed descriptions and emit token IDs and attention masks,
+  retaining truncation flags and the pinned tokenizer revision.
+inputs:
+- NetworkSlice
+outputs:
+- TokenBatch
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

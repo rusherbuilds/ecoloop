@@ -1,0 +1,28 @@
+component_id: A01
+name: Structured reader
+kind: software
+architecture_pattern: Checkpointed API / file / OPC UA adapter
+purpose: Read source rows or approved exports using a persisted cursor, attach source
+  units and timestamps and emit idempotent events. Acknowledge a cursor after durable
+  commit.
+inputs:
+- SourceBatch
+outputs:
+- RawExtractionResult
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

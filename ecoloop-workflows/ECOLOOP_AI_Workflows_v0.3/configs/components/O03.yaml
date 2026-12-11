@@ -1,0 +1,26 @@
+component_id: O03
+name: Lexical retrieval
+kind: model
+architecture_pattern: Character n-gram TF-IDF
+purpose: Retrieve permitted Arabic and English labels against the local alias index
+  and attach score and index revision.
+inputs:
+- NetworkSlice
+outputs:
+- OpportunityHit
+enabled: false
+handler:
+  handler_id: builtin.model.invoke
+  entrypoint: null
+  status: model_slot_unconfigured
+  model_slot: O03
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: model_slot

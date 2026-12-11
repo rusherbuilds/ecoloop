@@ -1,0 +1,24 @@
+runtime_name: ECOLOOP Workflow Runtime
+version: 0.3.0
+deployment: on_prem_first
+default_mode: dry_run
+external_calls_default: false
+model_downloads_default: false
+fail_closed: true
+workflow_root: workflows
+model_config_root: configs/models
+component_config_root: configs/components
+handler_registry: configs/component_handlers.yaml
+contracts_schema: schemas/contracts.schema.json
+execution:
+  validate_inputs: true
+  validate_outputs: true
+  persist_provenance: true
+  allow_cycles: false
+  cycle_execution: explicit_loop_handler_required
+privacy:
+  default_scope: factory_private
+  network_sharing: owner_grant_required
+  training_grant_separate: true
+external_model_calls_enabled: false
+model_downloads_enabled: false

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "partition_id": "outer_network",
+  "title": "Outer Network Intelligence",
+  "boundary": {
+    "inner_factory": "factory_on_prem",
+    "connection_ground": "permissioned_exchange",
+    "outer_network": "authorized_network_projection_only",
+    "engineering": "on_prem_or_authorized_solver_service",
+    "system": "system_boundary"
+  },
+  "workflow_ids": [
+    "O0",
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9",
+    "O10",
+    "O11"
+  ],
+  "execution_policy": "Each map is an independently invokable subworkflow. Cross-map edges are recorded as external inputs/outputs; orchestration is controlled by the master graph."
+}

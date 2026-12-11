@@ -1,0 +1,995 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "G0",
+  "partition_id": "connection_ground",
+  "title": "Exchange infrastructure overview",
+  "group": "Ground",
+  "description_ar": "البنية المشتركة بين الجهات",
+  "summary_ar": "تُجمع العروض والخدمات والجوازات المصرح بها، ويُحفظ مصدر كل معلومة ونطاق حق استخدامها.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "G01": {
+      "id": "G01",
+      "name": "Private listing composer",
+      "kind": "software",
+      "architecture_pattern": "Offer, demand and lot projection",
+      "purpose": "Join the owner's commercial intent with its verified lot or requirements, posting window and inventory state. Keep a draft until permission is explicitly granted.",
+      "rationale": "Publishing a full site profile would expose unnecessary plant detail.",
+      "contract": "PrivateListing",
+      "inputs": [
+        {
+          "component_id": "S09",
+          "contract": "CommercialIntent"
+        },
+        {
+          "component_id": "I09",
+          "contract": "FactoryDigitalProfile"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "PrivateListing"
+        }
+      ],
+      "views": [
+        "I0",
+        "I5",
+        "G0",
+        "G1",
+        "G5"
+      ],
+      "preferred_map": "G5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G02": {
+      "id": "G02",
+      "name": "Capability verifier",
+      "kind": "gate",
+      "architecture_pattern": "Registry and calendar validator",
+      "purpose": "Check service identity, supported materials, certification scope, capacities, storage limits, lead time and quote expiry for each resource.",
+      "rationale": "Third parties must be selectable on current, scoped evidence.",
+      "contract": "PrivateCapability",
+      "inputs": [
+        {
+          "component_id": "S06",
+          "contract": "CapabilityDeclaration"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "PrivateCapability"
+        }
+      ],
+      "views": [
+        "G0",
+        "G1",
+        "G6"
+      ],
+      "preferred_map": "G6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S07": {
+      "id": "S07",
+      "name": "Owner sharing instruction",
+      "kind": "input",
+      "architecture_pattern": "Explicit opt-in or withdrawal",
+      "purpose": "Select fields, audience, purpose, expiry and allowed actions, or withdraw a previous grant.",
+      "rationale": "A factory may keep its entire profile private.",
+      "contract": "SharingDirective",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "G04",
+          "contract": "SharingDirective"
+        }
+      ],
+      "views": [
+        "G0",
+        "G4",
+        "G7"
+      ],
+      "preferred_map": "G0",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G03": {
+      "id": "G03",
+      "name": "Disclosure projector",
+      "kind": "software",
+      "architecture_pattern": "Field allowlist and pseudonymous projection",
+      "purpose": "Build exactly one allowed payload for a listing, passport, service, buyer specification, verified outcome or withdrawal. Remove private identifiers, raw locations and free-text evidence unless expressly granted.",
+      "rationale": "Privacy starts before the message leaves the factory or provider.",
+      "contract": "PublicationRequest",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S08",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G01",
+          "contract": "PrivateListing"
+        },
+        {
+          "component_id": "G02",
+          "contract": "PrivateCapability"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G04",
+          "contract": "PublicationRequest"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "views": [
+        "I6",
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G04": {
+      "id": "G04",
+      "name": "Policy decision point",
+      "kind": "gate",
+      "architecture_pattern": "Attribute-based access control with OPA",
+      "purpose": "Check subject, action, audience, fields, purpose, grant epoch and expiry. Bind the evaluated payload or query hash to a short-lived decision.",
+      "rationale": "The same artifact may be searchable yet restricted from training or quoting.",
+      "contract": "PolicyDecision",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S11",
+          "contract": "AccessRequest"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "G03",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "T03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O01",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H00",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H07",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "H10",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L02",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L03",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M06",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "M07",
+          "contract": "PolicyDecision"
+        }
+      ],
+      "views": [
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G7",
+        "G8",
+        "G9",
+        "O1",
+        "O11",
+        "X4"
+      ],
+      "preferred_map": "G7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G05": {
+      "id": "G05",
+      "name": "Publication gateway",
+      "kind": "gate",
+      "architecture_pattern": "Transactional outbox and receiver",
+      "purpose": "Transmit only the allowed projection with a signed scope, version and expiry. Verify both endpoints, deduplicate, advance revision, process revocation tombstones and invalidate derived views.",
+      "rationale": "Makes the factory-to-network boundary explicit and replay-safe.",
+      "contract": "SharedEnvelope",
+      "inputs": [
+        {
+          "component_id": "G03",
+          "contract": "PublicationRequest"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "T03",
+          "contract": "SharedEnvelope"
+        },
+        {
+          "component_id": "G06",
+          "contract": "SharedEnvelope"
+        },
+        {
+          "component_id": "G07",
+          "contract": "SharedEnvelope"
+        },
+        {
+          "component_id": "G08",
+          "contract": "SharedEnvelope"
+        },
+        {
+          "component_id": "G09",
+          "contract": "SharedEnvelope"
+        },
+        {
+          "component_id": "M03",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "views": [
+        "G0",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "O11"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G06": {
+      "id": "G06",
+      "name": "Passport head index",
+      "kind": "memory",
+      "architecture_pattern": "Versioned shared projection",
+      "purpose": "Resolve the latest authorized passport projection for a lot at a stated time. Detect withdrawn and superseded versions.",
+      "rationale": "A certificate can expire between discovery and reservation.",
+      "contract": "PassportHead",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G10",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O09",
+          "contract": "PassportHead"
+        }
+      ],
+      "views": [
+        "G0",
+        "G4",
+        "G7",
+        "G9",
+        "O1",
+        "O3"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G07": {
+      "id": "G07",
+      "name": "Supply and demand book",
+      "kind": "memory",
+      "architecture_pattern": "Temporal listing index",
+      "purpose": "Index approved offer and demand rows by concept, time, available mass and trading terms. Separate reserved mass from draft and forecast volume.",
+      "rationale": "Inventory must be counted once even when several candidates share a lot.",
+      "contract": "MarketListing",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G10",
+          "contract": "MarketListing"
+        }
+      ],
+      "views": [
+        "G0",
+        "G5",
+        "G9",
+        "O1"
+      ],
+      "preferred_map": "G5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G08": {
+      "id": "G08",
+      "name": "Service and resource index",
+      "kind": "memory",
+      "architecture_pattern": "Time-indexed capability registry",
+      "purpose": "Index approved processors, labs, warehouses, vehicles, slots and available capacity under their own entity and resource IDs.",
+      "rationale": "Multiple routes may compete for one machine, dock, truck or storage unit.",
+      "contract": "CapabilityIndex",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G10",
+          "contract": "CapabilityIndex"
+        },
+        {
+          "component_id": "O08",
+          "contract": "CapabilityIndex"
+        },
+        {
+          "component_id": "O14",
+          "contract": "CapabilityIndex"
+        }
+      ],
+      "views": [
+        "G0",
+        "G6",
+        "G9",
+        "O1",
+        "O7",
+        "O9"
+      ],
+      "preferred_map": "G6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G09": {
+      "id": "G09",
+      "name": "Provenance linker",
+      "kind": "memory",
+      "architecture_pattern": "PROV-style evidence relationships",
+      "purpose": "Represent shared entities, activities and agents with opaque attestation IDs, validity and signature state. Raw evidence stays with its owner.",
+      "rationale": "A reviewer can request evidence without publishing the underlying factory database.",
+      "contract": "LineageReceipt",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G10",
+          "contract": "LineageReceipt"
+        },
+        {
+          "component_id": "H07",
+          "contract": "LineageReceipt"
+        }
+      ],
+      "views": [
+        "G0",
+        "G8",
+        "G9",
+        "O1"
+      ],
+      "preferred_map": "G8",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G10": {
+      "id": "G10",
+      "name": "Permissioned graph builder",
+      "kind": "memory",
+      "architecture_pattern": "Relational property graph projection",
+      "purpose": "Join allowed listings, passports, service and lineage revisions into typed vertices and edges. Partition by audience and stamp the policy epoch.",
+      "rationale": "A shared graph should never imply authority to view its entire contents.",
+      "contract": "NetworkSnapshot",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "G07",
+          "contract": "MarketListing"
+        },
+        {
+          "component_id": "G08",
+          "contract": "CapabilityIndex"
+        },
+        {
+          "component_id": "G09",
+          "contract": "LineageReceipt"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O01",
+          "contract": "NetworkSnapshot"
+        }
+      ],
+      "views": [
+        "G0",
+        "G4",
+        "G5",
+        "G8",
+        "G9",
+        "O1"
+      ],
+      "preferred_map": "G9",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G10.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O01": {
+      "id": "O01",
+      "name": "Network slice reader",
+      "kind": "software",
+      "architecture_pattern": "As-of scoped graph traversal",
+      "purpose": "Bind identity and purpose before traversal, restrict all joins to the same permission epoch, and expose an induced neighborhood with expiry.",
+      "rationale": "Queries and later optimization see the same permitted snapshot.",
+      "contract": "NetworkSlice",
+      "inputs": [
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G10",
+          "contract": "NetworkSnapshot"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O02",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O03",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O18",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O06",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O07",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O08",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O13",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O14",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "views": [
+        "G0",
+        "G7",
+        "G9",
+        "O1",
+        "O2"
+      ],
+      "preferred_map": "G9",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S07",
+      "to": "G03",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "S07",
+      "to": "G04",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "G01",
+      "to": "G03",
+      "contract": "PrivateListing"
+    },
+    {
+      "from": "G02",
+      "to": "G03",
+      "contract": "PrivateCapability"
+    },
+    {
+      "from": "G03",
+      "to": "G04",
+      "contract": "PublicationRequest"
+    },
+    {
+      "from": "G03",
+      "to": "G05",
+      "contract": "PublicationRequest"
+    },
+    {
+      "from": "G04",
+      "to": "G05",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "O01",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G05",
+      "to": "G06",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G05",
+      "to": "G07",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G05",
+      "to": "G08",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G05",
+      "to": "G09",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G06",
+      "to": "G10",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "G07",
+      "to": "G10",
+      "contract": "MarketListing"
+    },
+    {
+      "from": "G08",
+      "to": "G10",
+      "contract": "CapabilityIndex"
+    },
+    {
+      "from": "G09",
+      "to": "G10",
+      "contract": "LineageReceipt"
+    },
+    {
+      "from": "G10",
+      "to": "O01",
+      "contract": "NetworkSnapshot"
+    }
+  ],
+  "entry_nodes": [
+    "G01",
+    "G02",
+    "S07"
+  ],
+  "exit_nodes": [
+    "O01"
+  ],
+  "external_inputs": [
+    {
+      "from": "S06",
+      "to": "G02",
+      "contract": "CapabilityDeclaration"
+    },
+    {
+      "from": "S08",
+      "to": "G03",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "S09",
+      "to": "G01",
+      "contract": "CommercialIntent"
+    },
+    {
+      "from": "I09",
+      "to": "G01",
+      "contract": "FactoryDigitalProfile"
+    },
+    {
+      "from": "P02",
+      "to": "G01",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "P02",
+      "to": "G03",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "E01",
+      "to": "G01",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G02",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G03",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "E01",
+      "to": "G04",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "T01",
+      "to": "G03",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T02",
+      "to": "G10",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T03",
+      "to": "G03",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "G02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "S11",
+      "to": "G04",
+      "contract": "AccessRequest"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "H10",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L02",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "L03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M06",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G04",
+      "to": "M07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G05",
+      "to": "T03",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G05",
+      "to": "M03",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G06",
+      "to": "O06",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "G06",
+      "to": "O09",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "G08",
+      "to": "O08",
+      "contract": "CapabilityIndex"
+    },
+    {
+      "from": "G08",
+      "to": "O14",
+      "contract": "CapabilityIndex"
+    },
+    {
+      "from": "G09",
+      "to": "H07",
+      "contract": "LineageReceipt"
+    },
+    {
+      "from": "O01",
+      "to": "O02",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O03",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O18",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O06",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O07",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O08",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O13",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O14",
+      "contract": "NetworkSlice"
+    }
+  ],
+  "core_components": [
+    "G03",
+    "G04",
+    "G05",
+    "G10"
+  ],
+  "feedback_description": "Withdrawals travel through G05 and invalidate every dependent index.",
+  "handoff_description": "The optimizer reads only options derived from a permitted graph snapshot.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

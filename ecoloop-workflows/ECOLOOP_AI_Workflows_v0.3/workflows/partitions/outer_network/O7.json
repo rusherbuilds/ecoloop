@@ -1,0 +1,765 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "O7",
+  "partition_id": "outer_network",
+  "title": "Third-party discovery and selection",
+  "group": "Outer",
+  "description_ar": "اختيار الجهات المساعدة",
+  "summary_ar": "يبحث النظام عن معمل أو معالج أو ناقل مؤهل. يتحول عرض السعر المعتمد والموعد المتاح إلى بديل يمكن للمحلل الرياضي اختياره.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "O07": {
+      "id": "O07",
+      "name": "Process pathway expander",
+      "kind": "software",
+      "architecture_pattern": "Bounded graph path enumeration",
+      "purpose": "Enumerate direct or approved transformation sequences within a recorded depth, lead time and jurisdiction. Require distinct intermediate material states.",
+      "rationale": "A rejected direct pair may still have a separately verifiable processed route.",
+      "contract": "ProcessPath",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O08",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O09",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ProcessPath"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O4",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O8",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G08": {
+      "id": "G08",
+      "name": "Service and resource index",
+      "kind": "memory",
+      "architecture_pattern": "Time-indexed capability registry",
+      "purpose": "Index approved processors, labs, warehouses, vehicles, slots and available capacity under their own entity and resource IDs.",
+      "rationale": "Multiple routes may compete for one machine, dock, truck or storage unit.",
+      "contract": "CapabilityIndex",
+      "inputs": [
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G10",
+          "contract": "CapabilityIndex"
+        },
+        {
+          "component_id": "O08",
+          "contract": "CapabilityIndex"
+        },
+        {
+          "component_id": "O14",
+          "contract": "CapabilityIndex"
+        }
+      ],
+      "views": [
+        "G0",
+        "G6",
+        "G9",
+        "O1",
+        "O7",
+        "O9"
+      ],
+      "preferred_map": "G6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O08": {
+      "id": "O08",
+      "name": "Provider discovery",
+      "kind": "software",
+      "architecture_pattern": "Capability, calendar and role join",
+      "purpose": "Find alternative labs, processors, carriers or warehouses authorized for the required path stages and time horizon.",
+      "rationale": "A provider shortlist is distinct from selecting the winning commercial option.",
+      "contract": "ProviderCandidates",
+      "inputs": [
+        {
+          "component_id": "G08",
+          "contract": "CapabilityIndex"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O09",
+          "contract": "ProviderCandidates"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "views": [
+        "G6",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O09": {
+      "id": "O09",
+      "name": "Stage quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Per-stage specification and output checks",
+      "purpose": "Validate stage input acceptance, yield bounds, output assay or contracted specification, residual handling, expiry and final buyer limits. Require evidence for the exact stage or lot.",
+      "rationale": "A sorting recipe by itself cannot prove the outgoing quality of an actual shipment.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O08",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O5",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O10": {
+      "id": "O10",
+      "name": "Service option binder",
+      "kind": "software",
+      "architecture_pattern": "Quote and slot binding",
+      "purpose": "Join a path with verified provider credentials, quotes, bookable resources, yield basis and slot times. Emit one distinct option per provider combination.",
+      "rationale": "Alternatives must carry concrete capacity, cost and evidence into allocation.",
+      "contract": "ServiceOption",
+      "inputs": [
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O08",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O12",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O13",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O14",
+          "contract": "ServiceOption"
+        }
+      ],
+      "views": [
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9"
+      ],
+      "preferred_map": "O7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O10.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O11": {
+      "id": "O11",
+      "name": "Match assembler",
+      "kind": "software",
+      "architecture_pattern": "Eligible candidate record assembly",
+      "purpose": "Bind the offer, buyer and direct or processed pathway to a versioned technical verdict, required services and evidence. Only technical pass advances.",
+      "rationale": "Every downstream cost and allocation must refer to a specific lot-path-buyer option.",
+      "contract": "CandidateMatch",
+      "inputs": [
+        {
+          "component_id": "O06",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O09",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O12",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O13",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O14",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O15",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O16",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "H00",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "views": [
+        "O0",
+        "O3",
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "O5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O11.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H00": {
+      "id": "H00",
+      "name": "Optimization admission",
+      "kind": "gate",
+      "architecture_pattern": "Deterministic snapshot and evidence filter",
+      "purpose": "Recheck resource, assay, route, permit, participant floors, stock and authorization freshness. Hold records with missing mandatory evidence and return reasons.",
+      "rationale": "Only evidenced, mutually comparable options become decision variables.",
+      "contract": "QualifiedCandidate",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O12",
+          "contract": "ResourceIncidence"
+        },
+        {
+          "component_id": "O13",
+          "contract": "PartyEconomics"
+        },
+        {
+          "component_id": "O15",
+          "contract": "RouteOption"
+        },
+        {
+          "component_id": "O17",
+          "contract": "ScenarioSet"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H01",
+          "contract": "QualifiedCandidate"
+        }
+      ],
+      "views": [
+        "G7",
+        "O0",
+        "O5",
+        "O6",
+        "O7",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H00.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H01": {
+      "id": "H01",
+      "name": "Mathematical model builder",
+      "kind": "software",
+      "architecture_pattern": "Typed sparse coefficient compiler",
+      "purpose": "Compile admitted IDs and incidence into bounded variables, indexed constraint rows, objective terms and integrality. Freeze source, policy and model hashes per scenario.",
+      "rationale": "A reproducible boundary lets the solver and an independent checker inspect the same decision problem.",
+      "contract": "OptimizationInput",
+      "inputs": [
+        {
+          "component_id": "H00",
+          "contract": "QualifiedCandidate"
+        },
+        {
+          "component_id": "H05",
+          "contract": "RepairCut"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H02",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H03",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H04",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H06",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H07",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "views": [
+        "O0",
+        "O6",
+        "O7",
+        "O9",
+        "O10",
+        "X1",
+        "X2"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H02": {
+      "id": "H02",
+      "name": "Allocation master",
+      "kind": "solver",
+      "architecture_pattern": "HiGHS LP or MILP via SciPy",
+      "purpose": "Solve allocation, activation, capacity, unmet demand or baseline alternatives and objectives for the frozen snapshot. Record incumbent, bound, native status and gap.",
+      "rationale": "Continuous tonnes and discrete trips require different variable domains.",
+      "contract": "OptimizationResult",
+      "inputs": [
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H03",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H07",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "views": [
+        "O7",
+        "X1",
+        "X2"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": "builtin.solver.invoke",
+        "handler_type": "solver",
+        "solver_slot": "H02",
+        "status": "solver_adapter_configured_or_plugin_required",
+        "config_ref": "configs/solvers/H02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "solver_slot"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "G08",
+      "to": "O08",
+      "contract": "CapabilityIndex"
+    },
+    {
+      "from": "O07",
+      "to": "O08",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O09",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O10",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O08",
+      "to": "O09",
+      "contract": "ProviderCandidates"
+    },
+    {
+      "from": "O08",
+      "to": "O10",
+      "contract": "ProviderCandidates"
+    },
+    {
+      "from": "O09",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O10",
+      "to": "O11",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O11",
+      "to": "H00",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "H00",
+      "to": "H01",
+      "contract": "QualifiedCandidate"
+    },
+    {
+      "from": "H01",
+      "to": "H02",
+      "contract": "OptimizationInput"
+    }
+  ],
+  "entry_nodes": [
+    "O07",
+    "G08"
+  ],
+  "exit_nodes": [
+    "H02"
+  ],
+  "external_inputs": [
+    {
+      "from": "T03",
+      "to": "O07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O09",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H00",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G05",
+      "to": "G08",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G06",
+      "to": "O09",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "O01",
+      "to": "O07",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O08",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O05",
+      "to": "O07",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O06",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O12",
+      "to": "H00",
+      "contract": "ResourceIncidence"
+    },
+    {
+      "from": "O13",
+      "to": "H00",
+      "contract": "PartyEconomics"
+    },
+    {
+      "from": "O15",
+      "to": "H00",
+      "contract": "RouteOption"
+    },
+    {
+      "from": "O17",
+      "to": "H00",
+      "contract": "ScenarioSet"
+    },
+    {
+      "from": "H05",
+      "to": "H01",
+      "contract": "RepairCut"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "G08",
+      "to": "G10",
+      "contract": "CapabilityIndex"
+    },
+    {
+      "from": "G08",
+      "to": "O14",
+      "contract": "CapabilityIndex"
+    },
+    {
+      "from": "O10",
+      "to": "O12",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O10",
+      "to": "O13",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O10",
+      "to": "O14",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O11",
+      "to": "O12",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O13",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O14",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O15",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O16",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "H01",
+      "to": "H03",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H04",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H06",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H07",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H02",
+      "to": "H03",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H02",
+      "to": "H04",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H02",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    }
+  ],
+  "core_components": [
+    "O08",
+    "O10"
+  ],
+  "feedback_description": "Verified delivery history informs O16. An expired quote must be replaced.",
+  "handoff_description": "H02 selects an eligible provider combination through its path variables.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

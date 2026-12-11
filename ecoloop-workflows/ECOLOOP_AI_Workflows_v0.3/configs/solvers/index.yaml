@@ -1,0 +1,18 @@
+solver_slot_count: 4
+slots:
+  H02:
+    config: configs/solvers/H02.yaml
+    adapter: scipy_milp
+    enabled: true
+  H03:
+    config: configs/solvers/H03.yaml
+    adapter: ortools_cp_sat_scheduler
+    enabled: false
+  H04:
+    config: configs/solvers/H04.yaml
+    adapter: ortools_vrptw
+    enabled: false
+  H06:
+    config: configs/solvers/H06.yaml
+    adapter: ortools_min_cost_flow
+    enabled: false

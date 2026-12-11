@@ -1,0 +1,8 @@
+component_id: H03
+time_limit_seconds: 30
+relative_gap_limit: 0.01
+objective_policy: single_objective_per_run
+scaling:
+  integer_scale: 1000
+  rounding_policy: reject_if_precision_loss_exceeds_tolerance
+independent_check_required: true

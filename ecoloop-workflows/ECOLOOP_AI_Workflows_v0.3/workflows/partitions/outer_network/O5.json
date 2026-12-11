@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "O5",
+  "partition_id": "outer_network",
+  "title": "Industrial matching",
+  "group": "Outer",
+  "description_ar": "تركيب صفقة قابلة للتقييم",
+  "summary_ar": "تربط كل صفقة دفعة بمشترٍ ومسار محدد، ثم يحسب النظام أثر السعر والرسوم على كل طرف.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "O06": {
+      "id": "O06",
+      "name": "Direct quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Interval and evidence checks",
+      "purpose": "Compare each measured lot interval with the buyer's bounds on the same method, basis and validity. Emit pass, hold or fail per rule for the direct path.",
+      "rationale": "Material names and similarity scores cannot establish physical compatibility.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G4",
+        "O0",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O09": {
+      "id": "O09",
+      "name": "Stage quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Per-stage specification and output checks",
+      "purpose": "Validate stage input acceptance, yield bounds, output assay or contracted specification, residual handling, expiry and final buyer limits. Require evidence for the exact stage or lot.",
+      "rationale": "A sorting recipe by itself cannot prove the outgoing quality of an actual shipment.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O08",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O5",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O10": {
+      "id": "O10",
+      "name": "Service option binder",
+      "kind": "software",
+      "architecture_pattern": "Quote and slot binding",
+      "purpose": "Join a path with verified provider credentials, quotes, bookable resources, yield basis and slot times. Emit one distinct option per provider combination.",
+      "rationale": "Alternatives must carry concrete capacity, cost and evidence into allocation.",
+      "contract": "ServiceOption",
+      "inputs": [
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O08",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O12",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O13",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O14",
+          "contract": "ServiceOption"
+        }
+      ],
+      "views": [
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9"
+      ],
+      "preferred_map": "O7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O10.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O11": {
+      "id": "O11",
+      "name": "Match assembler",
+      "kind": "software",
+      "architecture_pattern": "Eligible candidate record assembly",
+      "purpose": "Bind the offer, buyer and direct or processed pathway to a versioned technical verdict, required services and evidence. Only technical pass advances.",
+      "rationale": "Every downstream cost and allocation must refer to a specific lot-path-buyer option.",
+      "contract": "CandidateMatch",
+      "inputs": [
+        {
+          "component_id": "O06",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O09",
+          "contract": "CompatibilityAssessment"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O12",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O13",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O14",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O15",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O16",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "H00",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "views": [
+        "O0",
+        "O3",
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "O5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O11.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O12": {
+      "id": "O12",
+      "name": "Joint resource analysis",
+      "kind": "software",
+      "architecture_pattern": "Incidence matrix and hypergraph",
+      "purpose": "Expand candidates into per-input-ton consumption of stock, machine slots, storage and vehicle time. Preserve shared resource and time keys across pairs.",
+      "rationale": "Independent pair rankings can all claim the same scarce truck or lot.",
+      "contract": "ResourceIncidence",
+      "inputs": [
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H00",
+          "contract": "ResourceIncidence"
+        }
+      ],
+      "views": [
+        "O0",
+        "O5",
+        "O6",
+        "X1"
+      ],
+      "preferred_map": "O6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O12.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O13": {
+      "id": "O13",
+      "name": "Commercial comparison",
+      "kind": "software",
+      "architecture_pattern": "Party ledgers and baseline accounting",
+      "purpose": "Calculate external system costs and participant cash flows with transfer prices, quote basis, fees and participation floors. Track currency, tax scope and baseline.",
+      "rationale": "Eliminates double counting of internal payments and detects a losing participant.",
+      "contract": "PartyEconomics",
+      "inputs": [
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ServiceOption"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H00",
+          "contract": "PartyEconomics"
+        }
+      ],
+      "views": [
+        "O0",
+        "O5",
+        "O6",
+        "X1"
+      ],
+      "preferred_map": "O5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O13.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H00": {
+      "id": "H00",
+      "name": "Optimization admission",
+      "kind": "gate",
+      "architecture_pattern": "Deterministic snapshot and evidence filter",
+      "purpose": "Recheck resource, assay, route, permit, participant floors, stock and authorization freshness. Hold records with missing mandatory evidence and return reasons.",
+      "rationale": "Only evidenced, mutually comparable options become decision variables.",
+      "contract": "QualifiedCandidate",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "O11",
+          "contract": "CandidateMatch"
+        },
+        {
+          "component_id": "O12",
+          "contract": "ResourceIncidence"
+        },
+        {
+          "component_id": "O13",
+          "contract": "PartyEconomics"
+        },
+        {
+          "component_id": "O15",
+          "contract": "RouteOption"
+        },
+        {
+          "component_id": "O17",
+          "contract": "ScenarioSet"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H01",
+          "contract": "QualifiedCandidate"
+        }
+      ],
+      "views": [
+        "G7",
+        "O0",
+        "O5",
+        "O6",
+        "O7",
+        "O9",
+        "O10",
+        "X1"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H00.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "O06",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O09",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    },
+    {
+      "from": "O10",
+      "to": "O11",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O10",
+      "to": "O12",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O10",
+      "to": "O13",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O11",
+      "to": "O12",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O13",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "H00",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O12",
+      "to": "H00",
+      "contract": "ResourceIncidence"
+    },
+    {
+      "from": "O13",
+      "to": "H00",
+      "contract": "PartyEconomics"
+    }
+  ],
+  "entry_nodes": [
+    "O06",
+    "O09",
+    "O10"
+  ],
+  "exit_nodes": [
+    "H00"
+  ],
+  "external_inputs": [
+    {
+      "from": "T03",
+      "to": "O06",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O09",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H00",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "H00",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G06",
+      "to": "O06",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "G06",
+      "to": "O09",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "O01",
+      "to": "O06",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O13",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O05",
+      "to": "O06",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O07",
+      "to": "O09",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O10",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O08",
+      "to": "O09",
+      "contract": "ProviderCandidates"
+    },
+    {
+      "from": "O08",
+      "to": "O10",
+      "contract": "ProviderCandidates"
+    },
+    {
+      "from": "O15",
+      "to": "H00",
+      "contract": "RouteOption"
+    },
+    {
+      "from": "O17",
+      "to": "H00",
+      "contract": "ScenarioSet"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "O10",
+      "to": "O14",
+      "contract": "ServiceOption"
+    },
+    {
+      "from": "O11",
+      "to": "O14",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O15",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "O11",
+      "to": "O16",
+      "contract": "CandidateMatch"
+    },
+    {
+      "from": "H00",
+      "to": "H01",
+      "contract": "QualifiedCandidate"
+    }
+  ],
+  "core_components": [
+    "O11",
+    "O13"
+  ],
+  "feedback_description": "Decision and execution memory later reconcile quoted and actual economics.",
+  "handoff_description": "Admission requires technical and financial participation conditions before solving.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

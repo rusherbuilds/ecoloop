@@ -1,0 +1,33 @@
+component_id: M07
+name: Scoped context resolver
+kind: memory
+architecture_pattern: Authorized as-of evidence retrieval
+purpose: Resolve a question or incident to approved revisions, controlled evidence
+  handles and similar prior decisions in one scope. Redact fields and log the read.
+inputs:
+- AccessRequest
+- EvidenceRecord
+- TemporalSnapshot
+- PolicyDecision
+- OutcomeHistory
+- HistoricalDecision
+outputs:
+- ContextBundle
+- ContextBundle
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

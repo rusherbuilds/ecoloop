@@ -1,0 +1,23 @@
+name: ECOLOOP CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workflow validation dependencies
+        run: python -m pip install PyYAML jsonschema
+      - name: Compile Python sources
+        run: python -m compileall -q backend runtime demo start.py
+      - name: Validate sealed AI workflow package
+        env:
+          PYTHONPATH: runtime
+        run: python -m ecoloop_runtime.cli --root ecoloop-workflows/ECOLOOP_AI_Workflows_v0.3 validate

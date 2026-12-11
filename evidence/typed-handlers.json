@@ -1,0 +1,278 @@
+{
+  "A01": {
+    "contract": "RawExtractionResult",
+    "payload_sha256": "89b34fcd7e095edcd8daa1a68a0e6a8ae82dcfc741e29b82b0d7a65ec024faeb"
+  },
+  "A02": {
+    "contract": "DocumentPage",
+    "payload_sha256": "279d0711013a479b9e010eabf2588f203d4c07b8a5187f6f03e5c5296da3e9a3"
+  },
+  "A03": {
+    "contract": "TextSpanSet",
+    "payload_sha256": "bb5cbac1858ea02778fffa19029c3fd1a342eafa1af9c92869baa798d17b1206"
+  },
+  "A05": {
+    "contract": "RawExtractionResult",
+    "payload_sha256": "7a9b2e7649b2a46ed5195fef32135b70ff96fe78fb02325b1922e756bf10ff4f"
+  },
+  "A06": {
+    "contract": "RawExtractionResult",
+    "payload_sha256": "9ca2a14c11640a4f6c83b5454674aaa42779290d5598b5db71441aab08c62016"
+  },
+  "A07": {
+    "contract": "LineRegionSet",
+    "payload_sha256": "df4d067ee325a3ded02b6ca9046a59078c654e4a41df270df2413f5ad4002305"
+  },
+  "E01": {
+    "contract": "EntityIdentity",
+    "payload_sha256": "3d42aefcc8997e40ad110e3053c18ba521b50dbc510b181d0c05a99d86da3847"
+  },
+  "G01": {
+    "contract": "PrivateListing",
+    "payload_sha256": "0ab65a395069eeb3819745ed38da0364ec47cf4f9e8a275fc07a4a6684abc4b8"
+  },
+  "G02": {
+    "contract": "PrivateCapability",
+    "payload_sha256": "7627019e84b4d817dadc66e89761a46bacedceb1c54347f70bc35dcf09666d84"
+  },
+  "G03": {
+    "contract": "PublicationRequest",
+    "payload_sha256": "cb91ba2f1adf02cd5d715ef6f0d18a09857b71167c255c343581bc1122737240"
+  },
+  "G04": {
+    "contract": "PolicyDecision",
+    "payload_sha256": "3507fef6eb4b807d1096d2f0937ce1b9064d6a3384ef1eb3269528fc8b180d6d"
+  },
+  "G05": {
+    "contract": "SharedEnvelope",
+    "payload_sha256": "fbf7d09fe517868ca845027ee2fc31077d1b746e760cecd2e560c128b241fd8d"
+  },
+  "G06": {
+    "contract": "PassportHead",
+    "payload_sha256": "9f4aa54f29cc0efb3cc09ecd24ce246d59d241f8eee7e5fa9904c9cffd769e53"
+  },
+  "G07": {
+    "contract": "MarketListing",
+    "payload_sha256": "1b72eb8f7ae87921c2f7bff7708e813baea69cf19d7887b3b10260a3129eda87"
+  },
+  "G08": {
+    "contract": "CapabilityIndex",
+    "payload_sha256": "85e736cf111e168577cadfc5350daf2233cfdc5ea296baee7af4f6d998ceff5a"
+  },
+  "G09": {
+    "contract": "LineageReceipt",
+    "payload_sha256": "70d5075143a838011d5fb5a9cf8e6eb92ac85805ec45e8b845046ad4023523af"
+  },
+  "G10": {
+    "contract": "NetworkSnapshot",
+    "payload_sha256": "51639ab9f0a348a758f5e11b735124c94ec0ce3d7be9e88edd69b2731bf921e5"
+  },
+  "H00": {
+    "contract": "QualifiedCandidate",
+    "payload_sha256": "220e5dbcada37b857af45a11175dd2818db413fc3591fe07a4d6e978ba14e760"
+  },
+  "H01": {
+    "contract": "OptimizationInput",
+    "payload_sha256": "6888b8b063bdc28dcc0b5f9702c6c2398795bbd3ab90c48ebc88551fce1f791f"
+  },
+  "H05": {
+    "contract": "RepairCut",
+    "payload_sha256": "847a2cceff30a224381b5f08e95fa11d442c27a723664dc23aa3e89a719353bb"
+  },
+  "H07": {
+    "contract": "ValidatedPlan",
+    "payload_sha256": "1967a4180f0b2cb2475bb522bc3b358ccefffdbfc7cfb5ff035bf5d8f3ecd75c"
+  },
+  "H08": {
+    "contract": "ScenarioComparison",
+    "payload_sha256": "5028953136c87c8785ea42b07ed19c526be227d84b3ca0fc7e1395b43678fe8f"
+  },
+  "H09": {
+    "contract": "DecisionCertificate",
+    "payload_sha256": "41dc3e01e61e5222eabf01f939596aa5feaa235589ef8575df9ea7379b509990"
+  },
+  "H10": {
+    "contract": "ReservationResult",
+    "payload_sha256": "a11ee8e09746446f7411e1b2b84534ee89e1d21f714b30ac6aadedac82af3cd5"
+  },
+  "I01": {
+    "contract": "ProcessGraph",
+    "payload_sha256": "a38a2bc4e51ef3e2befb1eec6e25bd4f6d386cedd916d47eba8d5f7447ab2d87"
+  },
+  "I02": {
+    "contract": "ConceptCandidates",
+    "payload_sha256": "f734b52ebc84268f7089b5923fd09fb9dba2395d2d4e5bbf1e4ad8d39750f4cc"
+  },
+  "I04": {
+    "contract": "ClassifiedStream",
+    "payload_sha256": "05d43c402ab62a17ad00770072f937fe1800eaef7036895e3ddf37e0431acf50"
+  },
+  "I05": {
+    "contract": "ProfileFacts",
+    "payload_sha256": "ff85213cf622588a5cdbf90e2cf79bf11ac6b466c09310a915ef6edafbcbfc0e"
+  },
+  "I08": {
+    "contract": "SupplyForecast",
+    "payload_sha256": "919d385d9f7a75d7ce6e7a113a6bbb9c23359c97bbb1e5f0db126306a4136dc9"
+  },
+  "I09": {
+    "contract": "FactoryDigitalProfile",
+    "payload_sha256": "f06c5f2f7adc84f6ae80cb89c3c656a2a46267f3636ab8b220ce2c3146f64164"
+  },
+  "L01": {
+    "contract": "LearningFeedbackRecord",
+    "payload_sha256": "272965bd20f81c11adf673519ddf6d02b0dc314ba84a42477958e57946f73566"
+  },
+  "L02": {
+    "contract": "LearningFeedbackRecord",
+    "payload_sha256": "3b3836cf71c2d5f034724b512b3e06252ead00a52e71d915cf9bf8d0b7f1f6f2"
+  },
+  "L03": {
+    "contract": "TrainingSplit",
+    "payload_sha256": "28285a517db3c9a25264509961564f69dfb551fd2d17fe3ba01e206ea08b05ff"
+  },
+  "L06": {
+    "contract": "EvaluationReport",
+    "payload_sha256": "c68555bae6a48fcce535099da60e97d4cdb805f641bc1eb0aad410330b8567b5"
+  },
+  "L07": {
+    "contract": "ModelRelease",
+    "payload_sha256": "841dd6a67acde6f6a8f9b8f63715edf9d6bf12134c581726dbc3139176b1223d"
+  },
+  "M01": {
+    "contract": "EvidenceRecord",
+    "payload_sha256": "2778910d3a2ff7c68969650f114b46a269029048ddd1c8394952b47c151d2a98"
+  },
+  "M02": {
+    "contract": "TemporalSnapshot",
+    "payload_sha256": "dd8883e036b35079c5a2b9eeebd1ddeb7915448ddcff6687acc6ab4d6f110f82"
+  },
+  "M03": {
+    "contract": "OutcomeHistory",
+    "payload_sha256": "7ee999f5148f67a1d58d1a3fd2357101a70dd0d82bc48181966e4c97a56c8675"
+  },
+  "M04": {
+    "contract": "HistoricalDecision",
+    "payload_sha256": "e4def819410faff6360f3ad6c0fa76e17b08041f10927480bbcff27c58400f8d"
+  },
+  "M05": {
+    "contract": "ModelRelease",
+    "payload_sha256": "0e43e70787f0e4480a3004b8804ff9e3f55f75a99ff02971d011fca1df550f33"
+  },
+  "M06": {
+    "contract": "OpportunityHit",
+    "payload_sha256": "f467b3721e189e67940e52863754713237276df913b1a59831138bf9dfffce61"
+  },
+  "M07": {
+    "contract": "ContextBundle",
+    "payload_sha256": "3efb9ea1839f293259455a106d0fc6d0b0affd66246b3db6020a4d762c1c4487"
+  },
+  "N01": {
+    "contract": "MappedObservation",
+    "payload_sha256": "94f6358ccfb9578247f42f3c60daba74beb510cf4311ba670b4e98049abeb899"
+  },
+  "N02": {
+    "contract": "NormalizedIndustrialRecord",
+    "payload_sha256": "4b4d46d66433a1b0c203abe0121973e111ce70e3a5708d4df9c37527bbf41405"
+  },
+  "N03": {
+    "contract": "LinkedRecord",
+    "payload_sha256": "c565236dc5d59fb6886c90b3e814367628f4c36669651dc2ef5ebda867e667d9"
+  },
+  "O01": {
+    "contract": "NetworkSlice",
+    "payload_sha256": "5207df88583b59f19489c1aad81a9ef66e5206eea79d222d7c777ce4494634a2"
+  },
+  "O02": {
+    "contract": "OpportunityHit",
+    "payload_sha256": "7d2d5e754b67916ad48cee9e19ab7bd2c54db98f8b7ae4fc8e667bda40b898c9"
+  },
+  "O05": {
+    "contract": "PairCandidate",
+    "payload_sha256": "0f0197859fda134c6a0a27500e199e72b3c95e765fcfeddf99018a05515a98df"
+  },
+  "O06": {
+    "contract": "CompatibilityAssessment",
+    "payload_sha256": "08c0db48b2bb699b0a89fe91c1d836e72c5f46e4b4680ff95122d7b3ed19f3ed"
+  },
+  "O07": {
+    "contract": "ProcessPath",
+    "payload_sha256": "b4bed600b432e800d2997fb8ec39856cabf2deb9e271238d10f399f001bf63fb"
+  },
+  "O08": {
+    "contract": "ProviderCandidates",
+    "payload_sha256": "040b618cb253b04ca628b045d17aab851eaddb23a087972f515ca7d87bbe51e9"
+  },
+  "O09": {
+    "contract": "CompatibilityAssessment",
+    "payload_sha256": "6a2731d22b1008398066d51882abaa2676b14f792cf8ddf69cfad2022357195f"
+  },
+  "O10": {
+    "contract": "ServiceOption",
+    "payload_sha256": "730ca705ce0c22f22049f4d32ea0a4ea18cc10c3382fc9e09eb34501d7a485a1"
+  },
+  "O11": {
+    "contract": "CandidateMatch",
+    "payload_sha256": "34f81c8fd911d2bcb237bd2431ee5e3584421832cd45ab77d10161f72a8cfa52"
+  },
+  "O12": {
+    "contract": "ResourceIncidence",
+    "payload_sha256": "2f312f8a06102f921a4cd37824661c496b9b8067113600725c39787c68412ab1"
+  },
+  "O13": {
+    "contract": "PartyEconomics",
+    "payload_sha256": "ad3d4df55cee992d355470d65e601ae8d641cc3d68e3aecb54a4414167d7a104"
+  },
+  "O14": {
+    "contract": "LaneOption",
+    "payload_sha256": "df2ca4568b11afe4a32ca76d0c9740329e5b0e353f17e5bc85c607749c585317"
+  },
+  "O15": {
+    "contract": "RouteOption",
+    "payload_sha256": "fbb25030a15871d002b263824c6e015310a65735504ff2295b44f901abb8c373"
+  },
+  "O17": {
+    "contract": "ScenarioSet",
+    "payload_sha256": "c68a22c1bb0ded65b6ba13191a10b5ac631b97449e40d75323cf692d583b162e"
+  },
+  "O18": {
+    "contract": "TokenBatch",
+    "payload_sha256": "05ffdf69d0112fd4b846b31329ae84a8f5219681168bcf37cecfbf58074eacb8"
+  },
+  "P01": {
+    "contract": "AssayBundle",
+    "payload_sha256": "1969e6d7bc60f49c56d8aa77f16becfcbab3c11a44387c66165634a0dbde0d14"
+  },
+  "P02": {
+    "contract": "MaterialPassport",
+    "payload_sha256": "fd9861203e3c250ccc5a59f7b17847fdc2fbff1f94a50a0a5ced27ac506ecc44"
+  },
+  "T01": {
+    "contract": "TermMapping",
+    "payload_sha256": "d3a319571488daeaf5ed6044dcab6d44f99c5da16f45db2dffc65459a19c9ddc"
+  },
+  "T02": {
+    "contract": "OntologyRelease",
+    "payload_sha256": "141cf2a3827540fb0fe9fdc5d0f29f4685dc8c562c62554248de9ce83bd33bd2"
+  },
+  "T03": {
+    "contract": "RulePack",
+    "payload_sha256": "fdbbf065515c8a93625e5b6a28735fb0379859a899c5696000e09f0096c128d0"
+  },
+  "V01": {
+    "contract": "ValidationFinding",
+    "payload_sha256": "0e2689ceb0b3b060ec0853bf803d1929ed8b547496ba3a30141df4c0de25c8b4"
+  },
+  "V02": {
+    "contract": "ValidationFinding",
+    "payload_sha256": "20af8d22cd7a8169462e7b41d2fa7d0b25275ab70ce7000fef43908e9d3f7be5"
+  },
+  "V03": {
+    "contract": "ValidatedMaterialRecord",
+    "payload_sha256": "902ac97146941410f340099df86f8444ee008b3377b0b1c9cc2792746e8d3a46"
+  },
+  "V04": {
+    "contract": "ReviewTask",
+    "payload_sha256": "e7658f4dd209560ef641bc07b666bca30b126620cc0aa17c593ee08936e64761"
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I7",
+  "partition_id": "inner_factory",
+  "title": "Factory-specific learning",
+  "group": "Inner",
+  "description_ar": "التعلم الخاص بالمصنع",
+  "summary_ar": "يقارن المصنع ما توقعه بما وُزن أو أُنتج فعليًا، ثم يختبر نموذجًا جديدًا على فترة لاحقة قبل اعتماده.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "I08": {
+      "id": "I08",
+      "name": "Forecast selector",
+      "kind": "gate",
+      "architecture_pattern": "Champion selection and interval calibration",
+      "purpose": "Use the released model for this site, horizon and target. Compare out-of-time coverage, reapply calibration and flag unsupported horizons.",
+      "rationale": "A forecast can guide a scenario while confirmed stock remains the dispatch bound.",
+      "contract": "SupplyForecast",
+      "inputs": [
+        {
+          "component_id": "I06",
+          "contract": "ForecastBand"
+        },
+        {
+          "component_id": "I07",
+          "contract": "ForecastBand"
+        },
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I09",
+          "contract": "SupplyForecast"
+        },
+        {
+          "component_id": "L01",
+          "contract": "SupplyForecast"
+        }
+      ],
+      "views": [
+        "I5",
+        "I7"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "S08": {
+      "id": "S08",
+      "name": "Execution observation",
+      "kind": "input",
+      "architecture_pattern": "Signed operating event",
+      "purpose": "Ingest actual receipts, failed acceptance, scale tickets, lab results, carrier invoices, process yields and outcomes with lot and decision references.",
+      "rationale": "Delivered facts and censored or declined offers carry different meanings for learning.",
+      "contract": "ExecutionObservation",
+      "inputs": [
+        {
+          "component_id": "H10",
+          "contract": "ReservationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L01",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "G03",
+          "contract": "ExecutionObservation"
+        }
+      ],
+      "views": [
+        "I7",
+        "X3",
+        "X5"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "L01": {
+      "id": "L01",
+      "name": "Factory outcome join",
+      "kind": "software",
+      "architecture_pattern": "Event-time local label builder",
+      "purpose": "Align forecast-as-issued with realized production, waste, lab values or later corrections by lot and horizon. Keep revised and original labels and manual source flags.",
+      "rationale": "Correct temporal joins make error estimates meaningful for this factory.",
+      "contract": "LearningFeedbackRecord",
+      "inputs": [
+        {
+          "component_id": "S08",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "M02",
+          "contract": "TemporalSnapshot"
+        },
+        {
+          "component_id": "I08",
+          "contract": "SupplyForecast"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L03",
+          "contract": "LearningFeedbackRecord"
+        },
+        {
+          "component_id": "L04",
+          "contract": "LearningFeedbackRecord"
+        }
+      ],
+      "views": [
+        "I7",
+        "X3",
+        "X5"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/L01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "L03": {
+      "id": "L03",
+      "name": "Split and scope planner",
+      "kind": "software",
+      "architecture_pattern": "As-of cohort and split builder",
+      "purpose": "Split verified labels by event time, lot and optionally held-out factory. Purge features recorded after prediction and delete withdrawn training rights before each job.",
+      "rationale": "Leakage could manufacture gains and sharing violations.",
+      "contract": "TrainingSplit",
+      "inputs": [
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "L01",
+          "contract": "LearningFeedbackRecord"
+        },
+        {
+          "component_id": "L02",
+          "contract": "LearningFeedbackRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L05",
+          "contract": "TrainingSplit"
+        },
+        {
+          "component_id": "L06",
+          "contract": "TrainingSplit"
+        }
+      ],
+      "views": [
+        "I7",
+        "O11",
+        "X3"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/L03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "L04": {
+      "id": "L04",
+      "name": "Drift monitor",
+      "kind": "model",
+      "architecture_pattern": "Rolling residual and coverage monitoring",
+      "purpose": "Track interval coverage, error quantiles, feature missingness, input unit changes and reject rates by segment. Alarm only with adequate samples and persistence.",
+      "rationale": "A shift in a line or carrier can invalidate a previously reliable model.",
+      "contract": "DriftReport",
+      "inputs": [
+        {
+          "component_id": "L01",
+          "contract": "LearningFeedbackRecord"
+        },
+        {
+          "component_id": "L02",
+          "contract": "LearningFeedbackRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L05",
+          "contract": "DriftReport"
+        },
+        {
+          "component_id": "L06",
+          "contract": "DriftReport"
+        }
+      ],
+      "views": [
+        "I7",
+        "O11",
+        "X3"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "L04",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/L04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "L05": {
+      "id": "L05",
+      "name": "Challenger trainer",
+      "kind": "model",
+      "architecture_pattern": "Offline fit and calibration pipeline",
+      "purpose": "Fit permitted task-specific challengers and calibrators, record feature and dataset versions, split IDs, code hash, seed and baseline. Run only on a scoped immutable snapshot.",
+      "rationale": "Training remains reproducible, reversible and independent of runtime decisions.",
+      "contract": "ModelCandidate",
+      "inputs": [
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "L03",
+          "contract": "TrainingSplit"
+        },
+        {
+          "component_id": "L04",
+          "contract": "DriftReport"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L06",
+          "contract": "ModelCandidate"
+        }
+      ],
+      "views": [
+        "I7",
+        "O11",
+        "X3"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "L05",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/L05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "L06": {
+      "id": "L06",
+      "name": "Release evaluator",
+      "kind": "gate",
+      "architecture_pattern": "Temporal holdout and shadow evaluation",
+      "purpose": "Test against the released baseline on held-out sites or time, including extraction, recall, coverage, hard-gate violations, latency and license checks as applicable.",
+      "rationale": "A new model earns promotion through measured operational behavior.",
+      "contract": "EvaluationReport",
+      "inputs": [
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "L03",
+          "contract": "TrainingSplit"
+        },
+        {
+          "component_id": "L04",
+          "contract": "DriftReport"
+        },
+        {
+          "component_id": "L05",
+          "contract": "ModelCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "L07",
+          "contract": "EvaluationReport"
+        }
+      ],
+      "views": [
+        "I7",
+        "O11",
+        "X3"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/L06.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "L07": {
+      "id": "L07",
+      "name": "Promotion controller",
+      "kind": "gate",
+      "architecture_pattern": "Signed human-approved release",
+      "purpose": "Require scope owner's approval of a passing evaluation, deploy to shadow or canary, atomically switch a pointer and preserve the prior version for rollback.",
+      "rationale": "Drift can trigger an evaluation but cannot change production weights on its own.",
+      "contract": "ModelRelease",
+      "inputs": [
+        {
+          "component_id": "L06",
+          "contract": "EvaluationReport"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "M05",
+          "contract": "ModelRelease"
+        }
+      ],
+      "views": [
+        "I7",
+        "O11",
+        "X3"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/L07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M05": {
+      "id": "M05",
+      "name": "Artifact and release memory",
+      "kind": "memory",
+      "architecture_pattern": "Signed champion registry per scope",
+      "purpose": "Store artifact hash, feature schema, site or network scope, champion pointer and rollback target. Enforce model access and release integrity on reads.",
+      "rationale": "A local champion and a network champion may differ even for the same algorithm.",
+      "contract": "ModelRelease",
+      "inputs": [
+        {
+          "component_id": "L07",
+          "contract": "ModelRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I07",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "I08",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "O19",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "O04",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "O16",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "L05",
+          "contract": "ModelRelease"
+        },
+        {
+          "component_id": "L06",
+          "contract": "ModelRelease"
+        }
+      ],
+      "views": [
+        "I7",
+        "O11",
+        "X3"
+      ],
+      "preferred_map": "I7",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S08",
+      "to": "L01",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "I08",
+      "to": "L01",
+      "contract": "SupplyForecast"
+    },
+    {
+      "from": "M05",
+      "to": "I08",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "L05",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "L06",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "L01",
+      "to": "L03",
+      "contract": "LearningFeedbackRecord"
+    },
+    {
+      "from": "L01",
+      "to": "L04",
+      "contract": "LearningFeedbackRecord"
+    },
+    {
+      "from": "L03",
+      "to": "L05",
+      "contract": "TrainingSplit"
+    },
+    {
+      "from": "L03",
+      "to": "L06",
+      "contract": "TrainingSplit"
+    },
+    {
+      "from": "L04",
+      "to": "L05",
+      "contract": "DriftReport"
+    },
+    {
+      "from": "L04",
+      "to": "L06",
+      "contract": "DriftReport"
+    },
+    {
+      "from": "L05",
+      "to": "L06",
+      "contract": "ModelCandidate"
+    },
+    {
+      "from": "L06",
+      "to": "L07",
+      "contract": "EvaluationReport"
+    },
+    {
+      "from": "L07",
+      "to": "M05",
+      "contract": "ModelRelease"
+    }
+  ],
+  "entry_nodes": [
+    "S08"
+  ],
+  "exit_nodes": [],
+  "external_inputs": [
+    {
+      "from": "M02",
+      "to": "L01",
+      "contract": "TemporalSnapshot"
+    },
+    {
+      "from": "I06",
+      "to": "I08",
+      "contract": "ForecastBand"
+    },
+    {
+      "from": "I07",
+      "to": "I08",
+      "contract": "ForecastBand"
+    },
+    {
+      "from": "G04",
+      "to": "L03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "H10",
+      "to": "S08",
+      "contract": "ReservationResult"
+    },
+    {
+      "from": "L02",
+      "to": "L03",
+      "contract": "LearningFeedbackRecord"
+    },
+    {
+      "from": "L02",
+      "to": "L04",
+      "contract": "LearningFeedbackRecord"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "S08",
+      "to": "G03",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "I08",
+      "to": "I09",
+      "contract": "SupplyForecast"
+    },
+    {
+      "from": "M05",
+      "to": "I07",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "O19",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "O04",
+      "contract": "ModelRelease"
+    },
+    {
+      "from": "M05",
+      "to": "O16",
+      "contract": "ModelRelease"
+    }
+  ],
+  "core_components": [
+    "L01",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07"
+  ],
+  "feedback_description": "Only the local owner promotes or rolls back a site champion. Observed corrections carry event and receipt times.",
+  "handoff_description": "A promoted forecast affects future scenario assumptions, never a historic certificate.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

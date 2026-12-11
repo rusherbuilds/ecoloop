@@ -1,0 +1,376 @@
+S01:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S02:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S03:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S04:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S05:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S06:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S07:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S08:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S09:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+S10:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+A01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+A02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+A03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+A04:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+A05:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+A06:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+M01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+N01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+N02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+N03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+V01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+V02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+V03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+V04:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+I01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+I02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+I03:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+I04:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+I05:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+M02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+I06:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+I07:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+I08:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+I09:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+P01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+P02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+E01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+T01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+T02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+T03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G04:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G05:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G06:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G07:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G08:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G09:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+G10:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O03:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+O04:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+M06:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O05:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O06:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O07:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O08:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O09:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O10:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O11:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O12:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O13:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O14:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O15:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O16:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+O17:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H00:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H02:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+H03:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+H04:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+H05:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H06:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+H07:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H08:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H09:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+H10:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+M03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+M04:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+M05:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+L01:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+L02:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+L03:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+L04:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+L05:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+L06:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+L07:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+S11:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch
+M07:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+A07:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O18:
+  entrypoint: backend.workflow:plugin
+  enabled: true
+  status: implemented_site_bindings
+O19:
+  entrypoint: null
+  enabled: false
+  status: runtime_dispatch

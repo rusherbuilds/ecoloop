@@ -1,0 +1,508 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I4",
+  "partition_id": "inner_factory",
+  "title": "Industrial understanding",
+  "group": "Inner",
+  "description_ar": "فهم عملية الإنتاج",
+  "summary_ar": "يربط النظام كل خامة ومنتج ومخلّف بمرحلة الإنتاج. المطابقة بالاسم تقترح تصنيفًا، واعتماد التصنيف يحتاج كودًا أو مراجعة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "V03": {
+      "id": "V03",
+      "name": "Fact adjudicator",
+      "kind": "gate",
+      "architecture_pattern": "Three-state evidence gate",
+      "purpose": "Join the original linked fact with mandatory check results. Admit, hold or reject individual facts with explicit rule and evidence IDs.",
+      "rationale": "Missing checks must never be silently interpreted as passed.",
+      "contract": "ValidatedMaterialRecord",
+      "inputs": [
+        {
+          "component_id": "N03",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V01",
+          "contract": "ValidationFinding"
+        },
+        {
+          "component_id": "V02",
+          "contract": "ValidationFinding"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I02",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "M02",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I01": {
+      "id": "I01",
+      "name": "Production lineage builder",
+      "kind": "software",
+      "architecture_pattern": "Directed process and batch graph",
+      "purpose": "Join BOM and MES input, output, scrap and meter events into operation-to-lot edges with quantity, role, time and process IDs.",
+      "rationale": "A process graph identifies exactly where a by-product is generated.",
+      "contract": "ProcessGraph",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I04",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ProcessGraph"
+        }
+      ],
+      "views": [
+        "I4",
+        "I5"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I02": {
+      "id": "I02",
+      "name": "Material code resolver",
+      "kind": "software",
+      "architecture_pattern": "Curated alias and code lookup",
+      "purpose": "Resolve a code or approved Arabic or English synonym within its sector, factory and ontology release.",
+      "rationale": "Exact codes give stable material identity when present.",
+      "contract": "ConceptCandidates",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I04",
+          "contract": "ConceptCandidates"
+        }
+      ],
+      "views": [
+        "I4",
+        "G3"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I03": {
+      "id": "I03",
+      "name": "Label candidate scorer",
+      "kind": "model",
+      "architecture_pattern": "Character n-gram TF-IDF retrieval",
+      "purpose": "Index approved labels and aliases, retrieve candidates by cosine similarity and record score, source wording and top alternatives.",
+      "rationale": "Character features tolerate spelling differences with little training data.",
+      "contract": "ConceptCandidates",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I04",
+          "contract": "ConceptCandidates"
+        }
+      ],
+      "views": [
+        "I4"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": "builtin.model.invoke",
+        "handler_type": "model",
+        "model_slot": "I03",
+        "status": "model_slot_disabled_until_bound",
+        "config_ref": "configs/models/I03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "model_slot"
+      }
+    },
+    "I04": {
+      "id": "I04",
+      "name": "Stream adjudicator",
+      "kind": "gate",
+      "architecture_pattern": "Taxonomy decision and abstention",
+      "purpose": "Combine process role, exact codes and name proposals. Accept an approved mapping or request steward review when class or role is ambiguous.",
+      "rationale": "An inferred name must not change an assay or create a measured property.",
+      "contract": "ClassifiedStream",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I02",
+          "contract": "ConceptCandidates"
+        },
+        {
+          "component_id": "I03",
+          "contract": "ConceptCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P02",
+          "contract": "ClassifiedStream"
+        }
+      ],
+      "views": [
+        "I4",
+        "I5",
+        "I6"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "V04": {
+      "id": "V04",
+      "name": "Exception work queue",
+      "kind": "software",
+      "architecture_pattern": "Human review workflow",
+      "purpose": "Assign unresolved mappings, conflicting reports or expired assays to an owner, retain due date and route a signed correction through ingestion.",
+      "rationale": "The replayed correction rebuilds downstream versions without mutating history.",
+      "contract": "ReviewTask",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "M07",
+          "contract": "ContextBundle"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "S03",
+          "contract": "ReviewTask"
+        }
+      ],
+      "views": [
+        "I3",
+        "I4",
+        "I6",
+        "X4"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I05": {
+      "id": "I05",
+      "name": "Factory fact projector",
+      "kind": "software",
+      "architecture_pattern": "As-of aggregation and BOM joins",
+      "purpose": "Group products, inputs, by-products, consumption, demand, physical stock and downtime-adjusted capacity by site, line, basis and period.",
+      "rationale": "A single private profile can answer supply and demand questions without replacing plant software.",
+      "contract": "ProfileFacts",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I09",
+          "contract": "ProfileFacts"
+        }
+      ],
+      "views": [
+        "I0",
+        "I4",
+        "I5"
+      ],
+      "preferred_map": "I5",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "V03",
+      "to": "V04",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I03",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I05",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "I01",
+      "to": "I04",
+      "contract": "ProcessGraph"
+    },
+    {
+      "from": "I01",
+      "to": "I05",
+      "contract": "ProcessGraph"
+    },
+    {
+      "from": "I02",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "I03",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "I04",
+      "to": "V04",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I04",
+      "to": "I05",
+      "contract": "ClassifiedStream"
+    }
+  ],
+  "entry_nodes": [
+    "V03"
+  ],
+  "exit_nodes": [
+    "V04",
+    "I05"
+  ],
+  "external_inputs": [
+    {
+      "from": "N03",
+      "to": "V03",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "V01",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "V02",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "P02",
+      "to": "V04",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "T02",
+      "to": "I02",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "I03",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "I04",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "M07",
+      "to": "V04",
+      "contract": "ContextBundle"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "V03",
+      "to": "M02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "P01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V04",
+      "to": "S03",
+      "contract": "ReviewTask"
+    },
+    {
+      "from": "I04",
+      "to": "P02",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I05",
+      "to": "I09",
+      "contract": "ProfileFacts"
+    }
+  ],
+  "core_components": [
+    "I01",
+    "I02",
+    "I03",
+    "I04"
+  ],
+  "feedback_description": "The approved vocabulary T02 and corrected stream role feed the next profile revision.",
+  "handoff_description": "Stream identity selects the correct approved rules at O06 or O09.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

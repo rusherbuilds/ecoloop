@@ -1,0 +1,36 @@
+factory_scope:
+- M01
+- M02
+- L01
+- L03
+- L04
+- L05
+- L06
+- L07
+- M05
+network_scope:
+- M03
+- M04
+- L02
+- L03
+- L04
+- L05
+- L06
+- L07
+- M05
+release_policy: candidate -> temporal holdout/shadow evaluation -> authorized signed
+  promotion -> canary -> champion or rollback
+training_policy: No training on network data without a separate explicit training
+  grant.
+isolation_policy: Factory-specific examples and model releases remain scoped to the
+  owning factory; network learning uses only permitted outcome projections.
+memory_types:
+- evidence
+- temporal_snapshot
+- outcome_history
+- historical_decision
+- model_release
+- scoped_context
+write_policy: append_only_versioned
+promotion_policy: evaluation_gated
+automatic_self_modification: false

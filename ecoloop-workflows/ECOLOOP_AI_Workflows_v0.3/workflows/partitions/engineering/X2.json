@@ -1,0 +1,495 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "X2",
+  "partition_id": "engineering",
+  "title": "Scheduling and routing coordination",
+  "group": "Engineering",
+  "description_ar": "ربط التخصيص بالجدولة والنقل",
+  "summary_ar": "قد تنجح الكميات رياضيًا وتفشل المواعيد. يرجع مانع مثبت للمسألة الرئيسية، أما انتهاء وقت البحث فيُسجل كحالة غير محسومة.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "H01": {
+      "id": "H01",
+      "name": "Mathematical model builder",
+      "kind": "software",
+      "architecture_pattern": "Typed sparse coefficient compiler",
+      "purpose": "Compile admitted IDs and incidence into bounded variables, indexed constraint rows, objective terms and integrality. Freeze source, policy and model hashes per scenario.",
+      "rationale": "A reproducible boundary lets the solver and an independent checker inspect the same decision problem.",
+      "contract": "OptimizationInput",
+      "inputs": [
+        {
+          "component_id": "H00",
+          "contract": "QualifiedCandidate"
+        },
+        {
+          "component_id": "H05",
+          "contract": "RepairCut"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H02",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H03",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H04",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H06",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H07",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "views": [
+        "O0",
+        "O6",
+        "O7",
+        "O9",
+        "O10",
+        "X1",
+        "X2"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H02": {
+      "id": "H02",
+      "name": "Allocation master",
+      "kind": "solver",
+      "architecture_pattern": "HiGHS LP or MILP via SciPy",
+      "purpose": "Solve allocation, activation, capacity, unmet demand or baseline alternatives and objectives for the frozen snapshot. Record incumbent, bound, native status and gap.",
+      "rationale": "Continuous tonnes and discrete trips require different variable domains.",
+      "contract": "OptimizationResult",
+      "inputs": [
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H03",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H07",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "views": [
+        "O7",
+        "X1",
+        "X2"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": "builtin.solver.invoke",
+        "handler_type": "solver",
+        "solver_slot": "H02",
+        "status": "solver_adapter_configured_or_plugin_required",
+        "config_ref": "configs/solvers/H02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "solver_slot"
+      }
+    },
+    "H03": {
+      "id": "H03",
+      "name": "Slot scheduler",
+      "kind": "solver",
+      "architecture_pattern": "OR-Tools CP-SAT interval scheduling",
+      "purpose": "Fix or bound master allocations, create integer-time optional intervals, enforce precedence, no-overlap and cumulative capacity, then return timed slots or native status.",
+      "rationale": "Detailed machine, lab and dock schedules contain discrete disjunctions.",
+      "contract": "ScheduleResult",
+      "inputs": [
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H02",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H04",
+          "contract": "ScheduleResult"
+        },
+        {
+          "component_id": "H05",
+          "contract": "ScheduleResult"
+        },
+        {
+          "component_id": "H07",
+          "contract": "ScheduleResult"
+        }
+      ],
+      "views": [
+        "X2"
+      ],
+      "preferred_map": "X2",
+      "dispatch": {
+        "handler_id": "builtin.solver.invoke",
+        "handler_type": "solver",
+        "solver_slot": "H03",
+        "status": "solver_adapter_configured_or_plugin_required",
+        "config_ref": "configs/solvers/H03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "solver_slot"
+      }
+    },
+    "H04": {
+      "id": "H04",
+      "name": "Vehicle route solver",
+      "kind": "solver",
+      "architecture_pattern": "OR-Tools pickup-delivery VRPTW",
+      "purpose": "Assign shipments to eligible vehicles with capacity, pickup precedence, working hours, loading windows and route costs. Record validated routes, search status and any available bound.",
+      "rationale": "Travel-time and vehicle sequencing can invalidate an otherwise feasible allocation.",
+      "contract": "RouteResult",
+      "inputs": [
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H02",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H03",
+          "contract": "ScheduleResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H05",
+          "contract": "RouteResult"
+        },
+        {
+          "component_id": "H07",
+          "contract": "RouteResult"
+        }
+      ],
+      "views": [
+        "O9",
+        "X2"
+      ],
+      "preferred_map": "O9",
+      "dispatch": {
+        "handler_id": "builtin.solver.invoke",
+        "handler_type": "solver",
+        "solver_slot": "H04",
+        "status": "solver_adapter_configured_or_plugin_required",
+        "config_ref": "configs/solvers/H04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "solver_slot"
+      }
+    },
+    "H05": {
+      "id": "H05",
+      "name": "Capacity cut or replan",
+      "kind": "gate",
+      "architecture_pattern": "Validated decomposition feedback",
+      "purpose": "Return a proven capacity or incompatibility cut, or a search retry request with no mathematical exclusion if routing timed out. Rebuild with a fresh iteration ID.",
+      "rationale": "A heuristic failure cannot remove a feasible solution from the search space.",
+      "contract": "RepairCut",
+      "inputs": [
+        {
+          "component_id": "H03",
+          "contract": "ScheduleResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "RouteResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H01",
+          "contract": "RepairCut"
+        }
+      ],
+      "views": [
+        "X2"
+      ],
+      "preferred_map": "X2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H05.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H07": {
+      "id": "H07",
+      "name": "Independent plan checker",
+      "kind": "gate",
+      "architecture_pattern": "Constraint, arithmetic and scope replay",
+      "purpose": "Recalculate supply, yield, resource occupancies, route chronology, costs, scope and all material tests from original facts. Check applicable subproblem witnesses and record maximum residual.",
+      "rationale": "Solver feasibility alone cannot check data semantics or the external routing schedule.",
+      "contract": "ValidatedPlan",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G09",
+          "contract": "LineageReceipt"
+        },
+        {
+          "component_id": "H01",
+          "contract": "OptimizationInput"
+        },
+        {
+          "component_id": "H02",
+          "contract": "OptimizationResult"
+        },
+        {
+          "component_id": "H03",
+          "contract": "ScheduleResult"
+        },
+        {
+          "component_id": "H04",
+          "contract": "RouteResult"
+        },
+        {
+          "component_id": "H06",
+          "contract": "OptimizationResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H08",
+          "contract": "ValidatedPlan"
+        }
+      ],
+      "views": [
+        "G8",
+        "X1",
+        "X2",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "H08": {
+      "id": "H08",
+      "name": "Scenario comparator",
+      "kind": "software",
+      "architecture_pattern": "Epsilon-constraint frontier and dominance",
+      "purpose": "Compare validated scenarios on the same functional unit and baseline. Separate policy frontiers from stress re-evaluations of a fixed plan. Record preference and remaining tradeoffs.",
+      "rationale": "A cheapest and a lowest-emission plan can both be valid proposals.",
+      "contract": "ScenarioComparison",
+      "inputs": [
+        {
+          "component_id": "H07",
+          "contract": "ValidatedPlan"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "H09",
+          "contract": "ScenarioComparison"
+        }
+      ],
+      "views": [
+        "X1",
+        "X2",
+        "X5"
+      ],
+      "preferred_map": "X1",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/H08.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "H01",
+      "to": "H02",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H03",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H04",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H01",
+      "to": "H07",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H02",
+      "to": "H03",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H02",
+      "to": "H04",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H02",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    },
+    {
+      "from": "H03",
+      "to": "H04",
+      "contract": "ScheduleResult"
+    },
+    {
+      "from": "H03",
+      "to": "H05",
+      "contract": "ScheduleResult"
+    },
+    {
+      "from": "H03",
+      "to": "H07",
+      "contract": "ScheduleResult"
+    },
+    {
+      "from": "H04",
+      "to": "H05",
+      "contract": "RouteResult"
+    },
+    {
+      "from": "H04",
+      "to": "H07",
+      "contract": "RouteResult"
+    },
+    {
+      "from": "H05",
+      "to": "H01",
+      "contract": "RepairCut"
+    },
+    {
+      "from": "H07",
+      "to": "H08",
+      "contract": "ValidatedPlan"
+    }
+  ],
+  "entry_nodes": [],
+  "exit_nodes": [
+    "H08"
+  ],
+  "external_inputs": [
+    {
+      "from": "T03",
+      "to": "H07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G04",
+      "to": "H07",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G09",
+      "to": "H07",
+      "contract": "LineageReceipt"
+    },
+    {
+      "from": "H00",
+      "to": "H01",
+      "contract": "QualifiedCandidate"
+    },
+    {
+      "from": "H06",
+      "to": "H07",
+      "contract": "OptimizationResult"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "H01",
+      "to": "H06",
+      "contract": "OptimizationInput"
+    },
+    {
+      "from": "H08",
+      "to": "H09",
+      "contract": "ScenarioComparison"
+    }
+  ],
+  "core_components": [
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H07"
+  ],
+  "feedback_description": "A new iteration preserves the old immutable instance and cut proof.",
+  "handoff_description": "Conditional subproblem success supports end-to-end feasibility after independent verification.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

@@ -1,0 +1,95 @@
+Component,Name,Kind,Preferred map,Output contract,Readiness,Implementation
+S01,Factory systems and meters,input,I1,SourceBatch,input,backend.workflow.dispatch
+S02,Certificates and files,input,I1,DocumentObject,input,backend.workflow.dispatch
+S03,Operator observation,input,I1,OperatorEntry,input,backend.workflow.dispatch
+S04,Steward change request,input,G2,ReferenceChange,input,backend.workflow.dispatch
+S05,Membership claimant,input,G1,RegistrationClaim,input,backend.workflow.dispatch
+S06,Service declaration,input,G1,CapabilityDeclaration,input,backend.workflow.dispatch
+S07,Owner sharing instruction,input,G0,SharingDirective,input,backend.workflow.dispatch
+S08,Execution observation,input,I7,ExecutionObservation,input,backend.workflow.dispatch
+S09,Commercial intent,input,G1,CommercialIntent,input,backend.workflow.dispatch
+S10,Decision owner,input,X5,DecisionApproval,input,backend.workflow.dispatch
+A01,Structured reader,software,I1,RawExtractionResult,handler,backend.domain.factory.A01
+A02,Document page router,software,I1,DocumentPage,handler,backend.domain.factory.A02
+A03,Native text extractor,software,I1,TextSpanSet,handler,backend.domain.factory.A03
+A04,Scanned line reader,neural,I1,TextSpanSet,unbound,configs/models/A04.yaml
+A05,Assay and field binder,software,I1,RawExtractionResult,handler,backend.domain.factory.A05
+A06,Manual input adapter,software,I1,RawExtractionResult,handler,backend.domain.factory.A06
+M01,Local evidence ledger,memory,X4,EvidenceRecord,handler,backend.domain.factory.M01
+N01,Field crosswalk,software,I2,MappedObservation,handler,backend.domain.factory.N01
+N02,Unit and time normalizer,software,I2,NormalizedIndustrialRecord,handler,backend.domain.factory.N02
+N03,Lot and asset linker,software,I2,LinkedRecord,handler,backend.domain.factory.N03
+V01,Structural validator,gate,I3,ValidationFinding,handler,backend.domain.factory.V01
+V02,Physical reconciliation,gate,I3,ValidationFinding,handler,backend.domain.factory.V02
+V03,Fact adjudicator,gate,I3,ValidatedMaterialRecord,handler,backend.domain.factory.V03
+V04,Exception work queue,software,I3,ReviewTask,handler,backend.domain.factory.V04
+I01,Production lineage builder,software,I4,ProcessGraph,handler,backend.domain.factory.I01
+I02,Material code resolver,software,I4,ConceptCandidates,handler,backend.domain.factory.I02
+I03,Label candidate scorer,model,I4,ConceptCandidates,unbound,configs/models/I03.yaml
+I04,Stream adjudicator,gate,I4,ClassifiedStream,handler,backend.domain.factory.I04
+I05,Factory fact projector,software,I5,ProfileFacts,handler,backend.domain.factory.I05
+M02,Local temporal memory,memory,X4,TemporalSnapshot,handler,backend.domain.factory.M02
+I06,Seasonal baseline,model,I5,ForecastBand,unbound,configs/models/I06.yaml
+I07,Quantile challenger,model,I5,ForecastBand,unbound,configs/models/I07.yaml
+I08,Forecast selector,gate,I5,SupplyForecast,handler,backend.domain.factory.I08
+I09,Factory profile assembler,software,I5,FactoryDigitalProfile,handler,backend.domain.factory.I09
+P01,Lot evidence join,software,I6,AssayBundle,handler,backend.domain.factory.P01
+P02,Passport issuer,gate,I6,MaterialPassport,handler,backend.domain.factory.P02
+E01,Identity registrar,gate,G1,EntityIdentity,handler,backend.domain.exchange.E01
+T01,Standards compiler,software,G2,TermMapping,handler,backend.domain.exchange.T01
+T02,Ontology publisher,software,G3,OntologyRelease,handler,backend.domain.exchange.T02
+T03,Specification and recipe registry,memory,G3,RulePack,handler,backend.domain.exchange.T03
+G01,Private listing composer,software,G5,PrivateListing,handler,backend.domain.exchange.G01
+G02,Capability verifier,gate,G6,PrivateCapability,handler,backend.domain.exchange.G02
+G03,Disclosure projector,software,G4,PublicationRequest,handler,backend.domain.exchange.G03
+G04,Policy decision point,gate,G7,PolicyDecision,handler,backend.domain.exchange.G04
+G05,Publication gateway,gate,G4,SharedEnvelope,handler,backend.domain.exchange.G05
+G06,Passport head index,memory,G4,PassportHead,handler,backend.domain.exchange.G06
+G07,Supply and demand book,memory,G5,MarketListing,handler,backend.domain.exchange.G07
+G08,Service and resource index,memory,G6,CapabilityIndex,handler,backend.domain.exchange.G08
+G09,Provenance linker,memory,G8,LineageReceipt,handler,backend.domain.exchange.G09
+G10,Permissioned graph builder,memory,G9,NetworkSnapshot,handler,backend.domain.exchange.G10
+O01,Network slice reader,software,G9,NetworkSlice,handler,backend.domain.exchange.O01
+O02,Opportunity rule search,software,O2,OpportunityHit,handler,backend.domain.network.O02
+O03,Lexical retrieval,model,O2,OpportunityHit,unbound,configs/models/O03.yaml
+O04,Multilingual embedding head,model,O2,EmbeddingVector,unbound,configs/models/O04.yaml
+M06,Scoped vector index,memory,O2,OpportunityHit,handler,backend.domain.network.M06
+O05,Candidate union,software,O4,PairCandidate,handler,backend.domain.network.O05
+O06,Direct quality gate,gate,O3,CompatibilityAssessment,handler,backend.domain.network.O06
+O07,Process pathway expander,software,O8,ProcessPath,handler,backend.domain.network.O07
+O08,Provider discovery,software,O7,ProviderCandidates,handler,backend.domain.network.O08
+O09,Stage quality gate,gate,O3,CompatibilityAssessment,handler,backend.domain.network.O09
+O10,Service option binder,software,O7,ServiceOption,handler,backend.domain.network.O10
+O11,Match assembler,software,O5,CandidateMatch,handler,backend.domain.network.O11
+O12,Joint resource analysis,software,O6,ResourceIncidence,handler,backend.domain.network.O12
+O13,Commercial comparison,software,O5,PartyEconomics,handler,backend.domain.network.O13
+O14,Lane and transit evaluator,software,O9,LaneOption,handler,backend.domain.network.O14
+O15,Transport bundle builder,software,O9,RouteOption,handler,backend.domain.network.O15
+O16,Outcome risk estimator,model,O10,RiskBand,unbound,configs/models/O16.yaml
+O17,Scenario generator,software,O10,ScenarioSet,handler,backend.domain.network.O17
+H00,Optimization admission,gate,X1,QualifiedCandidate,handler,backend.domain.decisions.H00
+H01,Mathematical model builder,software,X1,OptimizationInput,handler,backend.domain.decisions.H01
+H02,Allocation master,solver,X1,OptimizationResult,solver,backend.solver_examples.invoke
+H03,Slot scheduler,solver,X2,ScheduleResult,solver,backend.solver_examples.invoke
+H04,Vehicle route solver,solver,O9,RouteResult,solver,backend.solver_examples.invoke
+H05,Capacity cut or replan,gate,X2,RepairCut,handler,backend.domain.decisions.H05
+H06,Flow specialization,solver,X1,OptimizationResult,solver,backend.solver_examples.invoke
+H07,Independent plan checker,gate,X1,ValidatedPlan,handler,backend.domain.decisions.H07
+H08,Scenario comparator,software,X1,ScenarioComparison,handler,backend.domain.decisions.H08
+H09,Decision certificate issuer,software,X1,DecisionCertificate,handler,backend.domain.decisions.H09
+H10,Reservation coordinator,gate,X5,ReservationResult,handler,backend.domain.decisions.H10
+M03,Network outcome memory,memory,X4,OutcomeHistory,handler,backend.domain.decisions.M03
+M04,Decision memory,memory,X4,HistoricalDecision,handler,backend.domain.decisions.M04
+M05,Artifact and release memory,memory,I7,ModelRelease,handler,backend.domain.decisions.M05
+L01,Factory outcome join,software,I7,LearningFeedbackRecord,handler,backend.domain.decisions.L01
+L02,Network outcome join,software,O11,LearningFeedbackRecord,handler,backend.domain.decisions.L02
+L03,Split and scope planner,software,I7,TrainingSplit,handler,backend.domain.decisions.L03
+L04,Drift monitor,model,I7,DriftReport,unbound,configs/models/L04.yaml
+L05,Challenger trainer,model,I7,ModelCandidate,unbound,configs/models/L05.yaml
+L06,Release evaluator,gate,I7,EvaluationReport,handler,backend.domain.decisions.L06
+L07,Promotion controller,gate,I7,ModelRelease,handler,backend.domain.decisions.L07
+S11,Access request,input,G7,AccessRequest,input,backend.workflow.dispatch
+M07,Scoped context resolver,memory,X4,ContextBundle,handler,backend.domain.exchange.M07
+A07,Scan layout analyzer,software,I1,LineRegionSet,handler,backend.domain.factory.A07
+O18,Multilingual tokenizer,software,O2,TokenBatch,handler,backend.domain.network.O18
+O19,Shared text encoder,neural,O2,TokenStates,unbound,configs/models/O19.yaml

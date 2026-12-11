@@ -1,0 +1,4 @@
+# OR adapters
+scipy>=1.13.0
+numpy>=2.0.0
+ortools>=9.11.0

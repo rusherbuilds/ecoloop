@@ -1,0 +1,33 @@
+component_id: H00
+name: Optimization admission
+kind: gate
+architecture_pattern: Deterministic snapshot and evidence filter
+purpose: Recheck resource, assay, route, permit, participant floors, stock and authorization
+  freshness. Hold records with missing mandatory evidence and return reasons.
+inputs:
+- RulePack
+- PolicyDecision
+- CandidateMatch
+- ResourceIncidence
+- PartyEconomics
+- RouteOption
+- ScenarioSet
+outputs:
+- QualifiedCandidate
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

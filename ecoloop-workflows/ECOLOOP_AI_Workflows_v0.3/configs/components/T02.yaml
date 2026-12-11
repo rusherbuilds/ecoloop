@@ -1,0 +1,32 @@
+component_id: T02
+name: Ontology publisher
+kind: software
+architecture_pattern: Typed graph vocabulary and release
+purpose: Publish concepts, multilingual aliases and relations such as generatedBy,
+  consumes and canTransform, with provenance and approved supersessions.
+inputs:
+- ReferenceChange
+outputs:
+- OntologyRelease
+- OntologyRelease
+- OntologyRelease
+- OntologyRelease
+- OntologyRelease
+- OntologyRelease
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

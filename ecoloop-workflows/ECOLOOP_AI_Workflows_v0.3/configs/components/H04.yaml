@@ -1,0 +1,30 @@
+component_id: H04
+name: Vehicle route solver
+kind: solver
+architecture_pattern: OR-Tools pickup-delivery VRPTW
+purpose: Assign shipments to eligible vehicles with capacity, pickup precedence, working
+  hours, loading windows and route costs. Record validated routes, search status and
+  any available bound.
+inputs:
+- OptimizationInput
+- OptimizationResult
+- ScheduleResult
+outputs:
+- RouteResult
+- RouteResult
+enabled: false
+handler:
+  handler_id: builtin.solver.invoke
+  entrypoint: null
+  status: domain_adapter_required
+  solver_slot: H04
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: solver_slot

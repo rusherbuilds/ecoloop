@@ -1,0 +1,28 @@
+component_id: L04
+name: Drift monitor
+kind: model
+architecture_pattern: Rolling residual and coverage monitoring
+purpose: Track interval coverage, error quantiles, feature missingness, input unit
+  changes and reject rates by segment. Alarm only with adequate samples and persistence.
+inputs:
+- LearningFeedbackRecord
+- LearningFeedbackRecord
+outputs:
+- DriftReport
+- DriftReport
+enabled: false
+handler:
+  handler_id: builtin.model.invoke
+  entrypoint: null
+  status: model_slot_unconfigured
+  model_slot: L04
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: model_slot

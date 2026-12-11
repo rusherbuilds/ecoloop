@@ -1,0 +1,577 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "G3",
+  "partition_id": "connection_ground",
+  "title": "Material and process ontology",
+  "group": "Ground",
+  "description_ar": "قاموس الخامات والعمليات",
+  "summary_ar": "علاقات «ينتج» و«يستهلك» و«يمكن تحويله» تربط الصناعات ببعضها. لكل علاقة مصدر وتاريخ إصدار.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "S04": {
+      "id": "S04",
+      "name": "Steward change request",
+      "kind": "input",
+      "architecture_pattern": "Versioned reference authoring",
+      "purpose": "Submit a signed mapping, buyer specification, unit dictionary or curated conversion recipe with owner, jurisdiction and effective dates.",
+      "rationale": "Business and technical authorities own the applicable definitions.",
+      "contract": "ReferenceChange",
+      "inputs": [],
+      "outputs": [
+        {
+          "component_id": "T01",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T02",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T03",
+          "contract": "ReferenceChange"
+        }
+      ],
+      "views": [
+        "G2",
+        "G3"
+      ],
+      "preferred_map": "G2",
+      "dispatch": {
+        "handler_id": "builtin.input.receive",
+        "handler_type": "input",
+        "status": "runtime_builtin",
+        "config_ref": "configs/components/S04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "T02": {
+      "id": "T02",
+      "name": "Ontology publisher",
+      "kind": "software",
+      "architecture_pattern": "Typed graph vocabulary and release",
+      "purpose": "Publish concepts, multilingual aliases and relations such as generatedBy, consumes and canTransform, with provenance and approved supersessions.",
+      "rationale": "Hierarchies enable discovery while explicitly typed links retain semantics.",
+      "contract": "OntologyRelease",
+      "inputs": [
+        {
+          "component_id": "S04",
+          "contract": "ReferenceChange"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "I03",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "I04",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "T03",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "G10",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "O02",
+          "contract": "OntologyRelease"
+        }
+      ],
+      "views": [
+        "G3"
+      ],
+      "preferred_map": "G3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/T02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "T03": {
+      "id": "T03",
+      "name": "Specification and recipe registry",
+      "kind": "memory",
+      "architecture_pattern": "Reviewed, scoped rule repository",
+      "purpose": "Store buyer limits, material basis, exclusions, permitted transformation definitions, jurisdiction and expiry. Keep site rules local. At the exchange, serve consortium public rules or buyer rules received through G05 and authorized for this request.",
+      "rationale": "Technical validity belongs to a named owner and time period.",
+      "contract": "RulePack",
+      "inputs": [
+        {
+          "component_id": "S04",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "P02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O06",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O07",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O09",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "H00",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "H07",
+          "contract": "RulePack"
+        }
+      ],
+      "views": [
+        "I6",
+        "G3",
+        "G6",
+        "O3",
+        "O8"
+      ],
+      "preferred_map": "G3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/T03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I02": {
+      "id": "I02",
+      "name": "Material code resolver",
+      "kind": "software",
+      "architecture_pattern": "Curated alias and code lookup",
+      "purpose": "Resolve a code or approved Arabic or English synonym within its sector, factory and ontology release.",
+      "rationale": "Exact codes give stable material identity when present.",
+      "contract": "ConceptCandidates",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "I04",
+          "contract": "ConceptCandidates"
+        }
+      ],
+      "views": [
+        "I4",
+        "G3"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O02": {
+      "id": "O02",
+      "name": "Opportunity rule search",
+      "kind": "software",
+      "architecture_pattern": "Ontology and recipe traversal",
+      "purpose": "Expand offered and demanded concepts via approved substitution or treatment relations within time, region and audience.",
+      "rationale": "Provides an explainable recall path even with sparse historical matches.",
+      "contract": "OpportunityHit",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O05",
+          "contract": "OpportunityHit"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O1",
+        "O2",
+        "O4"
+      ],
+      "preferred_map": "O2",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O07": {
+      "id": "O07",
+      "name": "Process pathway expander",
+      "kind": "software",
+      "architecture_pattern": "Bounded graph path enumeration",
+      "purpose": "Enumerate direct or approved transformation sequences within a recorded depth, lead time and jurisdiction. Require distinct intermediate material states.",
+      "rationale": "A rejected direct pair may still have a separately verifiable processed route.",
+      "contract": "ProcessPath",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O01",
+          "contract": "NetworkSlice"
+        },
+        {
+          "component_id": "O05",
+          "contract": "PairCandidate"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O08",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O09",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O10",
+          "contract": "ProcessPath"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O4",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O8",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O07.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "O09": {
+      "id": "O09",
+      "name": "Stage quality gate",
+      "kind": "gate",
+      "architecture_pattern": "Per-stage specification and output checks",
+      "purpose": "Validate stage input acceptance, yield bounds, output assay or contracted specification, residual handling, expiry and final buyer limits. Require evidence for the exact stage or lot.",
+      "rationale": "A sorting recipe by itself cannot prove the outgoing quality of an actual shipment.",
+      "contract": "CompatibilityAssessment",
+      "inputs": [
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G06",
+          "contract": "PassportHead"
+        },
+        {
+          "component_id": "O07",
+          "contract": "ProcessPath"
+        },
+        {
+          "component_id": "O08",
+          "contract": "ProviderCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "O11",
+          "contract": "CompatibilityAssessment"
+        }
+      ],
+      "views": [
+        "G3",
+        "O0",
+        "O3",
+        "O5",
+        "O7",
+        "O8"
+      ],
+      "preferred_map": "O3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/O09.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "S04",
+      "to": "T02",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "S04",
+      "to": "T03",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "T02",
+      "to": "I02",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "T03",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "O02",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T03",
+      "to": "O02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O09",
+      "contract": "RulePack"
+    },
+    {
+      "from": "O07",
+      "to": "O09",
+      "contract": "ProcessPath"
+    }
+  ],
+  "entry_nodes": [
+    "S04"
+  ],
+  "exit_nodes": [
+    "I02",
+    "O02",
+    "O09"
+  ],
+  "external_inputs": [
+    {
+      "from": "V03",
+      "to": "I02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G05",
+      "to": "T03",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "G06",
+      "to": "O09",
+      "contract": "PassportHead"
+    },
+    {
+      "from": "O01",
+      "to": "O02",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O01",
+      "to": "O07",
+      "contract": "NetworkSlice"
+    },
+    {
+      "from": "O05",
+      "to": "O07",
+      "contract": "PairCandidate"
+    },
+    {
+      "from": "O08",
+      "to": "O09",
+      "contract": "ProviderCandidates"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "S04",
+      "to": "T01",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "I02",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "T02",
+      "to": "I03",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "I04",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "G10",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T03",
+      "to": "G03",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "G02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "P02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O06",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H00",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "O02",
+      "to": "O05",
+      "contract": "OpportunityHit"
+    },
+    {
+      "from": "O07",
+      "to": "O08",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O07",
+      "to": "O10",
+      "contract": "ProcessPath"
+    },
+    {
+      "from": "O09",
+      "to": "O11",
+      "contract": "CompatibilityAssessment"
+    }
+  ],
+  "core_components": [
+    "T02",
+    "T03"
+  ],
+  "feedback_description": "Curated changes require review. Historical decisions resolve the ontology release used when issued.",
+  "handoff_description": "Only a tested rule from the active pack can make a pathway admissible.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}

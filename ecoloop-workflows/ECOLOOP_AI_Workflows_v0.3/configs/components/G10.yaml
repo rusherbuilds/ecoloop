@@ -1,0 +1,31 @@
+component_id: G10
+name: Permissioned graph builder
+kind: memory
+architecture_pattern: Relational property graph projection
+purpose: Join allowed listings, passports, service and lineage revisions into typed
+  vertices and edges. Partition by audience and stamp the policy epoch.
+inputs:
+- OntologyRelease
+- PassportHead
+- MarketListing
+- CapabilityIndex
+- LineageReceipt
+outputs:
+- NetworkSnapshot
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

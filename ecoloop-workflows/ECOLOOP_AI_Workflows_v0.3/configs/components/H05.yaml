@@ -1,0 +1,29 @@
+component_id: H05
+name: Capacity cut or replan
+kind: gate
+architecture_pattern: Validated decomposition feedback
+purpose: Return a proven capacity or incompatibility cut, or a search retry request
+  with no mathematical exclusion if routing timed out. Rebuild with a fresh iteration
+  ID.
+inputs:
+- ScheduleResult
+- RouteResult
+outputs:
+- RepairCut
+enabled: false
+handler:
+  handler_id: null
+  entrypoint: null
+  status: implementation_required
+  implementation_contract: 'Python callable: handle(node, inputs_by_contract, config,
+    context) -> dict[output_contract, payload]'
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: deterministic_or_service_handler

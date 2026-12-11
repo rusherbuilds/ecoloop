@@ -1,0 +1,27 @@
+component_id: H06
+name: Flow specialization
+kind: solver
+architecture_pattern: OR-Tools integral min-cost flow
+purpose: For a single conserved commodity with linear arc costs, solve supplies, capacities
+  and demands with integral scaling. Reject instances with fixed charges or coupled
+  resources.
+inputs:
+- OptimizationInput
+outputs:
+- OptimizationResult
+enabled: false
+handler:
+  handler_id: builtin.solver.invoke
+  entrypoint: null
+  status: domain_adapter_required
+  solver_slot: H06
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: solver_slot

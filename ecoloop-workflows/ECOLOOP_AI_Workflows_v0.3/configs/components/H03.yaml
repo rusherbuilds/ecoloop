@@ -1,0 +1,30 @@
+component_id: H03
+name: Slot scheduler
+kind: solver
+architecture_pattern: OR-Tools CP-SAT interval scheduling
+purpose: Fix or bound master allocations, create integer-time optional intervals,
+  enforce precedence, no-overlap and cumulative capacity, then return timed slots
+  or native status.
+inputs:
+- OptimizationInput
+- OptimizationResult
+outputs:
+- ScheduleResult
+- ScheduleResult
+- ScheduleResult
+enabled: false
+handler:
+  handler_id: builtin.solver.invoke
+  entrypoint: null
+  status: domain_adapter_required
+  solver_slot: H03
+settings:
+  timeout_seconds: 60
+  retry_count: 1
+  on_error: fail_closed
+  preserve_provenance: true
+custom_parameters: {}
+source_execution_binding:
+  handler: null
+  status: implementation_pending
+  mode: solver_slot

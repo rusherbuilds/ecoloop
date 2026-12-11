@@ -1,0 +1,784 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_id": "I6",
+  "partition_id": "inner_factory",
+  "title": "Material passport",
+  "group": "Inner",
+  "description_ar": "جواز الخامة",
+  "summary_ar": "يربط جواز الدفعة التحليل بالعينة والوحدة وطريقة القياس وتاريخ الصلاحية. أي خاصية ناقصة تُسجّل باسمها.",
+  "purpose": "Execute the declared component graph for this architecture map using registered handlers.",
+  "nodes": {
+    "V03": {
+      "id": "V03",
+      "name": "Fact adjudicator",
+      "kind": "gate",
+      "architecture_pattern": "Three-state evidence gate",
+      "purpose": "Join the original linked fact with mandatory check results. Admit, hold or reject individual facts with explicit rule and evidence IDs.",
+      "rationale": "Missing checks must never be silently interpreted as passed.",
+      "contract": "ValidatedMaterialRecord",
+      "inputs": [
+        {
+          "component_id": "N03",
+          "contract": "LinkedRecord"
+        },
+        {
+          "component_id": "V01",
+          "contract": "ValidationFinding"
+        },
+        {
+          "component_id": "V02",
+          "contract": "ValidationFinding"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I02",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "M02",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "M01": {
+      "id": "M01",
+      "name": "Local evidence ledger",
+      "kind": "memory",
+      "architecture_pattern": "Append-only metadata and object store",
+      "purpose": "Store source bytes by protected reference and hash, deduplicate by tenant, source key and revision, and expose history through purpose-bound reads.",
+      "rationale": "The same evidence supports replay, audit and correction without exporting the raw source.",
+      "contract": "EvidenceRecord",
+      "inputs": [
+        {
+          "component_id": "A01",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A05",
+          "contract": "RawExtractionResult"
+        },
+        {
+          "component_id": "A06",
+          "contract": "RawExtractionResult"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "N01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "P01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "M07",
+          "contract": "EvidenceRecord"
+        }
+      ],
+      "views": [
+        "I0",
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "G2",
+        "X4"
+      ],
+      "preferred_map": "X4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/M01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "P01": {
+      "id": "P01",
+      "name": "Lot evidence join",
+      "kind": "software",
+      "architecture_pattern": "Sample and chain-of-custody join",
+      "purpose": "Join validated assays to lot, sampler, lab method, basis, sampling date and certificate lineage. Track conflicting and expired records.",
+      "rationale": "A valid test on a different lot cannot establish the current lot's composition.",
+      "contract": "AssayBundle",
+      "inputs": [
+        {
+          "component_id": "M01",
+          "contract": "EvidenceRecord"
+        },
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "P02",
+          "contract": "AssayBundle"
+        }
+      ],
+      "views": [
+        "I0",
+        "I6"
+      ],
+      "preferred_map": "I6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/P01.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "I04": {
+      "id": "I04",
+      "name": "Stream adjudicator",
+      "kind": "gate",
+      "architecture_pattern": "Taxonomy decision and abstention",
+      "purpose": "Combine process role, exact codes and name proposals. Accept an approved mapping or request steward review when class or role is ambiguous.",
+      "rationale": "An inferred name must not change an assay or create a measured property.",
+      "contract": "ClassifiedStream",
+      "inputs": [
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "I01",
+          "contract": "ProcessGraph"
+        },
+        {
+          "component_id": "I02",
+          "contract": "ConceptCandidates"
+        },
+        {
+          "component_id": "I03",
+          "contract": "ConceptCandidates"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "V04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "I05",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P02",
+          "contract": "ClassifiedStream"
+        }
+      ],
+      "views": [
+        "I4",
+        "I5",
+        "I6"
+      ],
+      "preferred_map": "I4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/I04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "T03": {
+      "id": "T03",
+      "name": "Specification and recipe registry",
+      "kind": "memory",
+      "architecture_pattern": "Reviewed, scoped rule repository",
+      "purpose": "Store buyer limits, material basis, exclusions, permitted transformation definitions, jurisdiction and expiry. Keep site rules local. At the exchange, serve consortium public rules or buyer rules received through G05 and authorized for this request.",
+      "rationale": "Technical validity belongs to a named owner and time period.",
+      "contract": "RulePack",
+      "inputs": [
+        {
+          "component_id": "S04",
+          "contract": "ReferenceChange"
+        },
+        {
+          "component_id": "T02",
+          "contract": "OntologyRelease"
+        },
+        {
+          "component_id": "G04",
+          "contract": "PolicyDecision"
+        },
+        {
+          "component_id": "G05",
+          "contract": "SharedEnvelope"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "P02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O02",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O06",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O07",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "O09",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "H00",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "H07",
+          "contract": "RulePack"
+        }
+      ],
+      "views": [
+        "I6",
+        "G3",
+        "G6",
+        "O3",
+        "O8"
+      ],
+      "preferred_map": "G3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "memory",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/T03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "P02": {
+      "id": "P02",
+      "name": "Passport issuer",
+      "kind": "gate",
+      "architecture_pattern": "Immutable revision and completeness gate",
+      "purpose": "Emit the lot material, mass, composition intervals, method, evidence and validity. Flag partial or disputed assays and supersede previous revisions.",
+      "rationale": "Prospective buyers can see which characteristics have support and which require testing.",
+      "contract": "MaterialPassport",
+      "inputs": [
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P01",
+          "contract": "AssayBundle"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G01",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "G03",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "V04",
+          "contract": "MaterialPassport"
+        }
+      ],
+      "views": [
+        "I0",
+        "I6",
+        "G4",
+        "G5"
+      ],
+      "preferred_map": "I6",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "gate",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/P02.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "V04": {
+      "id": "V04",
+      "name": "Exception work queue",
+      "kind": "software",
+      "architecture_pattern": "Human review workflow",
+      "purpose": "Assign unresolved mappings, conflicting reports or expired assays to an owner, retain due date and route a signed correction through ingestion.",
+      "rationale": "The replayed correction rebuilds downstream versions without mutating history.",
+      "contract": "ReviewTask",
+      "inputs": [
+        {
+          "component_id": "V03",
+          "contract": "ValidatedMaterialRecord"
+        },
+        {
+          "component_id": "I04",
+          "contract": "ClassifiedStream"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "M07",
+          "contract": "ContextBundle"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "S03",
+          "contract": "ReviewTask"
+        }
+      ],
+      "views": [
+        "I3",
+        "I4",
+        "I6",
+        "X4"
+      ],
+      "preferred_map": "I3",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/V04.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    },
+    "G03": {
+      "id": "G03",
+      "name": "Disclosure projector",
+      "kind": "software",
+      "architecture_pattern": "Field allowlist and pseudonymous projection",
+      "purpose": "Build exactly one allowed payload for a listing, passport, service, buyer specification, verified outcome or withdrawal. Remove private identifiers, raw locations and free-text evidence unless expressly granted.",
+      "rationale": "Privacy starts before the message leaves the factory or provider.",
+      "contract": "PublicationRequest",
+      "inputs": [
+        {
+          "component_id": "S07",
+          "contract": "SharingDirective"
+        },
+        {
+          "component_id": "S08",
+          "contract": "ExecutionObservation"
+        },
+        {
+          "component_id": "T01",
+          "contract": "TermMapping"
+        },
+        {
+          "component_id": "P02",
+          "contract": "MaterialPassport"
+        },
+        {
+          "component_id": "E01",
+          "contract": "EntityIdentity"
+        },
+        {
+          "component_id": "T03",
+          "contract": "RulePack"
+        },
+        {
+          "component_id": "G01",
+          "contract": "PrivateListing"
+        },
+        {
+          "component_id": "G02",
+          "contract": "PrivateCapability"
+        }
+      ],
+      "outputs": [
+        {
+          "component_id": "G04",
+          "contract": "PublicationRequest"
+        },
+        {
+          "component_id": "G05",
+          "contract": "PublicationRequest"
+        }
+      ],
+      "views": [
+        "I6",
+        "G0",
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "preferred_map": "G4",
+      "dispatch": {
+        "handler_id": null,
+        "handler_type": "software",
+        "status": "domain_handler_required",
+        "config_ref": "configs/components/G03.yaml"
+      },
+      "source_execution_binding": {
+        "handler": null,
+        "status": "implementation_pending",
+        "mode": "deterministic_or_service_handler"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "M01",
+      "to": "P01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "V03",
+      "to": "V04",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "P01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "I04",
+      "to": "V04",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "I04",
+      "to": "P02",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "P01",
+      "to": "P02",
+      "contract": "AssayBundle"
+    },
+    {
+      "from": "P02",
+      "to": "G03",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "P02",
+      "to": "V04",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "T03",
+      "to": "G03",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "P02",
+      "contract": "RulePack"
+    }
+  ],
+  "entry_nodes": [
+    "V03",
+    "M01",
+    "I04",
+    "T03"
+  ],
+  "exit_nodes": [
+    "V04",
+    "G03"
+  ],
+  "external_inputs": [
+    {
+      "from": "S04",
+      "to": "T03",
+      "contract": "ReferenceChange"
+    },
+    {
+      "from": "S07",
+      "to": "G03",
+      "contract": "SharingDirective"
+    },
+    {
+      "from": "S08",
+      "to": "G03",
+      "contract": "ExecutionObservation"
+    },
+    {
+      "from": "A01",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A05",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "A06",
+      "to": "M01",
+      "contract": "RawExtractionResult"
+    },
+    {
+      "from": "N03",
+      "to": "V03",
+      "contract": "LinkedRecord"
+    },
+    {
+      "from": "V01",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "V02",
+      "to": "V03",
+      "contract": "ValidationFinding"
+    },
+    {
+      "from": "I01",
+      "to": "I04",
+      "contract": "ProcessGraph"
+    },
+    {
+      "from": "I02",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "I03",
+      "to": "I04",
+      "contract": "ConceptCandidates"
+    },
+    {
+      "from": "E01",
+      "to": "G03",
+      "contract": "EntityIdentity"
+    },
+    {
+      "from": "T01",
+      "to": "G03",
+      "contract": "TermMapping"
+    },
+    {
+      "from": "T02",
+      "to": "I04",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "T02",
+      "to": "T03",
+      "contract": "OntologyRelease"
+    },
+    {
+      "from": "G01",
+      "to": "G03",
+      "contract": "PrivateListing"
+    },
+    {
+      "from": "G02",
+      "to": "G03",
+      "contract": "PrivateCapability"
+    },
+    {
+      "from": "G04",
+      "to": "T03",
+      "contract": "PolicyDecision"
+    },
+    {
+      "from": "G05",
+      "to": "T03",
+      "contract": "SharedEnvelope"
+    },
+    {
+      "from": "M07",
+      "to": "V04",
+      "contract": "ContextBundle"
+    }
+  ],
+  "external_outputs": [
+    {
+      "from": "M01",
+      "to": "N01",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "M01",
+      "to": "M07",
+      "contract": "EvidenceRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I01",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I03",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "I05",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V03",
+      "to": "M02",
+      "contract": "ValidatedMaterialRecord"
+    },
+    {
+      "from": "V04",
+      "to": "S03",
+      "contract": "ReviewTask"
+    },
+    {
+      "from": "I04",
+      "to": "I05",
+      "contract": "ClassifiedStream"
+    },
+    {
+      "from": "P02",
+      "to": "G01",
+      "contract": "MaterialPassport"
+    },
+    {
+      "from": "T03",
+      "to": "G02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O02",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O06",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "O09",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H00",
+      "contract": "RulePack"
+    },
+    {
+      "from": "T03",
+      "to": "H07",
+      "contract": "RulePack"
+    },
+    {
+      "from": "G03",
+      "to": "G04",
+      "contract": "PublicationRequest"
+    },
+    {
+      "from": "G03",
+      "to": "G05",
+      "contract": "PublicationRequest"
+    }
+  ],
+  "core_components": [
+    "P01",
+    "P02"
+  ],
+  "feedback_description": "A later lab result supersedes the prior passport and invalidates dependent evidence.",
+  "handoff_description": "The authorized passport is tested against a buyer limit before a variable exists.",
+  "execution": {
+    "mode": "subgraph",
+    "cycle_policy": "requires_explicit_loop_handler_if_cyclic",
+    "dry_run_supported": true,
+    "execute_requires_all_handlers": true
+  }
+}
