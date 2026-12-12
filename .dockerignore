@@ -16,3 +16,4 @@ local-data
 !.env.example
 logs
 evidence/screenshots
+frontend/dist

@@ -4,11 +4,11 @@
 
 ## ما الذي سيتم نشره؟
 
-- خدمة واحدة من Dockerfile في جذر المستودع: FastAPI + واجهة React المبنية مسبقاً.
+- خدمة واحدة من Dockerfile متعدد المراحل: بناء React باستخدام Node 22 ثم تشغيل FastAPI باستخدام Python 3.12.
 - مجلد AI Workflows إلزامي داخل المستودع:
   `ecoloop-workflows/ECOLOOP_AI_Workflows_v0.3/`
 - PostgreSQL مُدار من Railway لحفظ الحسابات والقرارات وسجل التشغيل.
-- بيانات Connection Ground اصطناعية ثابتة تضم 200 كيان.
+- بيانات Connection Ground اصطناعية تضم 3,450 كياناً: 2,000 مصنع و1,000 معمل و300 مقدم نقل ولوجستيات و150 مقدم خدمة صناعية إضافياً.
 
 ## 1. رفع المشروع إلى GitHub
 
@@ -63,7 +63,8 @@ Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه عل
 
 - `/api/v1/health` — يجب أن يعيد `200`.
 - `/api/docs` — توثيق API.
-- `/connection-ground` — خريطة الـ 200 كيان بعد تسجيل الدخول/حسب مسار الواجهة.
+- `/api/v1/connection-ground/cairo` — دليل القاهرة الاصطناعي المرقّم.
+- `/api/v1/connection-ground/matching-demo` — صفقة المطابقة الواحدة وملف التحقق ذي الأبعاد الثمانية.
 - `/api/v1/workflow-package/status` — يتطلب جلسة دخول ويجب أن يعرض `sealed_and_verified`.
 
 إذا لم يجد التطبيق حزمة الـ Workflows أو فشل التحقق من SHA-256، يمنع تشغيل الـ Workflows. يجب أن تبقى الحزمة في المسار المحدد ولا يعاد تسميتها.
@@ -74,7 +75,9 @@ Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه عل
 - ابدأ بنسخة واحدة (replica) من التطبيق؛ الـ background job runner الحالي داخل العملية نفسها وليس طابوراً موزعاً متعدد العمال.
 - لا تفعّل Horizontal Scaling قبل نقل الـ job queue إلى خدمة موزعة مثل Redis-backed worker، وإضافة locking/claim semantics مناسبة لـ PostgreSQL.
 - بيانات المصانع والكيانات في هذا الإصدار Synthetic Demo Data وليست بيانات حقيقية.
-- Neural model slots في حزمة Workflows ما زالت غير مربوطة بملفات أوزان مدرّبة؛ لا تعرضها على أنها inference models نشطة. الـ demo يستخدم المسارات الحتمية ومحرك التحسين المهيأ.
+- الواجهة الرئيسية بها تبويبان فقط: AI Architecture (استطلاع) وConnection Ground (عرض تفاعلي). Model Registry يظل Under Construction.
+- Neural model slots في حزمة Workflows ما زالت غير مربوطة بملفات أوزان مدرّبة؛ لا تعرضها على أنها inference models نشطة. الـ demo يستخدم X1/H02 SciPy MILP / HiGHS. H03 وH04 وH06 معرّفة في المعمارية لكنها لا تُشغّل في صفقة العرض الحالية.
+- بيانات المصانع والمعامل والناقلين والاختبارات والتصاريح والأسعار والإحداثيات التخطيطية كلها اصطناعية.
 - الـ Demo login accounts مشتركة داخل بيئة العرض. لا تستخدم هذا النمط لإطلاق خدمة عامة متعددة العملاء دون استبداله بنظام دعوات/إنشاء مستخدمين وإدارة كلمات مرور ومراجعة أمنية.
 - لا تنشر بيانات مصانع حقيقية على هذا الـ demo.
 
@@ -93,7 +96,7 @@ docker run --rm -p 8000:8000 \
 
 ## Troubleshooting
 
-- **Build fails:** راجع Docker build logs، خصوصاً تثبيت `requirements.txt`.
+- **Build fails:** راجع Docker build logs، خصوصاً تثبيت npm dependencies في مرحلة Node 22 ثم `requirements.txt` في مرحلة Python.
 - **Healthcheck fails:** تأكد أن الخدمة تستمع على `0.0.0.0:$PORT` وأن Healthcheck Path هو `/api/v1/health`.
 - **Database connection fails:** استخدم Railway reference variable `${{Postgres.DATABASE_URL}}` وتأكد أن قاعدة Postgres في نفس المشروع.
 - **Workflow package blocked:** تأكد من رفع المجلد كاملاً دون حذف أو تعديل الملفات المختومة.

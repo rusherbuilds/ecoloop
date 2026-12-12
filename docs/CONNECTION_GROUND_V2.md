@@ -1,3 +1,5 @@
+> **Historical baseline:** This V2 document describes the former 200-entity textile/network prototype. It is superseded for the product-facing Cairo Demo v1.0 by `CAIRO_DEMO_SCOPE_AR.md` and the `backend/cairo_demo.py` dataset/API.
+
 # ECOLOOP NEXUS V2 — Connection Ground Demo
 
 ## What was added

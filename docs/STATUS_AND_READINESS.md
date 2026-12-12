@@ -57,3 +57,14 @@ The runtime supports local Transformers, Sentence Transformers, Hugging Face hos
 - Master graph counts matched 94 nodes and 202 edges.
 - 5 automated tests passed, including an H02 integer allocation smoke test and validation of its OptimizationResult output contract.
 - ZIP archive integrity check passed.
+
+
+## Cairo showcase UI and data refresh (2026-12-12)
+
+- Two-tab React console implemented: AI Architecture (read-only) and Connection Ground.
+- Cairo synthetic data population: 3,450 entities (2,000 factories, 1,000 labs, 300 logistics providers, 150 support providers).
+- One transaction generated from the full synthetic population with six alternative assay/carrier routes; X1/H02 selects one route and returns eight evidence dimensions.
+- Model Registry remains under construction; neural model slots remain unbound.
+- Local API smoke test passed for login, architecture inventory, paginated Cairo directory, matching endpoint and legacy console redirect.
+- 15 focused Python tests passed. The complete test suite could not be collected in the current build environment because OR-Tools is not installed in that environment; it is pinned in `requirements.txt` and required by the Docker runtime.
+- React/TypeScript files passed TypeScript transpilation syntax checks. Full Vite build was not run locally because npm package installation timed out in the current environment; Dockerfile now performs a clean Node 22 `npm ci` and `npm run build` before packaging the Python runtime.

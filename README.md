@@ -1,38 +1,41 @@
-# ECOLOOP NEXUS
+# ECOLOOP NEXUS – Cairo Industrial Intelligence Demo
 
-Industrial connection-ground builder and network-wide decision-support demo.
+A focused two-tab industrial symbiosis demonstration.
 
-**Railway deployment:** see [`RAILWAY_DEPLOYMENT_AR.md`](RAILWAY_DEPLOYMENT_AR.md).  
-**Arabic getting started:** see [`START_HERE_AR.md`](START_HERE_AR.md).
+- **AI Architecture:** read-only branching exploration of the actual workflow package (36 workflows, 94 components, 202 dependencies, 175 contracts) and defined OR toolchain. Model Registry remains under construction and no model execution is exposed here.
+- **Connection Ground:** deterministic synthetic Cairo-region industrial population with 2,000 factories, 1,000 laboratories, 300 logistics providers and 150 supporting service entities (3,450 total). Entity records include production, materials, quality, supply/demand, capacity, commercial, logistics, environmental, compliance, reliability and evidence fields.
+- **Matching showcase:** one exchange transaction with six alternative logistics/assay routes. Candidate discovery scans the synthetic Cairo population; the existing X1/H02 SciPy MILP/HiGHS workflow selects one route and returns an eight-dimensional validation dossier.
 
-## Architecture
+## Run locally
 
-- FastAPI backend and prebuilt React/Three.js frontend.
-- Required, SHA-256-verified AI workflow package at:
-  `ecoloop-workflows/ECOLOOP_AI_Workflows_v0.3/`
-- Synthetic 200-entity industrial Connection Ground.
-- Hybrid AI architecture with unbound model slots explicitly disabled.
-- OR optimization adapters and evidence/traceability surfaces.
-
-## Important demo scope
-
-This repository is a synthetic demonstration. It does not contain trained ECOLOOP neural-network checkpoints or live ERP/MES/SCADA connectors. The demo's active path uses deterministic candidate discovery and the configured optimization engine. Do not present synthetic data or model placeholders as real industrial results.
-
-## Local run
+Requirements: Python 3.12, Node.js 22+, npm.
 
 ```bash
 python -m venv .venv
-# Activate the environment, then:
+# Activate the environment
 pip install -r requirements.txt
+cd frontend && npm ci && npm run build && cd ..
 python start.py --demo --host 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000`.
+Open `http://127.0.0.1:8000`. Demo account: `planner`; default local password: `ecoloop-demo`.
+
+On Windows, use `Run_ECOLOOP_Demo.cmd`.
+
+## APIs
+
+- `GET /api/v1/architecture` – actual workflow/component topology.
+- `GET /api/v1/connection-ground/cairo` – paginated synthetic network directory.
+- `GET /api/v1/connection-ground/cairo/entities/{entity_id}` – complete entity profile.
+- `GET /api/v1/connection-ground/ai-status` – workflow and model binding status.
+- `POST /api/v1/connection-ground/matching-demo` – one transaction, X1/H02 optimization and validation dossier.
 
 ## Deployment
 
-Railway detects the root `Dockerfile`. Use a Railway PostgreSQL service and set `DATABASE_URL` to the service reference variable. Set a unique `ECOLOOP_DEMO_PASSWORD` before first deployment. Railway's injected `PORT` is read by `start.py`.
+The Dockerfile builds the React frontend in a Node 22 stage and packages the result into the Python 3.12 runtime. Railway requires a PostgreSQL `DATABASE_URL` and a unique `ECOLOOP_DEMO_PASSWORD` of at least 16 characters. The public demo must remain isolated.
 
-## Workflow package dependency
+## Data integrity and claims
 
-The application refuses to start or execute workflow operations if the required package is missing, incomplete, or fails its manifest integrity check. Keep the package directory in the exact path above.
+All Cairo network records are deterministic synthetic data. Names, plant profiles, prices, capacities, laboratory results, permits, routes, emissions and accreditations are not real company records or verified measurements. Geographic zone positions are schematic. The showcased optimizer scans the synthetic network to construct a bounded set of feasible alternatives for one transaction; it does not solve every possible network route. Only X1/H02 is executed in this demo. H03, H04 and H06 are displayed as defined OR components but are not claimed to execute in this matching run.
+
+See `docs/CAIRO_DEMO_SCOPE_AR.md` for the detailed data schema and demo boundary.

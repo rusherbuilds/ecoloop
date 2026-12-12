@@ -617,7 +617,7 @@ def analyze_network(network: dict[str, Any], objective: str = "balanced") -> dic
                 "net_savings_egp": round(savings, 2),
                 "avoided_co2e_kg": round(output_t * c["avoided_kgco2e_t"], 2),
                 "technical_status": c["technical_status"], "technical_reason": c["technical_reason"],
-                "evidence_refs": ["synthetic-offer:" + c["offer_id"], "synthetic-demand:" + c["demand_id"], "synthetic-route:" + c["id"]],
+                "evidence_refs": c.get("evidence_refs") or ["synthetic-offer:" + c["offer_id"], "synthetic-demand:" + c["demand_id"], "synthetic-route:" + c["id"]],
                 "synthetic": True,
             })
     entity_by_id = {e["id"]: e for e in network["entities"]}

@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from datetime import timedelta
 from typing import Any, Literal
 from fastapi import FastAPI, HTTPException, Depends, Request, Response, UploadFile, File
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from sqlalchemy import insert, select, update, delete
@@ -249,6 +249,12 @@ def create_app(database_url=None, demo=False):
                     purpose=v["purpose"],
                     contract=v["contract"],
                     map=v["preferred_map"],
+                    views=v.get("views", []),
+                    architecture_pattern=v.get("architecture_pattern"),
+                    rationale=v.get("rationale"),
+                    inputs=v.get("inputs", []),
+                    outputs=v.get("outputs", []),
+                    dispatch=v.get("dispatch", {}),
                     status="active" if k in active else workflow.state(k),
                 )
                 for k, v in NODES.items()
@@ -413,6 +419,73 @@ def create_app(database_url=None, demo=False):
         payload = add_registered_entities(base, custom)
         payload.pop("candidate_paths", None)
         return payload
+
+    @app.get(prefix + "/connection-ground/cairo")
+    def cairo_connection_ground(page: int = 1, page_size: int = 50, category: str | None = None, sector: str | None = None, q: str | None = None, u=Depends(user)):
+        if not demo:
+            raise HTTPException(409, "Cairo synthetic network is available only in isolated demo mode")
+        from .cairo_demo import load_network
+        payload = load_network()
+        rows = payload["entities"]
+        if category:
+            rows = [x for x in rows if x.get("category") == category]
+        if sector:
+            rows = [x for x in rows if x.get("sector_id") == sector]
+        if q:
+            term = q.casefold()
+            rows = [x for x in rows if term in x.get("name", "").casefold() or term in x.get("id", "").casefold()]
+        page_size = max(1, min(page_size, 100))
+        page = max(1, page)
+        start = (page - 1) * page_size
+        return {"network_id": payload["network_id"], "summary": payload["summary"], "geography": payload["geography"], "sector_catalogue": payload["sector_catalogue"], "material_catalogue": payload["material_catalogue"], "total_filtered": len(rows), "page": page, "page_size": page_size, "entities": rows[start:start+page_size]}
+
+    @app.get(prefix + "/connection-ground/cairo/entities/{entity_id}")
+    def cairo_entity_detail(entity_id: str, u=Depends(user)):
+        if not demo:
+            raise HTTPException(409, "Cairo synthetic network is available only in isolated demo mode")
+        from .cairo_demo import load_network
+        payload = load_network()
+        entity = next((x for x in payload["entities"] if x["id"] == entity_id), None)
+        if not entity:
+            raise HTTPException(404, "Entity not found")
+        return entity
+
+    @app.post(prefix + "/connection-ground/matching-demo")
+    def cairo_matching_demo(q: NetworkAnalysis, u=Depends(user), c=Depends(tx)):
+        accounts.require(u, "planner", "engineer")
+        if not demo:
+            raise HTTPException(409, "Synthetic matching showcase is available only in isolated demo mode")
+        from .connection_ground import analyze_network
+        from .cairo_demo import load_network, build_showcase_network
+        cairo = load_network()
+        # Candidate discovery is drawn from the complete 3,450-entity Cairo population;
+        # the resulting bounded candidate set is solved by the existing X1/H02 workflow.
+        showcase_network = build_showcase_network(cairo)
+        result = analyze_network(showcase_network, q.objective)
+        result["demo_scope"] = {"network_id": cairo["network_id"], "full_network_entities": cairo["summary"]["entity_count"], "factories": cairo["summary"]["factory_count"], "laboratories": cairo["summary"]["laboratory_count"], "logistics_providers": cairo["summary"]["logistics_provider_count"], "optimization_scope": "candidate_set_discovered_from_full_cairo_population", "candidate_set_size": len(showcase_network.get("candidate_paths", [])), "showcase_transaction": showcase_network.get("showcase_transaction"), "note": "Candidate discovery scans the full synthetic Cairo population; the MILP solves the bounded feasible candidate set generated for this showcase, not every possible route or a production live network."}
+        matches = result.get("selected_matches", [])
+        best = matches[0] if matches else None
+        entity_by_id = {e["id"]: e for e in showcase_network.get("entities", [])}
+        selected_candidate = next((x for x in showcase_network.get("candidate_paths", []) if best and x["id"] == best["candidate_id"]), {})
+        source_entity = entity_by_id.get(best.get("source_id"), {}) if best else {}
+        buyer_entity = entity_by_id.get(best.get("buyer_id"), {}) if best else {}
+        lab_entity = entity_by_id.get(best.get("lab_id"), {}) if best else {}
+        carrier_entity = entity_by_id.get(best.get("carrier_id"), {}) if best else {}
+        source_offer = (source_entity.get("offers") or [{}])[0]
+        buyer_demand = (buyer_entity.get("demands") or [{}])[0]
+        quality = selected_candidate.get("source_quality", source_offer.get("quality", {}))
+        result["validation_dossier"] = {
+            "mathematical": {"status": "passed" if result.get("verification",{}).get("passed") else "failed", "method": "X1 workflow / H02 MILP (SciPy HiGHS)", "objective": q.objective, "candidate_count": result.get("summary",{}).get("candidate_count",0), "selected_route_count": result.get("summary",{}).get("selected_count",0), "solver_gap": result.get("solver",{}).get("relative_gap"), "independent_recheck": result.get("verification",{})},
+            "technical": {"status": "passed" if best and best.get("technical_status")=="pass" else "review", "material": best.get("material_label") if best else None, "quality_gate": best.get("technical_status") if best else "no_selected_match", "measured_synthetic_quality": quality, "required_specification": selected_candidate.get("demand_specification", buyer_demand), "laboratory": {"id": lab_entity.get("id"), "name": lab_entity.get("name"), "methods": lab_entity.get("laboratory",{}).get("methods"), "turnaround_hours": lab_entity.get("laboratory",{}).get("turnaround_hours"), "assay_status": "synthetic_assay_reference_pending_real_sample"}, "process_yield": best.get("yield_rate") if best else None},
+            "financial": {"status": "calculated_synthetic", "estimated_cost_egp": result.get("summary",{}).get("estimated_cost_egp",0), "virgin_substitution_value_egp": round(sum(x.get("virgin_substitution_value_egp",0) for x in matches),2), "net_savings_egp": result.get("summary",{}).get("net_savings_egp",0), "unit_costs_egp_t": {k:selected_candidate.get(k) for k in ("supplier_price_egp_t","transport_cost_egp_t","lab_cost_egp_t","prep_cost_egp_t","processing_cost_egp_t","storage_cost_egp_t")}},
+            "logistics": {"status": "calculated_synthetic", "selected_routes": [{"source":x.get("source_name"),"buyer":x.get("buyer_name"),"carrier":x.get("carrier_name"),"processor":x.get("processor_name"),"laboratory":x.get("lab_name"),"distance_km":x.get("distance_km"),"fleet_capacity_t_day":carrier_entity.get("logistics",{}).get("fleet_capacity_t_day"),"vehicle_types":carrier_entity.get("logistics",{}).get("vehicle_types"),"coverage_zones":carrier_entity.get("logistics",{}).get("coverage_zones"),"cost_egp_t_km":carrier_entity.get("logistics",{}).get("cost_egp_t_km"),"on_time_rate":carrier_entity.get("logistics",{}).get("on_time_rate"),"processing_decision":"Direct reuse; no processing step required because the synthetic quality gate passes.","storage_decision":"Direct dispatch; no intermediate warehouse selected for this showcase transaction."} for x in matches]},
+            "environmental": {"status": "estimated_synthetic", "recovered_material_t": result.get("summary",{}).get("recovered_t",0), "avoided_co2e_kg": result.get("summary",{}).get("avoided_co2e_kg",0), "baseline": "synthetic scenario factors; no measured plant baseline"},
+            "regulatory": {"status": "simulation_gate_only", "factory_permit_status": source_entity.get("legal_entity",{}).get("permit_status"), "environmental_permit_status": source_entity.get("compliance",{}).get("environmental_permit"), "carrier_license_status": carrier_entity.get("compliance",{}).get("operating_license"), "checks": ["material handling class", "simulated permit presence", "hazardous handling capability", "evidence freshness"], "notice": "No real permit, license or legal compliance verification is claimed."},
+            "risk_reliability": {"status": "screened_synthetic", "supplier_reliability": source_entity.get("reliability_score"), "buyer_reliability": buyer_entity.get("reliability_score"), "carrier_on_time_rate": carrier_entity.get("logistics",{}).get("on_time_rate"), "laboratory_repeatability": lab_entity.get("risk",{}).get("result_repeatability_score"), "supply_variability_cv": source_entity.get("risk",{}).get("supply_variability_cv"), "quality_variability_cv": source_entity.get("risk",{}).get("quality_variability_cv"), "factors": ["supply variability", "quality variation", "supplier continuity", "carrier reliability", "laboratory repeatability"]},
+            "evidence_traceability": {"status": "synthetic_evidence_linked", "references": sorted({ref for m in matches for ref in m.get("evidence_refs",[]) } | set(source_entity.get("evidence_refs",[])) | set(buyer_entity.get("evidence_refs",[])) | set(lab_entity.get("evidence_refs",[])) | set(carrier_entity.get("evidence_refs",[]))), "solver_scope_hash": result.get("solver",{}).get("scope_hash"), "workflow_trace": result.get("pipeline_trace",[])},
+        }
+        db.log(c, u, "cairo-matching-showcase", cairo["network_id"], {"objective": q.objective, "candidate_count": result.get("summary",{}).get("candidate_count"), "selected_count": result.get("summary",{}).get("selected_count"), "solver": result.get("solver",{}).get("component")})
+        return result
 
     @app.get(prefix + "/connection-ground/ai-status")
     def connection_ground_ai_status(u=Depends(user)):
@@ -847,12 +920,7 @@ def create_app(database_url=None, demo=False):
 
     @app.get("/connection-ground", include_in_schema=False)
     def connection_ground_console():
-        if not demo:
-            raise HTTPException(404, "Connection Ground demo is available only in isolated demo mode")
-        page = public / "connection-ground.html"
-        if not page.is_file():
-            raise HTTPException(404, "Connection Ground console is not packaged")
-        return FileResponse(page)
+        return RedirectResponse(url="/", status_code=307)
 
     if public.is_dir():
         app.mount("/", StaticFiles(directory=public, html=True), name="console")

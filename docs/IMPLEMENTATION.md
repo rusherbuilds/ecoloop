@@ -58,3 +58,14 @@ All ten model slots start unbound. I06 has a functioning optional local seasonal
 - Synthetic witnesses exercise all 69 deterministic handlers. Several require vetted site-specific mappings, receipts, permissions or service callbacks. The component matrix and tests identify their executable entry points. A production rollout still needs input rights, counterparty identity, production capacity agreements and acceptance testing.
 - The API queue is intended for a local modular monolith. The release has no industrial-scale throughput certification, distributed scheduler or live equipment control. The local signing key resides in the database.
 - The Windows launcher and Docker configuration are provided. The recorded execution and browser tests ran on Linux.
+
+
+## Cairo industrial demo v1.0 (2026-12-12)
+
+The product-facing React console is narrowed to exactly two tabs: read-only AI Architecture and interactive Connection Ground. AI Architecture reads the actual master graph and workflow index. It exposes 36 workflow maps, 94 components, 202 directed dependencies, 175 contracts, the H00-H10 OR decision pipeline, and the four configured solver engines H02/H03/H04/H06. The Model Registry is explicitly marked under construction; model activation and inference are not exposed.
+
+Connection Ground now reads `demo/cairo_industrial_network.json`, a deterministic synthetic population of 3,450 entities: 2,000 manufacturers, 1,000 industrial laboratories, 300 logistics providers, and 150 processors/recyclers/warehouses/waste-management/treatment/trading providers. The dataset covers the ten previously selected sectors and includes factory production, resource, material offer/demand, quality, commercial, storage, environmental, compliance and risk fields; laboratory methods/capacity/turnaround/accreditation profiles; and logistics fleets, routes, service modes, costs, coverage, reliability and emissions.
+
+The single matching showcase discovers six alternative assay/carrier routes for one supplier-to-buyer material exchange from the complete synthetic population. The existing X1/H02 workflow selects exactly one route and independently rechecks its constraints. The UI presents mathematical, technical, financial, logistics, environmental, regulatory, risk/reliability and evidence/traceability dossier sections. The selected showcase route is direct reuse; no intermediate processing or storage is selected because its synthetic technical gates pass.
+
+All Cairo entities, measurements, permits, prices, route data, emissions and accreditation records are synthetic. Geographic positions are schematic. The optimizer solves the bounded candidate set for the one showcase transaction, not every possible route in the entire 3,450-entity network.
