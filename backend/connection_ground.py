@@ -653,13 +653,23 @@ def analyze_network(network: dict[str, Any], objective: str = "balanced") -> dic
     savings_total = sum(x["net_savings_egp"] for x in selected)
     cost_total = sum(x["estimated_cost_egp"] for x in selected)
     avoided = sum(x["avoided_co2e_kg"] for x in selected)
+    total_candidate_paths = len(network.get("candidate_paths", []))
+    technical_pass_count = sum(1 for c in candidates if c.get("technical_status") == "pass")
+    technical_hold_count = sum(1 for c in candidates if c.get("technical_status") == "hold")
+    deal_snapshot = network.get("showcase_transaction", {})
+    network_summary = network.get("summary", {})
+    full_network_entities = int(network_summary.get("manufacturer_count", 0)) + int(network_summary.get("service_provider_count", 0))
+    offer_refs = sorted({str(c.get("offer_id")) for c in network.get("candidate_paths", []) if c.get("offer_id")})
+    demand_refs = sorted({str(c.get("demand_id")) for c in network.get("candidate_paths", []) if c.get("demand_id")})
     trace = [
-        {"stage": "G9", "name": "Industrial network snapshot", "status": "completed", "detail": f"{len(network['entities'])} entities / {len(network['connections'])} connections"},
-        {"stage": "O03-FALLBACK", "name": "Opportunity retrieval", "status": "completed", "detail": f"Deterministic material ontology fallback generated {len(candidates)} candidate pathways; neural retrieval slots remain unbound."},
-        {"stage": "O06", "name": "Technical feasibility gate", "status": "completed", "detail": "Material code, quality threshold and processing pathway checks applied to synthetic profiles."},
-        {"stage": "O10-O11", "name": "Multi-party route assembly", "status": "completed", "detail": "Processor, carrier, laboratory and warehouse alternatives attached where required."},
-        {"stage": "X1/H02", "name": "Network-wide MILP optimization", "status": solved.get("status", "unknown"), "detail": "Executed through the existing ECOLOOP workflow runtime and H02 SciPy/HiGHS adapter.", "solver_hash": solved.get("scope_hash")},
-        {"stage": "H07-CHECK", "name": "Independent feasibility recheck", "status": "passed" if all(checks) else "failed", "detail": f"{len(checks)} arithmetic and capacity checks evaluated."},
+        {"stage": "CD-00", "name": "Candidate deal intake", "status": "completed", "detail": f"One representative supplier-to-buyer deal was identified from a synthetic {full_network_entities}-entity industrial network. The deal references {len(offer_refs)} material offer and {len(demand_refs)} demand record, with {total_candidate_paths} feasible service-route alternatives prepared.", "network_entities_scanned": full_network_entities, "offer_refs": offer_refs, "demand_refs": demand_refs, "candidate_deal": deal_snapshot, "route_alternatives": total_candidate_paths},
+        {"stage": "G9", "name": "Industrial network snapshot", "status": "completed", "detail": f"The selected deal scope contains {len(network['entities'])} participating entity profiles and {total_candidate_paths} candidate service routes; source population: {full_network_entities} synthetic entities."},
+        {"stage": "O03-FALLBACK", "name": "Opportunity retrieval", "status": "completed", "detail": f"Deterministic material ontology fallback generated {total_candidate_paths} candidate pathways; {len(candidates)} passed the initial economic and technical admission filter; neural retrieval slots remain unbound."},
+        {"stage": "O06", "name": "Technical feasibility gate", "status": "completed", "detail": f"Material identity, quality thresholds and processing pathways checked. {technical_pass_count} candidates passed and {technical_hold_count} remain conditional/hold.", "passed": technical_pass_count, "hold": technical_hold_count},
+        {"stage": "O10-O11", "name": "Multi-party route assembly", "status": "completed", "detail": "Processor, carrier, laboratory and warehouse alternatives attached where required.", "with_processor": sum(1 for c in candidates if c.get("processor_id")), "with_laboratory": sum(1 for c in candidates if c.get("lab_id")), "with_warehouse": sum(1 for c in candidates if c.get("warehouse_id")), "with_carrier": sum(1 for c in candidates if c.get("carrier_id"))},
+        {"stage": "H01", "name": "MILP model construction", "status": "completed", "detail": f"Built a mixed-integer linear model with {len(model['variables'])} decision variables and {len(model['rows'])} constraints across {len(candidates)} qualified candidate pathways.", "decision_variables": len(model["variables"]), "constraints": len(model["rows"]), "candidate_refs": len(model["candidate_refs"]), "objective": objective},
+        {"stage": "X1/H02", "name": "Network-wide MILP optimization", "status": solved.get("status", "unknown"), "detail": "Executed through the existing ECOLOOP workflow runtime and H02 SciPy/HiGHS adapter.", "solver_hash": solved.get("scope_hash"), "objective_value": solved.get("objective"), "best_bound": solved.get("best_bound"), "relative_gap": solved.get("relative_gap"), "solve_seconds": solved.get("solve_seconds")},
+        {"stage": "H07-CHECK", "name": "Independent feasibility recheck", "status": "passed" if all(checks) else "failed", "detail": f"{len(checks)} arithmetic and shared-capacity checks evaluated.", "checks_count": len(checks), "failed_checks": checks.count(False)},
     ]
     return {
         "status": solved.get("status", "unknown") if all(checks) else "verification_failed",
@@ -683,6 +693,19 @@ def analyze_network(network: dict[str, Any], objective: str = "balanced") -> dic
         "selected_matches": sorted(selected, key=lambda x: x["net_savings_egp"], reverse=True),
         "verification": {"passed": all(checks), "checks_count": len(checks), "failed_checks": checks.count(False)},
         "pipeline_trace": trace,
+        "candidate_lifecycle": {
+            "candidate_deal_count": 1 if deal_snapshot else 0,
+            "network_entities_scanned": full_network_entities,
+            "offer_ref_count": len(offer_refs),
+            "demand_ref_count": len(demand_refs),
+            "route_alternatives": total_candidate_paths,
+            "qualified_candidate_count": len(candidates),
+            "technical_pass_count": technical_pass_count,
+            "technical_hold_count": technical_hold_count,
+            "excluded_before_optimization": max(0, total_candidate_paths - len(candidates)),
+            "candidate_deal": deal_snapshot,
+            "model": {"decision_variables": len(model["variables"]), "constraints": len(model["rows"]), "candidate_refs": len(model["candidate_refs"]), "objective": objective},
+        },
         "ai_mode": {
             "orchestration": "connected_to_existing_workflow_runtime",
             "candidate_retrieval": "deterministic_fallback",

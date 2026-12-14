@@ -6,6 +6,7 @@ const marks: Record<string, string> = {
   factory: "M3 20V10l6 4V8l6 4V4h4l2 16z M7 17h1m3 0h1m3 0h1",
   file: "M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7m-7 4h5",
   flow: "M3 6h5v5H3z M16 14h5v5h-5z M8 8h5v8h3",
+  workflow: "M4 4h6v6H4z M14 14h6v6h-6z M10 7h4m-2-2 2 2-2 2 M7 10v7h7",
   layers: "M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5",
   chart: "M3 3v18h18 M6 16l4-5 4 2 6-8",
   check: "M3 12l5 5L21 5",
@@ -19,6 +20,7 @@ const marks: Record<string, string> = {
   close: "M5 5l14 14M19 5L5 19",
   leaf: "M20 4C8 3 2 8 5 15c3 6 14 5 15-11z M5 20l10-11",
   truck: "M2 7h12v10H2z M14 11h4l4 4v2h-8z M5 19h2m9 0h2",
+  crosshair: "M12 2v5m0 10v5M2 12h5m10 0h5 M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z",
 };
 export function Icon({ name, size = 17 }: { name: string; size?: number }) {
   return (
@@ -55,6 +57,7 @@ export function Logo() {
 export function Pill({ v }: { v: string }) {
   let good = [
     "pass",
+    "passed",
     "optimal",
     "feasible",
     "handler",

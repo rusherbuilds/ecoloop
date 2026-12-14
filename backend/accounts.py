@@ -10,10 +10,10 @@ def token_hash(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def login(conn, name, raw):
+def create_session(conn, name):
     user = d.row(conn, select(d.users).where(d.users.c.id == name))
-    if not user or not d.login_ok(user["password"], raw):
-        raise HTTPException(401, "Invalid credentials")
+    if not user:
+        raise HTTPException(404, "Account unavailable")
     token = secrets.token_urlsafe(32)
     csrf = secrets.token_urlsafe(24)
     conn.execute(
@@ -26,6 +26,13 @@ def login(conn, name, raw):
     )
     d.log(conn, user, "sign-in", name)
     return token, csrf, {k: user[k] for k in ("id", "role", "owner")}
+
+
+def login(conn, name, raw):
+    user = d.row(conn, select(d.users).where(d.users.c.id == name))
+    if not user or not d.login_ok(user["password"], raw):
+        raise HTTPException(401, "Invalid credentials")
+    return create_session(conn, name)
 
 
 def current(conn, request):

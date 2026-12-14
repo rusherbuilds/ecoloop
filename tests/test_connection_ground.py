@@ -1,9 +1,14 @@
+import os
+import secrets
 import unittest
+from unittest.mock import patch
+os.environ["ECOLOOP_TEST_ALLOW_DEMO_LOGIN"] = "1"
 
 from fastapi.testclient import TestClient
 
 from backend.app import create_app
 from backend.connection_ground import load_demo_network, analyze_network
+from backend.fixtures import DEMO_PASSWORD
 
 
 class ConnectionGroundDatasetTests(unittest.TestCase):
@@ -28,12 +33,56 @@ class ConnectionGroundDatasetTests(unittest.TestCase):
 
 
 class ConnectionGroundApiTests(unittest.TestCase):
+    def test_guest_demo_access_is_credentialless_and_registration_is_blocked(self):
+        app = create_app("sqlite:///:memory:", demo=True)
+        with TestClient(app) as client:
+            session = client.post("/api/v1/auth/demo-session")
+            self.assertEqual(session.status_code, 200, session.text)
+            self.assertEqual(session.json()["user"]["role"], "viewer")
+            headers = {"X-CSRF-Token": session.json()["csrf"]}
+            self.assertEqual(client.get("/api/v1/architecture").status_code, 200)
+            self.assertEqual(client.get("/api/v1/connection-ground/cairo").status_code, 200)
+            map_projection = client.get("/api/v1/connection-ground/cairo/map")
+            self.assertEqual(map_projection.status_code, 200, map_projection.text)
+            map_payload = map_projection.json()
+            self.assertEqual(map_payload["marker_count"], 3450)
+            self.assertEqual(len(map_payload["markers"]), 3450)
+            self.assertTrue(all(m["synthetic"] for m in map_payload["markers"]))
+            self.assertIn("latitude", map_payload["markers"][0])
+            matching = client.post(
+                "/api/v1/connection-ground/matching-demo",
+                headers=headers,
+                json={"objective": "balanced"},
+            )
+            self.assertEqual(matching.status_code, 200, matching.text)
+            match_payload = matching.json()
+            self.assertIn("candidate_lifecycle", match_payload)
+            self.assertEqual(match_payload["candidate_lifecycle"]["candidate_deal_count"], 1)
+            self.assertGreater(match_payload["candidate_lifecycle"]["route_alternatives"], 0)
+            self.assertIn("CD-00", [x["stage"] for x in match_payload["pipeline_trace"]])
+            self.assertIn("H01", [x["stage"] for x in match_payload["pipeline_trace"]])
+            registration = client.post(
+                "/api/v1/connection-ground/entities",
+                headers=headers,
+                json={
+                    "name": "Must Not Register",
+                    "sector": "textiles",
+                    "capabilities": ["manufacturing"],
+                },
+            )
+            self.assertEqual(registration.status_code, 403)
+            with patch.dict(os.environ, {"ECOLOOP_TEST_ALLOW_DEMO_LOGIN": "0"}):
+                self.assertEqual(client.post(
+                    "/api/v1/auth/login",
+                    json={"username": "planner", "password": secrets.token_urlsafe(24)},
+                ).status_code, 404)
+
     def test_unified_registration_is_private_and_capability_based(self):
         app = create_app("sqlite:///:memory:", demo=True)
         with TestClient(app) as client:
             login = client.post(
                 "/api/v1/auth/login",
-                json={"username": "planner", "password": "ecoloop-demo"},
+                json={"username": "planner", "password": DEMO_PASSWORD},
             )
             self.assertEqual(login.status_code, 200)
             csrf = login.json()["csrf"]
@@ -66,7 +115,7 @@ class ConnectionGroundApiTests(unittest.TestCase):
         with TestClient(app) as client:
             login = client.post(
                 "/api/v1/auth/login",
-                json={"username": "planner", "password": "ecoloop-demo"},
+                json={"username": "planner", "password": DEMO_PASSWORD},
             )
             headers = {"X-CSRF-Token": login.json()["csrf"]}
             package.rename(moved)
@@ -89,7 +138,7 @@ class ConnectionGroundApiTests(unittest.TestCase):
         with TestClient(app) as client:
             login = client.post(
                 "/api/v1/auth/login",
-                json={"username": "planner", "password": "ecoloop-demo"},
+                json={"username": "planner", "password": DEMO_PASSWORD},
             )
             headers = {"X-CSRF-Token": login.json()["csrf"]}
             response = client.post(

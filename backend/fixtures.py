@@ -1,5 +1,5 @@
 import json
-import os
+import secrets
 from .catalog import ROOT
 from . import storage as db
 from sqlalchemy import insert, select
@@ -26,8 +26,11 @@ DEMO_ACCOUNTS = {
     "approver": ("exchange", "approver"),
     "viewer": ("exchange", "viewer"),
     "engineer": ("nile", "engineer"),
+    "demo-guest": ("exchange", "viewer"),
 }
-DEMO_PASSWORD = os.environ.get("ECOLOOP_DEMO_PASSWORD", "ecoloop-demo")
+# Password hashes for seeded demo accounts are intentionally non-recoverable.
+# The public showcase uses a server-issued, read-only guest session instead.
+DEMO_PASSWORD = secrets.token_urlsafe(48)
 
 
 def seed(conn, demo=False):
@@ -43,6 +46,15 @@ def seed(conn, demo=False):
         if demo != established_demo:
             raise ValueError(
                 "Use separate data directories for demo and operational installations"
+            )
+        if demo and not conn.scalar(
+            select(db.users.c.id).where(db.users.c.id == "demo-guest")
+        ):
+            conn.execute(
+                insert(db.users).values(
+                    id="demo-guest", owner="exchange", role="viewer",
+                    password=db.password(secrets.token_urlsafe(48)),
+                )
             )
         return
     if not demo:

@@ -1,0 +1,386 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #e3f6ff;
+  background: #07111e;
+  font:
+    15px Tahoma,
+    Arial,
+    sans-serif;
+  color-scheme: dark;
+  --line: #213c51;
+  --ice: #57efe3;
+}
+#root,
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+main {
+  min-height: 0;
+  animation: enter 0.28s ease-out;
+}
+header,
+section,
+nav,
+footer,
+.tools,
+.legend,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+section,
+footer {
+  padding: 14px 2.3%;
+  border-bottom: 1px solid var(--line);
+  background: #091624;
+}
+header {
+  justify-content: space-between;
+  background: #050e19;
+}
+header strong {
+  letter-spacing: 2px;
+  font: 800 18px Arial;
+}
+em,
+i,
+.live,
+h3 {
+  font-style: normal;
+  color: var(--ice);
+}
+i {
+  font-size: 26px;
+  vertical-align: middle;
+}
+.live,
+small,
+footer {
+  font-size: 13px;
+}
+small,
+footer {
+  color: #99b6c9;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+button,
+select {
+  background: #0d2031;
+  color: #cce2ee;
+  border: 1px solid #294458;
+  font: inherit;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.18s;
+}
+button:hover,
+select:hover,
+.active {
+  color: var(--ice);
+  border-color: #34b8be;
+  background: #10303d;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+nav button {
+  background: transparent;
+  border-color: transparent;
+}
+section {
+  flex-wrap: wrap;
+}
+section > div {
+  margin-left: auto;
+}
+h2,
+h3 {
+  margin: 4px 0 7px;
+  font-size: 19px;
+}
+h3 {
+  font-size: 16px;
+  margin-top: 20px;
+}
+.stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.graph {
+  background:
+    radial-gradient(#1c3346 1px, transparent 1.5px) 0 0/22px 22px,
+    radial-gradient(ellipse at center, #0b2030, transparent 78%);
+  cursor: grab;
+  touch-action: none;
+}
+.world {
+  transform-origin: 0 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.lane {
+  position: absolute;
+  background: #17314966;
+  border: 2px solid #256477;
+  padding: 16px;
+  font-size: 22px;
+}
+.world svg {
+  position: relative;
+}
+.node {
+  position: absolute;
+  background: linear-gradient(115deg, #12283d, #0a192a);
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 4px solid;
+  box-shadow: 0 8px 18px #02091188;
+}
+.node b {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+}
+.node strong {
+  font-size: 18px;
+}
+.node:hover {
+  background: #163747;
+  box-shadow: 0 0 25px #00f2ff24;
+}
+.tools,
+.legend,
+.canvas label {
+  position: absolute;
+  left: 22px;
+  padding: 7px 12px;
+  background: #061320ed;
+  border: 1px solid #274356;
+  border-radius: 8px;
+  bottom: 18px;
+}
+.tools button {
+  padding: 7px 12px;
+}
+.legend {
+  bottom: auto;
+  top: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 18px;
+  pointer-events: none;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+.canvas label {
+  bottom: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+aside {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  bottom: 12px;
+  width: min(355px, 94%);
+  background: #091726fa;
+  border: 1px solid #36526b;
+  border-radius: 10px;
+  padding: 20px;
+  overflow: auto;
+  cursor: auto;
+  animation: enter 0.22s;
+  box-shadow: 0 12px 36px #0006;
+  line-height: 1.8;
+}
+aside > button:first-child {
+  float: left;
+  padding: 2px 9px;
+}
+aside p {
+  color: #b6cfde;
+  font-size: 14px;
+}
+aside h2 {
+  margin-top: 14px;
+}
+.link {
+  width: 100%;
+  margin: 4px 0;
+  text-align: right;
+  font-size: 14px;
+}
+.link small {
+  display: block;
+}
+.run {
+  background: #51ead7;
+  color: #051422;
+  font-weight: bold;
+}
+.chips {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 15px 0;
+}
+.chips button {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+summary {
+  cursor: pointer;
+  color: #d5ebff;
+}
+summary:hover,
+details[open] summary {
+  color: #ffca71;
+}
+footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+}
+footer span {
+  color: var(--ice);
+  white-space: nowrap;
+}
+center,
+.ai-loading {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+  background: #071828;
+}
+.ai-loading svg {
+  width: 42px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+}
+@media (max-width: 900px) {
+  .live,
+  footer span,
+  .tools small,
+  header strong small {
+    display: none;
+  }
+  header,
+  nav,
+  section {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  button,
+  select,
+  nav button {
+    padding: 7px;
+    font-size: 12px;
+    max-width: 95vw;
+  }
+  header strong,
+  h2 {
+    font-size: 15px;
+  }
+  .legend {
+    gap: 6px;
+    left: 4px;
+    right: 4px;
+    top: 4px;
+  }
+  .tools {
+    left: 4px;
+    gap: 4px;
+  }
+  footer {
+    font-size: 11px;
+  }
+}
+.places {
+  position: absolute;
+  left: 22px;
+  top: 68px;
+  display: flex;
+  gap: 8px;
+}
+.places select {
+  width: 162px;
+  background: #071724eb;
+  font-size: 14px;
+  border-color: #456278;
+}
+@media (max-width: 900px) {
+  .places {
+    left: 6px;
+    top: 78px;
+  }
+  .places select {
+    width: 138px;
+    font-size: 12px;
+  }
+}
+.routeStop {
+  position: absolute;
+  transform: translate(-50%, -135%);
+  font: 600 12px monospace;
+  color: #ffeb9a;
+  background: #121a24f5;
+  padding: 3px 6px;
+  border-radius: 3px;
+  border: 1px solid #e9b85a;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px #0009;
+  transition: background 0.15s;
+}
+.routeStop::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fff9bf;
+  box-shadow:
+    0 0 0 3px #ffdb5570,
+    0 0 12px #fff179;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .routeStop::after {
+    animation: signal 2s ease-in-out infinite alternate;
+  }
+}
+@keyframes signal {
+  to {
+    box-shadow:
+      0 0 0 6px #edbe4122,
+      0 0 14px 3px #ffd95b;
+  }
+}

@@ -1,6 +1,6 @@
 # نشر ECOLOOP NEXUS على GitHub وRailway
 
-هذه الحزمة معدّة كـ **Demo deployment** ببيانات صناعية اصطناعية. لا تستخدمها لتخزين بيانات مصانع حقيقية أو بيانات حساسة قبل تنفيذ مراجعة أمنية وتشغيلية منفصلة.
+هذه الحزمة معدّة كـ **Demo deployment** ببيانات صناعية اصطناعية. لا تستخدمها لتخزين بيانات مصانع حقيقية أو بيانات حساسة قبل تنفيذ مراجعة أمنية وتشغيلية منفصلة. لا تتضمن الحزمة أي بيانات دخول؛ وضع العرض يصدر جلسة Guest محدودة تلقائياً.
 
 ## ما الذي سيتم نشره؟
 
@@ -34,13 +34,12 @@
 |---|---|
 | `ECOLOOP_DEMO_MODE` | `1` |
 | `ECOLOOP_ISOLATED_DEMO` | `1` |
-| `ECOLOOP_DEMO_PASSWORD` | كلمة مرور عشوائية خاصة بك، 16 حرفاً على الأقل |
 | `ECOLOOP_SECURE_COOKIE` | `1` |
 | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
 
 إذا سميت قاعدة البيانات اسماً آخر، استبدل `Postgres` باسم الخدمة الفعلي في صيغة Railway Reference Variable.
 
-**مهم:** لا تستخدم كلمة المرور الافتراضية `ecoloop-demo` على Railway. التطبيق يرفض بدء الـ public demo إذا لم يتم تعيين `ECOLOOP_DEMO_PASSWORD` قوي. ضع المتغير قبل أول تشغيل حتى تُنشأ حسابات العرض بكلمة المرور الصحيحة.
+**مهم:** لا توجد بيانات دخول مشتركة أو كلمة مرور افتراضية داخل الحزمة. في وضع Demo يصدر الخادم جلسة Guest محدودة تلقائياً، ولا يسمح هذا الدور بتسجيل كيانات أو تعديل ملفاتها. استخدم حسابات تشغيل منفصلة خارج وضع Demo لأي استخدام تشغيلي.
 
 Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه على `0.0.0.0`. لا تضف قيمة ثابتة لـ PORT إلا إذا كان لديك سبب محدد.
 
@@ -51,11 +50,8 @@ Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه عل
 - Healthcheck Timeout: 300 seconds
 - Generate Domain من Networking.
 
-بعد نجاح النشر، افتح الدومين ثم سجّل الدخول:
-- Username: `planner`
-- Password: القيمة التي وضعتها في `ECOLOOP_DEMO_PASSWORD`.
+بعد نجاح النشر، افتح الدومين. ستبدأ جلسة العرض تلقائياً دون إدخال بيانات دخول.
 
-حسابات العرض الأخرى تشترك في كلمة المرور نفسها، وتختلف صلاحياتها.
 
 ## 5. التحقق بعد النشر
 
@@ -65,7 +61,8 @@ Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه عل
 - `/api/docs` — توثيق API.
 - `/api/v1/connection-ground/cairo` — دليل القاهرة الاصطناعي المرقّم.
 - `/api/v1/connection-ground/matching-demo` — صفقة المطابقة الواحدة وملف التحقق ذي الأبعاد الثمانية.
-- `/api/v1/workflow-package/status` — يتطلب جلسة دخول ويجب أن يعرض `sealed_and_verified`.
+- `/api/v1/architecture` — يجب أن يعرض فهرس المعمارية وخريطة الـ workflows.
+- `/api/v1/connection-ground/ai-status` — يعرض حالة الـ workflows والـ Model Registry.
 
 إذا لم يجد التطبيق حزمة الـ Workflows أو فشل التحقق من SHA-256، يمنع تشغيل الـ Workflows. يجب أن تبقى الحزمة في المسار المحدد ولا يعاد تسميتها.
 
@@ -75,10 +72,10 @@ Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه عل
 - ابدأ بنسخة واحدة (replica) من التطبيق؛ الـ background job runner الحالي داخل العملية نفسها وليس طابوراً موزعاً متعدد العمال.
 - لا تفعّل Horizontal Scaling قبل نقل الـ job queue إلى خدمة موزعة مثل Redis-backed worker، وإضافة locking/claim semantics مناسبة لـ PostgreSQL.
 - بيانات المصانع والكيانات في هذا الإصدار Synthetic Demo Data وليست بيانات حقيقية.
-- الواجهة الرئيسية بها تبويبان فقط: AI Architecture (استطلاع) وConnection Ground (عرض تفاعلي). Model Registry يظل Under Construction.
+- واجهة v1.5 بها صفحتان فقط: AI Architecture (استطلاع لكل العقد الـ94 والروابط الـ202)، وConnection Ground (مدينة القاهرة ثلاثية الأبعاد). واجهة Matching Lifecycle غير معروضة في هذا الإصدار، مع بقاء Backend المطابقة كما هو. Model Registry يظل Under Construction.
 - Neural model slots في حزمة Workflows ما زالت غير مربوطة بملفات أوزان مدرّبة؛ لا تعرضها على أنها inference models نشطة. الـ demo يستخدم X1/H02 SciPy MILP / HiGHS. H03 وH04 وH06 معرّفة في المعمارية لكنها لا تُشغّل في صفقة العرض الحالية.
 - بيانات المصانع والمعامل والناقلين والاختبارات والتصاريح والأسعار والإحداثيات التخطيطية كلها اصطناعية.
-- الـ Demo login accounts مشتركة داخل بيئة العرض. لا تستخدم هذا النمط لإطلاق خدمة عامة متعددة العملاء دون استبداله بنظام دعوات/إنشاء مستخدمين وإدارة كلمات مرور ومراجعة أمنية.
+- وضع العرض يستخدم Guest session محدوداً للقراءة وتشغيل Matching showcase فقط. التسجيل وإدارة الحسابات التشغيلية ما زالا خارج نطاق هذه النسخة.
 - لا تنشر بيانات مصانع حقيقية على هذا الـ demo.
 
 ## 7. تشغيل محلي عبر Docker
@@ -86,7 +83,6 @@ Railway يحقن `PORT` تلقائياً، و`start.py` يستمع عليه عل
 ```bash
 docker build -t ecoloop-nexus .
 docker run --rm -p 8000:8000 \
-  -e ECOLOOP_DEMO_PASSWORD='replace-with-a-long-local-secret' \
   -e ECOLOOP_DEMO_MODE=1 \
   -e ECOLOOP_ISOLATED_DEMO=1 \
   ecoloop-nexus
@@ -100,7 +96,7 @@ docker run --rm -p 8000:8000 \
 - **Healthcheck fails:** تأكد أن الخدمة تستمع على `0.0.0.0:$PORT` وأن Healthcheck Path هو `/api/v1/health`.
 - **Database connection fails:** استخدم Railway reference variable `${{Postgres.DATABASE_URL}}` وتأكد أن قاعدة Postgres في نفس المشروع.
 - **Workflow package blocked:** تأكد من رفع المجلد كاملاً دون حذف أو تعديل الملفات المختومة.
-- **Login fails:** استخدم كلمة المرور التي كانت مضبوطة قبل أول Seed. تغيير المتغير بعد إنشاء قاعدة البيانات لا يغير كلمات مرور الحسابات الموجودة تلقائياً؛ في بيئة Demo جديدة أنشئ قاعدة بيانات جديدة أو نفّذ إجراء تدوير كلمات مرور مراجعاً.
+- **Guest session fails:** تأكد من تشغيل التطبيق مع `ECOLOOP_DEMO_MODE=1` وأن قاعدة البيانات قابلة للكتابة حتى يتم إنشاء جلسة العرض.
 
 ## Official Railway references
 

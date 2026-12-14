@@ -1,4 +1,5 @@
 import io, json, os, tempfile, threading, unittest, uuid
+os.environ["ECOLOOP_TEST_ALLOW_DEMO_LOGIN"] = "1"
 from pathlib import Path
 from sqlalchemy import create_engine, select, update, text
 from sqlalchemy.engine import make_url
@@ -8,7 +9,7 @@ from pypdf import PdfWriter
 from backend.app import create_app
 from backend import storage as db
 from backend.catalog import INDEX, VALIDATOR
-from backend.fixtures import DATA
+from backend.fixtures import DATA, DEMO_PASSWORD
 from backend.workflow import describe, implementations, sample_batch
 from backend.solver_examples import example, invoke
 from backend.dispatch import schedule, route
@@ -52,7 +53,7 @@ class ProductTests(unittest.TestCase):
     def login(self, actor, client=None):
         client = client or self.client
         r = client.post(
-            BASE + "/auth/login", json={"username": actor, "password": "ecoloop-demo"}
+            BASE + "/auth/login", json={"username": actor, "password": DEMO_PASSWORD}
         )
         self.assertEqual(r.status_code, 200, r.text)
         client.headers.update({"X-CSRF-Token": r.json()["csrf"]})

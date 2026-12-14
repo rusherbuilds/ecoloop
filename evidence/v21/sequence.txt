@@ -1,0 +1,38 @@
+Branch | Nodes | Edges | Steps | Returns | Format
+I0 | 12 | 14 | 10 |  | standard
+I1 | 11 | 11 | 6 |  | standard
+I2 | 6 | 6 | 5 |  | standard
+I3 | 8 | 9 | 7 |  | standard
+I4 | 7 | 11 | 4 |  | wide
+I5 | 9 | 10 | 5 |  | wide
+I6 | 8 | 10 | 4 |  | wide
+I7 | 9 | 14 | 7 | L07→M05 | standard
+G0 | 12 | 17 | 7 |  | standard
+G1 | 8 | 10 | 5 |  | wide
+G2 | 7 | 7 | 4 |  | standard
+G3 | 7 | 9 | 5 |  | standard
+G4 | 8 | 9 | 6 |  | standard
+G5 | 9 | 10 | 7 |  | standard
+G6 | 8 | 10 | 6 | G05→T03 | standard
+G7 | 8 | 9 | 5 |  | wide
+G8 | 6 | 7 | 5 |  | standard
+G9 | 7 | 6 | 3 |  | wide
+O0 | 12 | 15 | 8 |  | standard
+O1 | 8 | 7 | 4 |  | wide
+O2 | 8 | 9 | 6 |  | standard
+O3 | 7 | 10 | 4 |  | wide
+O4 | 6 | 5 | 3 |  | wide
+O5 | 7 | 10 | 4 |  | wide
+O6 | 6 | 9 | 5 |  | standard
+O7 | 9 | 11 | 7 |  | standard
+O8 | 7 | 10 | 5 |  | standard
+O9 | 8 | 10 | 7 |  | standard
+O10 | 7 | 9 | 5 |  | standard
+O11 | 11 | 17 | 8 | L07→M05 | standard
+X1 | 12 | 17 | 9 |  | standard
+X2 | 7 | 14 | 6 | H05→H01 | standard
+X3 | 11 | 16 | 6 | L07→M05 | standard
+X4 | 9 | 10 | 4 | H09→M04 | wide
+X5 | 9 | 9 | 6 |  | standard
+S0 | 8 | 10 | 8 | F8→F2,F8→F5 | standard
+PASS 36 workflows in two views

@@ -1,10 +1,11 @@
 # نطاق عرض ECOLOOP NEXUS – محاكاة القاهرة
 
 ## الواجهة
-- تبويبان رئيسيان فقط: **AI Architecture** و **Connection Ground**.
-- AI Architecture للاستطلاع فقط: خريطة تفرعية لـ 36 workflow و94 component و202 dependency و175 contract، مع OR toolset المعرف في الحزمة.
+- صفحتان فقط في واجهة v1.5: **AI Architecture** و **Connection Ground**.
+- AI Architecture للاستطلاع فقط: مساحة 3D تعرض كل 94 component و202 dependency موزعة حسب partitions وworkflow maps، مع OR toolset المعرف في الحزمة. لا يوجد تشغيل للنماذج.
 - Model Registry معروض بحالة Under Construction ولا يسمح بربط أو تشغيل النماذج.
-- Connection Ground هو مساحة العرض التفاعلية: دليل الكيانات، ملفات تفصيلية، القطاعات والمناطق الصناعية، وتشغيل Matching showcase واحد.
+- Connection Ground صفحة مدينة القاهرة ثلاثية الأبعاد، تعرض 3,450 كياناً اصطناعياً على Google Photorealistic 3D Tiles، مع ملفات تفصيلية عند اختيار العلامات.
+- Backend المطابقة وMatching showcase وملف الأدلة الثمانية محفوظة، لكن واجهة Matching Lifecycle غير ظاهرة في v1.5.
 
 ## حجم الشبكة الاصطناعية
 | الكيان | العدد |

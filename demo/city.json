@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "F": 24,
+    "L": 10,
+    "T": 8,
+    "P": 6,
+    "W": 5,
+    "R": 4,
+    "B": 3
+  },
+  "overrides": {},
+  "buyer": "F02",
+  "columns": 26,
+  "kmPerBlock": 0.45,
+  "materials": [
+    "رقائق PET",
+    "زجاج",
+    "ألمنيوم",
+    "ورق"
+  ],
+  "rawCarbon": 920,
+  "speed": 30,
+  "handling": 70,
+  "loadingHours": 0.5,
+  "rows": 16,
+  "river": [
+    12,
+    13
+  ],
+  "bridges": [
+    3,
+    8,
+    13
+  ],
+  "seed": 27,
+  "landmarks": [
+    {
+      "kind": "airport",
+      "name": "مطار الأفق",
+      "bounds": [
+        1,
+        1,
+        9,
+        4
+      ]
+    },
+    {
+      "kind": "stadium",
+      "name": "استاد النهر",
+      "bounds": [
+        6,
+        9,
+        4,
+        3
+      ]
+    },
+    {
+      "kind": "mall",
+      "name": "مول الواجهة",
+      "bounds": [
+        16,
+        8,
+        4,
+        3
+      ]
+    },
+    {
+      "kind": "mall",
+      "name": "مول الشرق",
+      "bounds": [
+        22,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "kind": "pitch",
+      "name": "نادي الحي",
+      "bounds": [
+        19,
+        12,
+        3,
+        2
+      ]
+    },
+    {
+      "kind": "pitch",
+      "name": "ملعب الوادي",
+      "bounds": [
+        1,
+        7,
+        3,
+        2
+      ]
+    },
+    {
+      "kind": "downtown",
+      "name": "وسط المدينة",
+      "bounds": [
+        15,
+        2,
+        4,
+        4
+      ]
+    }
+  ]
+}

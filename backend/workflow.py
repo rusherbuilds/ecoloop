@@ -69,6 +69,16 @@ def implementations():
 
 def state(nid):
     require_workflow_package()
+    return _verified_state(nid)
+
+
+def architecture_states():
+    """Verify the sealed package once per inventory request, not per label."""
+    require_workflow_package()
+    return {nid: _verified_state(nid) for nid in NODES}
+
+
+def _verified_state(nid):
     if nid not in NODES:
         return "overview"
     k = NODES[nid]["kind"]

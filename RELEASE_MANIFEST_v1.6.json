@@ -1,0 +1,49 @@
+{
+  "product": "ECOLOOP NEXUS",
+  "version": "1.6.0",
+  "release": "ARABIC_AI_ARCHITECTURE_FICTIONAL_CITY_DEMO",
+  "base": "v1.5",
+  "frontend": {
+    "framework": "React 18",
+    "renderer": "Three.js 0.170",
+    "language": "Arabic",
+    "direction": "RTL",
+    "pages": [
+      "AI Architecture",
+      "Connection Ground"
+    ]
+  },
+  "city": {
+    "rendering": "local Three.js InstancedMesh",
+    "entities": 3450,
+    "categories": {
+      "manufacturer": 2000,
+      "laboratory": 1000,
+      "logistics_provider": 300,
+      "processor": 45,
+      "recycler": 35,
+      "warehouse": 25,
+      "waste_manager": 20,
+      "treatment": 15,
+      "trader": 10
+    },
+    "zones": 10,
+    "google_api_required": false
+  },
+  "architecture": {
+    "components": 94,
+    "dependencies": 202,
+    "workflows": 36,
+    "contracts": 175,
+    "execution": "read_only"
+  },
+  "backend_unchanged": true,
+  "ai_workflows_unchanged": true,
+  "or_configuration_unchanged": true,
+  "matching_backend_unchanged": true,
+  "limitations": [
+    "npm registry timeout prevented production build in packaging environment",
+    "full pytest collection requires OR-Tools which was unavailable in packaging environment",
+    "Windows browser visual QA not run"
+  ]
+}

@@ -27,17 +27,12 @@ if __name__ == "__main__":
     a = p.parse_args()
 
     if a.demo and a.host not in ("127.0.0.1", "localhost", "::1") and os.environ.get("ECOLOOP_ISOLATED_DEMO") != "1":
-        p.error("Bind shared demo accounts to loopback. For an isolated demo container set ECOLOOP_ISOLATED_DEMO=1.")
+        p.error("Bind the guest demo to loopback. For an isolated demo container set ECOLOOP_ISOLATED_DEMO=1.")
 
     if railway:
         database_url = os.environ.get("DATABASE_URL", "").strip()
         if not database_url or database_url.startswith("sqlite"):
             p.error("Set DATABASE_URL to the Railway PostgreSQL service reference. SQLite on an ephemeral container is not a persistent deployment database.")
-
-    if railway and a.demo:
-        password = os.environ.get("ECOLOOP_DEMO_PASSWORD", "")
-        if len(password) < 16 or password == "ecoloop-demo":
-            p.error("Set ECOLOOP_DEMO_PASSWORD to a unique secret of at least 16 characters before deploying the public demo.")
 
     if railway:
         os.environ.setdefault("ECOLOOP_SECURE_COOKIE", "1")

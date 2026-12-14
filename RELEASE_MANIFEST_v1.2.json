@@ -1,0 +1,53 @@
+{
+  "project": "ECOLOOP NEXUS - Cairo Industrial Demo",
+  "version": "1.2",
+  "release_date": "2026-12-12",
+  "ui_sections": [
+    "AI Architecture",
+    "Connection Ground \u00b7 Live Cairo 3D Digital Twin",
+    "Matching Lifecycle"
+  ],
+  "ai_architecture_mode": "read-only exploration; model registry under construction",
+  "connection_ground": {
+    "synthetic_entities": 3450,
+    "factories": 2000,
+    "laboratories": 1000,
+    "logistics_providers": 300,
+    "additional_service_providers": 150
+  },
+  "matching_showcase": {
+    "candidate_deals": 1,
+    "route_alternatives": 6,
+    "solver_workflow": "X1",
+    "solver_component": "H02",
+    "solver_engine": "SciPy MILP / HiGHS",
+    "decision_variables": 12,
+    "constraints": 21,
+    "independent_checks": 27,
+    "evidence_dimensions": 8
+  },
+  "security": {
+    "fixed_demo_credentials": false,
+    "guest_session": true,
+    "registration": "under construction"
+  },
+  "validation": {
+    "python_focused_tests": "9 passed",
+    "typescript_transpile": "7 source files passed syntax transpilation",
+    "vite_production_build": "not completed locally; npm install timed out",
+    "ortools_domain_witness": "not run; OR-Tools unavailable in local validation environment",
+    "backend_python_compile": "passed",
+    "google_live_tiles": "requires user-supplied restricted Google Maps Platform API key, Map Tiles API enabled, and billing",
+    "frontend_production_build": "not run; npm registry unavailable in build environment",
+    "cairo_map_projection_api": "included in guest API integration test"
+  },
+  "geospatial_virtualization": {
+    "renderer": "CesiumJS 1.138",
+    "basemap": "Google Maps Platform Photorealistic 3D Tiles",
+    "delivery": "browser streaming; no offline tile download or storage",
+    "night_mode": "dark visual grade and vignette over photorealistic daytime source imagery",
+    "synthetic_entity_markers": 3450,
+    "coordinate_quality": "synthetic offsets around industrial-zone centroids; not surveyed premises",
+    "api_key_storage": "current browser tab sessionStorage only; not committed or sent to backend"
+  }
+}

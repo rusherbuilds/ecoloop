@@ -10,6 +10,7 @@ from sqlalchemy import insert, select, update, delete
 from . import storage as db, accounts, workflow
 from .catalog import INDEX, NODES, MASTER, SCHEMA, ROOT, WORKFLOW_ROOT, config, inventory, graph
 from .workflow_package import WorkflowPackageError, workflow_package_status, require_workflow_package
+from .showcase.guide import asset_paths, describe_view, practice
 from .fixtures import DATA, DEMO_ACCOUNTS, seed, project
 from .planning import calculate
 from .ingest import parse, save_observations, MAX_BYTES
@@ -151,7 +152,27 @@ def create_app(database_url=None, demo=False):
             yield c
 
     def user(req: Request, c=Depends(tx)):
-        return accounts.current(c, req)
+        actor = accounts.current(c, req)
+        if demo and actor.get("id") == "demo-guest":
+            allowed = (
+                req.method == "GET" and req.url.path in {
+                    prefix + "/architecture",
+                    prefix + "/architecture/asset",
+                    prefix + "/city",
+                    prefix + "/connection-ground/ai-status",
+                    prefix + "/connection-ground/cairo",
+                    prefix + "/connection-ground/cairo/map",
+                }
+            ) or (
+                req.method == "GET"
+                and req.url.path.startswith(prefix + "/connection-ground/cairo/entities/")
+            ) or (
+                req.method == "POST"
+                and req.url.path in {prefix + "/connection-ground/matching-demo", prefix + "/city/match", prefix + "/architecture/practice"}
+            )
+            if not allowed:
+                raise HTTPException(403, "Demo guest access is limited to architecture exploration and the matching showcase")
+        return actor
 
     def clock():
         return DATA["as_of"] if demo else db.now()
@@ -204,11 +225,9 @@ def create_app(database_url=None, demo=False):
 
     @app.get(prefix + "/auth/options")
     def options():
-        return {"demo": demo, "accounts": list(DEMO_ACCOUNTS) if demo else []}
+        return {"demo": demo, "accounts": []}
 
-    @app.post(prefix + "/auth/login")
-    def login(data: Login, response: Response, c=Depends(tx)):
-        token, csrf, who = accounts.login(c, data.username, data.password)
+    def set_session_cookie(response, token):
         response.set_cookie(
             "nexus_session",
             token,
@@ -218,6 +237,24 @@ def create_app(database_url=None, demo=False):
             max_age=8 * 3600,
             path="/",
         )
+
+    @app.post(prefix + "/auth/demo-session")
+    def demo_session(request: Request, response: Response, c=Depends(tx)):
+        if not demo:
+            raise HTTPException(404, "Guest access is available only in isolated demo mode")
+        previous = request.cookies.get("nexus_session")
+        if previous:
+            c.execute(delete(db.sessions).where(db.sessions.c.id == accounts.token_hash(previous)))
+        token, csrf, who = accounts.create_session(c, "demo-guest")
+        set_session_cookie(response, token)
+        return dict(user=who, csrf=csrf)
+
+    @app.post(prefix + "/auth/login")
+    def login(data: Login, response: Response, c=Depends(tx)):
+        if demo and os.environ.get("ECOLOOP_TEST_ALLOW_DEMO_LOGIN") != "1":
+            raise HTTPException(404, "Password login is disabled in the isolated showcase")
+        token, csrf, who = accounts.login(c, data.username, data.password)
+        set_session_cookie(response, token)
         return dict(user=who, csrf=csrf)
 
     @app.get(prefix + "/auth/me")
@@ -234,13 +271,56 @@ def create_app(database_url=None, demo=False):
         res.delete_cookie("nexus_session", path="/")
         return {"ok": True}
 
+    if demo:
+        from .showcase.city import snapshot
+        from .showcase.match import optimize
+
+        @app.get(prefix + "/city")
+        def city(u=Depends(user)):
+            data = snapshot()
+            return dict(**data, snapshot=db.digest(data))
+
+        @app.post(prefix + "/city/match")
+        def city_match(u=Depends(user)):
+            require_workflow_package()
+            return optimize(snapshot())
+
+        @app.get(prefix + "/architecture/asset")
+        def architecture_asset(component: str, category: str, u=Depends(user)):
+            require_workflow_package()
+            path = asset_paths().get((component, category))
+            if not path or not path.is_file():
+                raise HTTPException(404, "الملف غير متاح")
+            return Response(path.read_bytes(), media_type="text/plain",
+                            headers={"X-Content-Type-Options": "nosniff"})
+
+        @app.post(prefix + "/architecture/practice")
+        def practice_run(system: Literal["inner", "outer"], linked: bool, u=Depends(user)):
+            require_workflow_package()
+            return practice(system, linked)
+
     @app.get(prefix + "/architecture")
-    def architecture(u=Depends(user), c=Depends(tx)):
-        require_workflow_package()
+    def architecture(u=Depends(user), c=Depends(tx), compact: bool = False):
+        states = workflow.architecture_states()
         active = active_releases(c, u)
+        if compact:
+            fields = ("name", "kind", "contract", "architecture_pattern")
+            return dict(
+                components=[
+                    dict(id=k, map=v["preferred_map"],
+                         status="active" if k in active else states[k],
+                         **{field: v.get(field) for field in fields})
+                    for k, v in NODES.items()
+                ],
+                views=[describe_view(item) for item in INDEX["workflows"]],
+                stages=graph("S0")["nodes"],
+                edges=MASTER["edges"],
+            )
         return dict(
             inventory=inventory(),
             maps=INDEX["workflows"],
+            views=[describe_view(item) for item in INDEX["workflows"]],
+            stages=graph("S0")["nodes"],
             components=[
                 dict(
                     id=k,
@@ -255,7 +335,7 @@ def create_app(database_url=None, demo=False):
                     inputs=v.get("inputs", []),
                     outputs=v.get("outputs", []),
                     dispatch=v.get("dispatch", {}),
-                    status="active" if k in active else workflow.state(k),
+                    status="active" if k in active else states[k],
                 )
                 for k, v in NODES.items()
             ],
@@ -439,6 +519,41 @@ def create_app(database_url=None, demo=False):
         start = (page - 1) * page_size
         return {"network_id": payload["network_id"], "summary": payload["summary"], "geography": payload["geography"], "sector_catalogue": payload["sector_catalogue"], "material_catalogue": payload["material_catalogue"], "total_filtered": len(rows), "page": page, "page_size": page_size, "entities": rows[start:start+page_size]}
 
+    @app.get(prefix + "/connection-ground/cairo/map")
+    def cairo_connection_ground_map(u=Depends(user)):
+        """Return a compact, public-to-demo map projection for the synthetic Cairo network."""
+        if not demo:
+            raise HTTPException(409, "Cairo synthetic network is available only in isolated demo mode")
+        from .cairo_demo import load_network
+        payload = load_network()
+        markers = []
+        for entity in payload["entities"]:
+            location = entity.get("location") or {}
+            lat = location.get("latitude_schematic")
+            lon = location.get("longitude_schematic")
+            if lat is None or lon is None:
+                continue
+            markers.append({
+                "id": entity["id"],
+                "name": entity.get("name", entity["id"]),
+                "category": entity.get("category", "industrial_entity"),
+                "sector": entity.get("sector", "Unclassified"),
+                "zone_id": location.get("zone_id"),
+                "zone_name": location.get("zone_name"),
+                "latitude": lat,
+                "longitude": lon,
+                "geo_precision": location.get("geo_precision", "synthetic_zone_offset"),
+                "synthetic": True,
+            })
+        return {
+            "network_id": payload["network_id"],
+            "summary": payload["summary"],
+            "geography": payload["geography"],
+            "marker_count": len(markers),
+            "markers": markers,
+            "coordinate_notice": "Synthetic entity coordinates distributed around industrial-zone centroids for visualization only; they are not surveyed company addresses or navigation coordinates.",
+        }
+
     @app.get(prefix + "/connection-ground/cairo/entities/{entity_id}")
     def cairo_entity_detail(entity_id: str, u=Depends(user)):
         if not demo:
@@ -452,7 +567,7 @@ def create_app(database_url=None, demo=False):
 
     @app.post(prefix + "/connection-ground/matching-demo")
     def cairo_matching_demo(q: NetworkAnalysis, u=Depends(user), c=Depends(tx)):
-        accounts.require(u, "planner", "engineer")
+        accounts.require(u, "planner", "engineer", "viewer")
         if not demo:
             raise HTTPException(409, "Synthetic matching showcase is available only in isolated demo mode")
         from .connection_ground import analyze_network

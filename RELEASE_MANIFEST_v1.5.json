@@ -1,0 +1,63 @@
+{
+  "project": "ECOLOOP NEXUS - Cairo Industrial Intelligence Demo",
+  "version": "1.5",
+  "release_date": "2026-12-12",
+  "ui_sections": [
+    "AI Architecture",
+    "Connection Ground · Live Cairo 3D Digital Twin"
+  ],
+  "ai_architecture": {
+    "mode": "read-only exploration; model registry under construction",
+    "components_visible": 94,
+    "dependencies_visible": 202,
+    "workflow_maps": 36,
+    "partitions": [
+      "Inner Factory Intelligence",
+      "Connection Ground",
+      "Outer Network Intelligence",
+      "Engineering & OR"
+    ],
+    "layout": "all nodes individually visible; 3 balanced workflow-map columns per partition; 4 partition lanes; workflow-map labels; collision-tested card spacing",
+    "model_execution": false
+  },
+  "connection_ground": {
+    "renderer": "CesiumJS 1.138",
+    "basemap": "Google Maps Platform Photorealistic 3D Tiles",
+    "synthetic_entities": 3450,
+    "factories": 2000,
+    "laboratories": 1000,
+    "logistics_providers": 300,
+    "additional_service_providers": 150,
+    "map_ready_markers": 3450,
+    "interactive_entity_profile": true,
+    "coordinates": "synthetic offsets around industrial-zone centroids; not surveyed premises",
+    "google_api_key": "user-entered at runtime; browser sessionStorage only"
+  },
+  "backend_preservation": {
+    "backend_changed": false,
+    "ai_workflow_package_changed": false,
+    "or_configuration_changed": false,
+    "matching_engine_changed": false,
+    "matching_lifecycle_ui_visible": false,
+    "matching_backend_assets_preserved": true
+  },
+  "security": {
+    "fixed_demo_credentials": false,
+    "guest_session": true,
+    "registration": "under construction"
+  },
+  "launcher": {
+    "powershell": "Run_ECOLOOP_Demo.ps1",
+    "npm_invocation": "npm.cmd",
+    "build_marker": "ECOLOOP_AI_ARCHITECTURE_CITY_WORKSPACE_V1_5",
+    "stale_server_check": true
+  },
+  "validation": {
+    "typescript_tsx_syntax": "10 files passed transpileModule syntax check",
+    "node_layout": "94 nodes / 202 edges; 12 balanced workspace columns; no card collisions in geometric spacing check",
+    "cairo_dataset": "3450 entities confirmed; all 3450 have schematic coordinates for map projection",
+    "vite_production_build": "not completed in this environment; npm registry installation timed out",
+    "windows_powershell_execution": "not executed on Windows; launcher script statically inspected",
+    "google_live_tiles": "requires restricted Google Maps Platform API key, Map Tiles API and billing"
+  }
+}
